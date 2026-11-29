@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 Revision Spell Check</title>
+<style>body{margin:0;background:#f8fafc;}</style>
+</head>
+<body>
+<div id="spgm-wrap">
+<style>
+#spgm-wrap {
+  --orange:  #2563eb;
+  --orange-l:#dbeafe;
+  --orange-d:#1e40af;
+  --teal:    #0891B2;
+  --teal-l:  #cffafe;
+  --teal-d:  #0e7490;
+  --cream:   #f8fafc;
+  --ink:     #1c1917;
+  --muted:   #78716c;
+  --radius:  12px;
+  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  padding: 16px 12px 28px;
+  box-sizing: border-box;
+}
+#spgm-wrap *, #spgm-wrap *::before, #spgm-wrap *::after {
+  box-sizing: border-box; margin: 0; padding: 0;
+}
+#spgm-wrap .spgm-inner {
+  max-width: 460px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 12px;
+}
+#spgm-wrap h1 {
+  text-align: center; font-size: 1.7rem; font-weight: 900;
+  letter-spacing: 2px; color: var(--orange-d);
+}
+#spgm-wrap .spgm-sub {
+  text-align: center; font-size: 0.78rem; color: var(--muted);
+  margin-top: -8px; letter-spacing: 0.04em;
+}
+#spgm-wrap .spgm-hud {
+  display: flex; justify-content: space-between; align-items: center;
+  background: white; border-radius: var(--radius);
+  padding: 8px 16px; border: 1.5px solid #e7e5e4;
+  font-size: 0.8rem; color: var(--muted);
+}
+#spgm-wrap .spgm-hud-val {
+  font-weight: 800; color: var(--orange-d); font-size: 1rem;
+}
+#spgm-wrap .spgm-timer { font-variant-numeric: tabular-nums; }
+#spgm-wrap .spgm-card {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid #e7e5e4;
+  padding: 24px 20px; text-align: center;
+  min-height: 180px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+}
+#spgm-wrap .spgm-prompt {
+  font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--muted);
+}
+#spgm-wrap .spgm-word {
+  font-size: 2.2rem; font-weight: 900;
+  letter-spacing: 2px; color: var(--ink);
+  line-height: 1.1;
+}
+#spgm-wrap .spgm-speak-btn {
+  background: var(--teal-l); border: 1.5px solid var(--teal);
+  color: var(--teal-d); border-radius: 8px;
+  padding: 6px 14px; font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; font-family: inherit; transition: background 0.15s;
+}
+#spgm-wrap .spgm-speak-btn:hover { background: var(--teal); color: white; }
+#spgm-wrap .spgm-answers {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+#spgm-wrap .spgm-ans-btn {
+  padding: 14px 10px; font-size: 1rem; font-weight: 800;
+  border: 2px solid transparent; border-radius: var(--radius);
+  cursor: pointer; font-family: inherit;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+#spgm-wrap .spgm-ans-btn:active { transform: scale(0.95); }
+#spgm-wrap .spgm-btn-yes {
+  background: var(--orange-l); color: var(--orange-d); border-color: var(--orange);
+}
+#spgm-wrap .spgm-btn-yes:hover { background: var(--orange); color: white; }
+#spgm-wrap .spgm-btn-no {
+  background: var(--teal-l); color: var(--teal-d); border-color: var(--teal);
+}
+#spgm-wrap .spgm-btn-no:hover { background: var(--teal); color: white; }
+#spgm-wrap .spgm-feedback {
+  display: none; background: white;
+  border-radius: var(--radius); border: 2px solid var(--orange);
+  padding: 18px; text-align: center;
+}
+#spgm-wrap .spgm-feedback.spgm-show { display: block; }
+#spgm-wrap .spgm-feedback h2 { font-size: 1.2rem; color: var(--orange-d); margin-bottom: 10px; }
+#spgm-wrap .spgm-correct-word {
+  font-size: 2rem; font-weight: 900; color: var(--orange-d);
+  letter-spacing: 2px; margin: 8px 0;
+}
+#spgm-wrap .spgm-compare {
+  display: flex; flex-direction: column; gap: 10px;
+  margin: 12px 0 4px;
+}
+#spgm-wrap .spgm-cmp-row {
+  display: flex; align-items: center; gap: 12px;
+  background: #faf9fb; border: 1.5px solid #e7e5e4;
+  border-radius: 8px; padding: 8px 12px; text-align: left;
+}
+#spgm-wrap .spgm-cmp-label {
+  flex: 0 0 84px;
+  font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); line-height: 1.2;
+}
+#spgm-wrap .spgm-cmp-word {
+  font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px;
+  word-break: break-all;
+}
+#spgm-wrap .spgm-cmp-shown { color: #b91c1c; text-decoration: line-through; text-decoration-thickness: 2px; }
+#spgm-wrap .spgm-cmp-shown.spgm-was-fine { color: #15803d; text-decoration: none; }
+#spgm-wrap .spgm-cmp-good  { color: #15803d; }
+#spgm-wrap .spgm-cmp-word mark {
+  background: #fde68a; color: inherit;
+  border-radius: 3px; padding: 0 2px;
+}
+#spgm-wrap .spgm-cmp-good mark { background: #bbf7d0; }
+#spgm-wrap .spgm-cmp-word .spgm-gap {
+  display: inline-block; width: 0.42em;
+  border-bottom: 3px solid #f59e0b; vertical-align: 2px;
+}
+#spgm-wrap .spgm-cmp-good .spgm-gap { border-bottom-color: #16a34a; }
+#spgm-wrap .spgm-tip {
+  background: var(--orange-l); border-radius: 8px;
+  padding: 10px 14px; font-size: 0.88rem;
+  color: var(--orange-d); margin: 10px 0;
+  line-height: 1.5; text-align: left;
+}
+#spgm-wrap .spgm-tip strong {
+  display: block; margin-bottom: 3px;
+  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;
+}
+#spgm-wrap .spgm-result-stats {
+  display: flex; justify-content: center; gap: 24px; margin: 12px 0;
+}
+#spgm-wrap .spgm-rstat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+#spgm-wrap .spgm-rstat-val { font-size: 1.3rem; font-weight: 800; color: var(--orange-d); }
+#spgm-wrap .spgm-win {
+  display: none; background: white;
+  border-radius: var(--radius); border: 2px solid var(--orange);
+  padding: 24px; text-align: center;
+}
+#spgm-wrap .spgm-win.spgm-show { display: block; }
+#spgm-wrap .spgm-win h2 { color: var(--orange-d); font-size: 1.4rem; margin-bottom: 8px; }
+#spgm-wrap .spgm-win-score {
+  font-size: 2.4rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--orange), var(--teal));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; margin: 10px 0;
+}
+#spgm-wrap .spgm-progress-bg {
+  background: #e7e5e4; border-radius: 99px; height: 6px; overflow: hidden;
+}
+#spgm-wrap .spgm-progress-fill {
+  background: var(--teal); height: 100%; border-radius: 99px;
+  transition: width 0.3s ease;
+}
+#spgm-wrap .spgm-btn {
+  background: var(--orange); color: white; border: none;
+  border-radius: 9px; padding: 11px 28px;
+  font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  font-family: inherit; transition: background 0.15s, transform 0.12s;
+  display: inline-block; margin-top: 10px;
+}
+#spgm-wrap .spgm-btn:hover { background: var(--orange-d); transform: translateY(-1px); }
+#spgm-wrap .spgm-start-overlay {
+  position: absolute; inset: 0;
+  background: rgba(248,250,252,0.97);
+  border-radius: var(--radius);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px; z-index: 10;
+}
+#spgm-wrap .spgm-start-overlay h2 {
+  font-size: 1.5rem; font-weight: 900;
+  color: var(--orange-d); letter-spacing: 2px;
+}
+#spgm-wrap .spgm-start-overlay p {
+  font-size: 0.9rem; color: var(--muted);
+  text-align: center; max-width: 280px; line-height: 1.5;
+}
+@media (max-width: 360px) {
+  #spgm-wrap .spgm-word { font-size: 1.6rem; }
+  #spgm-wrap .spgm-ans-btn { font-size: 0.9rem; padding: 12px 8px; }
+}
+</style>
+
+<div class="spgm-inner" style="position:relative;">
+  <div class="spgm-start-overlay" id="spgm-start-overlay">
+    <h2>&#9889; SPELL CHECK</h2>
+    <p>Is this word spelt correctly?<br>Answer <strong>Yes</strong> or <strong>No</strong>. One wrong answer ends your streak!</p>
+    <button class="spgm-btn" id="spgm-start-btn">&#9654; Start</button>
+  </div>
+
+  <h1>&#9889; SPELL CHECK</h1>
+  <p class="spgm-sub">S3 REVISION &middot; 24 WORDS &middot; Year 2 GEII</p>
+
+  <div class="spgm-hud">
+    <div>
+      <div class="spgm-rstat-label">Streak</div>
+      <div class="spgm-hud-val" id="spgm-streak">0</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="spgm-rstat-label">Word</div>
+      <div class="spgm-hud-val" id="spgm-wordnum">&mdash;</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="spgm-rstat-label">Time</div>
+      <div class="spgm-hud-val spgm-timer" id="spgm-timer">0:00</div>
+    </div>
+  </div>
+
+  <div class="spgm-progress-bg">
+    <div class="spgm-progress-fill" id="spgm-progress" style="width:0%"></div>
+  </div>
+
+  <div class="spgm-card" id="spgm-card">
+    <div class="spgm-prompt">Is this spelt correctly?</div>
+    <div class="spgm-word" id="spgm-word">&mdash;</div>
+    <button class="spgm-speak-btn" id="spgm-speak">&#128266; Hear it</button>
+  </div>
+
+  <div class="spgm-answers" id="spgm-answers">
+    <button class="spgm-ans-btn spgm-btn-yes" id="spgm-yes">&#10003; Yes</button>
+    <button class="spgm-ans-btn spgm-btn-no"  id="spgm-no">&#10007; No</button>
+  </div>
+
+  <div class="spgm-feedback" id="spgm-feedback">
+    <h2 id="spgm-fb-title">Not quite. Here is the correct spelling:</h2>
+    <div class="spgm-compare">
+      <div class="spgm-cmp-row">
+        <div class="spgm-cmp-label">You saw</div>
+        <div class="spgm-cmp-word spgm-cmp-shown" id="spgm-fb-shown"></div>
+      </div>
+      <div class="spgm-cmp-row" id="spgm-cmp-correct-row">
+        <div class="spgm-cmp-label">Correct</div>
+        <div class="spgm-cmp-word spgm-cmp-good" id="spgm-fb-word"></div>
+      </div>
+    </div>
+    <div class="spgm-tip">
+      <strong>Memory tip</strong>
+      <span id="spgm-fb-tip"></span>
+    </div>
+    <div class="spgm-result-stats">
+      <div>
+        <div class="spgm-rstat-label">Streak</div>
+        <div class="spgm-rstat-val" id="spgm-fb-streak">0</div>
+      </div>
+      <div>
+        <div class="spgm-rstat-label">Words</div>
+        <div class="spgm-rstat-val" id="spgm-fb-words">0/20</div>
+      </div>
+      <div>
+        <div class="spgm-rstat-label">Time</div>
+        <div class="spgm-rstat-val" id="spgm-fb-time">0:00</div>
+      </div>
+    </div>
+    <button class="spgm-btn" id="spgm-retry">&#8634; Try again</button>
+  </div>
+
+  <div class="spgm-win" id="spgm-win">
+    <h2 id="spgm-win-title">&#127881; All words done!</h2>
+    <div class="spgm-win-score" id="spgm-win-score"></div>
+    <p style="font-size:0.85rem;color:var(--muted);">Perfect run! Can you beat your time?</p>
+    <button class="spgm-btn" id="spgm-again">&#9654; Play again</button>
+  </div>
+</div>
+
+<script>
+(function() {
+
+var WORDS = [
+  {
+    "correct": "CAPACITOR",
+    "wrong": [
+      "CAPACITER",
+      "CAPASITOR"
+    ],
+    "tip": "CAPACITY loses its Y and takes -OR: CA-PA-CI-TOR. The S sound is a C, and it ends -OR like resistor.",
+    "def": "un condensateur"
+  },
+  {
+    "correct": "MEANING",
+    "wrong": [
+      "MEENING",
+      "MEANNING"
+    ],
+    "tip": "MEAN plus ING. EA as in mean, and one N before -ING.",
+    "def": "la signification, le sens"
+  },
+  {
+    "correct": "ALLOW",
+    "wrong": [
+      "ALLOU",
+      "ALLOWE"
+    ],
+    "tip": "Double L, then OW like cow and how: AL-LOW.",
+    "def": "permettre"
+  },
+  {
+    "correct": "ACROSS",
+    "wrong": [
+      "ACCROSS",
+      "ACROS"
+    ],
+    "tip": "A plus CROSS: one C, double S. The voltage across the plates.",
+    "def": "aux bornes de"
+  },
+  {
+    "correct": "BOTTOM",
+    "wrong": [
+      "BOTOM",
+      "BOTTUM"
+    ],
+    "tip": "Double T, and an O in both halves: BOT-TOM.",
+    "def": "le bas (de la plaque)"
+  },
+  {
+    "correct": "SUCCEED",
+    "wrong": [
+      "SUCCED",
+      "SUCSEED"
+    ],
+    "tip": "Double C, then double E: SUC-CEED, like exceed.",
+    "def": "réussir"
+  },
+  {
+    "correct": "CLUSTER",
+    "wrong": [
+      "CLUSTRE",
+      "KLUSTER"
+    ],
+    "tip": "Ends -ER. Only a few British words end -RE (centre, metre). And a C at the start, never K.",
+    "def": "se grouper"
+  },
+  {
+    "correct": "RANDOM",
+    "wrong": [
+      "RANDUM",
+      "RANDOME"
+    ],
+    "tip": "RAN plus DOM. No E at the end.",
+    "def": "aléatoire"
+  },
+  {
+    "correct": "PATTERN",
+    "wrong": [
+      "PATERN",
+      "PATTERNE"
+    ],
+    "tip": "Double T, and no E at the end: PAT-TERN.",
+    "def": "un motif"
+  },
+  {
+    "correct": "ACCURACY",
+    "wrong": [
+      "ACURACY",
+      "ACCURRACY"
+    ],
+    "tip": "Double C, single R: AC-CU-RA-CY.",
+    "def": "l'exactitude"
+  },
+  {
+    "correct": "WEIGH",
+    "wrong": [
+      "WIEGH",
+      "WEIGTH"
+    ],
+    "tip": "W plus the E-I-G-H of eight: W-E-I-G-H.",
+    "def": "peser"
+  },
+  {
+    "correct": "RELIABLY",
+    "wrong": [
+      "RELIABELY",
+      "RELYABLY"
+    ],
+    "tip": "RELY turns its Y into I, then -ABLY: RELI-ABLY. No E before LY.",
+    "def": "de manière fiable"
+  },
+  {
+    "correct": "INSULATOR",
+    "wrong": [
+      "INSOLATOR",
+      "INSULATEUR"
+    ],
+    "tip": "INSUL-A-TOR: U in the middle, not O, and it ends -OR. Think: insulate, then OR.",
+    "def": "un isolant"
+  },
+  {
+    "correct": "TERMINAL",
+    "wrong": [
+      "TERMINALL",
+      "TERMINEL"
+    ],
+    "tip": "TERM-IN-AL: one L at the end, and the last vowel is A.",
+    "def": "une borne"
+  },
+  {
+    "correct": "CHANNEL",
+    "wrong": [
+      "CHANEL",
+      "CHANNELL"
+    ],
+    "tip": "Double N, single L: CHAN-NEL. Chanel is a perfume, not a path for electrons.",
+    "def": "le canal"
+  },
+  {
+    "correct": "CARRIERS",
+    "wrong": [
+      "CARIERS",
+      "CARRIORS"
+    ],
+    "tip": "CARRY becomes CARRIERS: double R, Y turns into I, then -ERS.",
+    "def": "les porteurs (de charge)"
+  },
+  {
+    "correct": "THICKNESS",
+    "wrong": [
+      "THIKNESS",
+      "THICKNES"
+    ],
+    "tip": "THICK plus NESS. Keep the CK, and -NESS always has a double S.",
+    "def": "l'épaisseur"
+  },
+  {
+    "correct": "THRESHOLD",
+    "wrong": [
+      "TRESHOLD",
+      "THRESHHOLD"
+    ],
+    "tip": "TH at the start (the video's subtitles forgot the H!), and only one H in the middle: THRES-HOLD.",
+    "def": "le seuil"
+  },
+  {
+    "correct": "RESISTOR",
+    "wrong": [
+      "RESISTEUR",
+      "RESISSTOR"
+    ],
+    "tip": "RE-SIS-TOR: a single S each time, and it ends -OR like motor and sensor, never -EUR.",
+    "def": "une résistance"
+  },
+  {
+    "correct": "EMBEDDED",
+    "wrong": [
+      "EMBEDED",
+      "EMBBEDED"
+    ],
+    "tip": "EM plus BED plus DED: one B, double D.",
+    "def": "embarqué"
+  },
+  {
+    "correct": "DEVELOP",
+    "wrong": [
+      "DEVELOPP",
+      "DEVLOP"
+    ],
+    "tip": "One P in English (French développer has two), and three syllables: DE-VEL-OP.",
+    "def": "développer"
+  },
+  {
+    "correct": "GAUGE",
+    "wrong": [
+      "GUAGE",
+      "GAUJE"
+    ],
+    "tip": "A before U: G-A-U-G-E. Strain gauge.",
+    "def": "une jauge"
+  },
+  {
+    "correct": "OPERATE",
+    "wrong": [
+      "OPPERATE",
+      "OPERRATE"
+    ],
+    "tip": "One P, one R: OP-ER-ATE.",
+    "def": "fonctionner"
+  },
+  {
+    "correct": "SUPPLY",
+    "wrong": [
+      "SUPLY",
+      "SUPPLIE"
+    ],
+    "tip": "Double P, and it ends with Y: SUP-PLY. External power supply.",
+    "def": "une alimentation"
+  }
+];
+var TOTAL = WORDS.length;
+var pool, wordIdx, displayedWord, isCorrectShown;
+var streak, wordCount, over, started;
+var startTime, timerInt;
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function init() {
+  pool      = shuffle(WORDS.slice());
+  wordIdx   = 0;
+  streak    = 0;
+  wordCount = 0;
+  over      = false;
+
+  document.getElementById('spgm-win-title').textContent = '🎉 All ' + TOTAL + ' words done!';
+  document.getElementById('spgm-streak').textContent  = '0';
+  document.getElementById('spgm-wordnum').textContent = '1/' + TOTAL;
+  document.getElementById('spgm-progress').style.width = '0%';
+  document.getElementById('spgm-feedback').classList.remove('spgm-show');
+  document.getElementById('spgm-win').classList.remove('spgm-show');
+  document.getElementById('spgm-card').style.display    = '';
+  document.getElementById('spgm-answers').style.display = '';
+
+  startTimer();
+  showWord();
+}
+
+function showWord() {
+  if (wordIdx >= TOTAL) { endGame(true); return; }
+  var w = pool[wordIdx];
+  wordCount = wordIdx + 1;
+  document.getElementById('spgm-wordnum').textContent = wordCount + '/' + TOTAL;
+  document.getElementById('spgm-progress').style.width = Math.round((wordIdx / TOTAL) * 100) + '%';
+
+  if (Math.random() > 0.5) {
+    displayedWord  = w.correct;
+    isCorrectShown = true;
+  } else {
+    var wrongs = w.wrong;
+    displayedWord  = wrongs[Math.floor(Math.random() * wrongs.length)];
+    isCorrectShown = false;
+  }
+  document.getElementById('spgm-word').textContent = displayedWord;
+}
+
+function answer(userSaysYes) {
+  if (over) return;
+  var correct = (userSaysYes === isCorrectShown);
+  if (correct) {
+    streak++;
+    document.getElementById('spgm-streak').textContent = streak;
+    wordIdx++;
+    showWord();
+  } else {
+    endGame(false);
+  }
+}
+
+function endGame(won) {
+  over = true;
+  stopTimer();
+  document.getElementById('spgm-card').style.display    = 'none';
+  document.getElementById('spgm-answers').style.display = 'none';
+  document.getElementById('spgm-progress').style.width  = won ? '100%' : (Math.round((wordIdx / TOTAL) * 100) + '%');
+
+  if (won) {
+    document.getElementById('spgm-win-score').textContent = streak + '/' + TOTAL + ' · ' + elapsed();
+    document.getElementById('spgm-win').classList.add('spgm-show');
+  } else {
+    var w = pool[wordIdx];
+    var wasFine = (displayedWord === w.correct);
+    document.getElementById('spgm-fb-title').textContent  = wasFine
+      ? '✗ That spelling was correct!'
+      : '✗ Not quite. Compare the two spellings:';
+
+    var shownEl = document.getElementById('spgm-fb-shown');
+    shownEl.classList.toggle('spgm-was-fine', wasFine);
+    shownEl.innerHTML = wasFine ? esc(displayedWord)
+                                : diffMarkup(displayedWord, w.correct);
+
+    document.getElementById('spgm-cmp-correct-row').style.display = wasFine ? 'none' : '';
+    document.getElementById('spgm-fb-word').innerHTML = wasFine ? esc(w.correct)
+                                : diffMarkup(w.correct, displayedWord);
+    document.getElementById('spgm-fb-tip').textContent    = w.tip;
+    document.getElementById('spgm-fb-streak').textContent = streak;
+    document.getElementById('spgm-fb-time').textContent   = elapsed();
+    document.getElementById('spgm-fb-words').textContent  = wordIdx + '/' + TOTAL;
+    document.getElementById('spgm-feedback').classList.add('spgm-show');
+  }
+}
+
+function esc(t) {
+  return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Highlights the letters that differ between the word shown and the correct
+// spelling, so a student can see exactly what they judged.
+function diffMarkup(a, b) {
+  var p = 0;
+  while (p < a.length && p < b.length && a.charAt(p) === b.charAt(p)) p++;
+  var sfx = 0;
+  while (sfx < (a.length - p) && sfx < (b.length - p) &&
+         a.charAt(a.length - 1 - sfx) === b.charAt(b.length - 1 - sfx)) sfx++;
+  var mid = a.slice(p, a.length - sfx);
+  var marked = mid.length ? '<mark>' + esc(mid) + '</mark>'
+                          : '<span class="spgm-gap"></span>';
+  return esc(a.slice(0, p)) + marked + esc(a.slice(a.length - sfx));
+}
+
+function startTimer() {
+  if (timerInt) clearInterval(timerInt);
+  startTime = Date.now();
+  document.getElementById('spgm-timer').textContent = '0:00';
+  timerInt = setInterval(function() {
+    if (over) return;
+    document.getElementById('spgm-timer').textContent = elapsed();
+  }, 500);
+}
+function stopTimer() { clearInterval(timerInt); timerInt = null; }
+function elapsed() {
+  var s = Math.floor((Date.now() - startTime) / 1000);
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+function speak(word) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  var utt = new SpeechSynthesisUtterance(word.toLowerCase());
+  utt.lang  = 'en-GB';
+  utt.rate  = 0.85;
+  utt.pitch = 1;
+  window.speechSynthesis.speak(utt);
+}
+
+document.getElementById('spgm-yes').addEventListener('click', function() { answer(true); });
+document.getElementById('spgm-no').addEventListener('click',  function() { answer(false); });
+document.getElementById('spgm-speak').addEventListener('click', function() {
+  speak(document.getElementById('spgm-word').textContent);
+});
+document.getElementById('spgm-retry').addEventListener('click', init);
+document.getElementById('spgm-again').addEventListener('click', init);
+
+document.addEventListener('keydown', function(e) {
+  if (!started || over) return;
+  if (e.key === 'ArrowRight' || e.key === 'y' || e.key === 'Y') answer(true);
+  if (e.key === 'ArrowLeft'  || e.key === 'n' || e.key === 'N') answer(false);
+});
+
+document.getElementById('spgm-start-btn').addEventListener('click', function() {
+  started = true;
+  document.getElementById('spgm-start-overlay').style.display = 'none';
+  init();
+});
+})();
+</script>
+</div>
+
+</body>
+</html>
