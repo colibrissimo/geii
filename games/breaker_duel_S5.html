@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaker Duel: S5 revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#14202b;--muted:#5b6b7c;--paper:#f4f7fa;--card:#fff;--line:#d9e0ea;
+    --teal:#0891B2;--teal-d:#0e6f88;--teal-bg:#e0f4f9;--orange:#F97316;--orange-bg:#fff1e6;
+    --ok:#1f8a4c;--ok-bg:#e6f5ec;--no:#b23a3a;--no-bg:#fbeaea;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Raleway,Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  h1{font-size:30px;margin:4px 0;color:var(--teal-d);font-weight:800}
+  .mono{font-family:"Share Tech Mono",ui-monospace,monospace}
+  .sub{color:var(--muted);margin:0 0 12px;font-size:16px}
+  .fr{color:var(--muted);font-size:14px;font-style:italic}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+  button{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--teal);border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--teal);color:#fff}
+  button.ghost{background:#fff;color:var(--teal-d)}
+  button:disabled{opacity:.5;cursor:default}
+  input{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px;width:100%}
+  .setup{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:700px){.setup{grid-template-columns:1fr}}
+  .keys{display:inline-block;border:2px solid var(--ink);border-bottom-width:4px;border-radius:6px;padding:0 7px;font-family:"Share Tech Mono",monospace;font-weight:bold;background:#fff}
+  .board{display:grid;grid-template-columns:180px 1fr 180px;gap:14px;align-items:start}
+  @media (max-width:820px){.board{grid-template-columns:1fr 1fr}.board .mid{grid-column:1 / -1;order:3}}
+  .pl{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .pl.p1{border-color:var(--teal)}.pl.p2{border-color:var(--orange)}
+  .pl .nm{font-weight:800;font-size:18px;word-break:break-word}
+  .pl .sc{font-family:"Share Tech Mono",monospace;font-size:52px;line-height:1.1}
+  .pl.p1 .sc{color:var(--teal-d)}.pl.p2 .sc{color:var(--orange)}
+  .pl .k{font-size:14px;color:var(--muted)}
+  .pl.live{box-shadow:0 0 0 6px var(--teal-bg)}
+  .pl.p2.live{box-shadow:0 0 0 6px var(--orange-bg)}
+  .cat{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .count{float:right;font-family:"Share Tech Mono",monospace;color:var(--muted)}
+  .stem{font-size:22px;font-weight:700;margin:8px 0 4px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  @media (max-width:600px){.opts{grid-template-columns:1fr}}
+  .opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:600;text-align:left;padding:10px 12px;border-radius:10px;min-height:54px}
+  .opt .n{font-family:"Share Tech Mono",monospace;font-size:15px;color:var(--muted);min-width:38px;text-align:center;border-right:1px solid var(--line);padding-right:8px}
+  .opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+  .opt.no{background:var(--no-bg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+  .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:auto;color:#fff;text-decoration:none;white-space:nowrap}
+  .tag.you{background:var(--no)}.tag.right{background:var(--ok)}
+  .status{margin-top:12px;font-weight:700;min-height:28px;font-size:18px}
+  .status.ok{color:var(--ok)}.status.no{color:var(--no)}
+  .rule{margin-top:6px;padding:8px 12px;background:var(--teal-bg);border-radius:8px;font-size:16px}
+  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;background:var(--teal);width:100%;transition:width .2s linear}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .big{font-size:26px;font-weight:800;color:var(--teal-d)}
+  .hidden{display:none}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Breaker Duel <span class="mono" style="font-size:16px;color:var(--muted)">S5 revision</span></h1>
+  <p class="sub">Everything the exam covers: personality tests, driverless cars, energy and AI, linking words, the W and TH sounds, word stress.</p>
+
+  <!-- SETUP -->
+  <div id="setup">
+    <div class="card">
+      <div class="row" style="margin-top:0">
+        <button id="mPair">Two players</button>
+        <button id="mSolo" class="ghost">Solo</button>
+      </div>
+      <div id="pairInfo">
+        <p><b>Two players, one keyboard.</b> Both read the question. The first to buzz answers.<br>
+        Right answer: <b>1 point for you</b>. Wrong answer, or no answer in 8 seconds: <b>1 point for the other player</b>. Nobody buzzes in 25 seconds: no point.<br>
+        <span class="fr">Les deux lisent la question. Le premier qui buzze répond. Bonne réponse : 1 point pour lui. Mauvaise réponse ou pas de réponse en 8 secondes : 1 point pour l'adversaire.</span></p>
+        <div class="setup">
+          <div><label>Left player</label><input id="n1" value="Player 1" maxlength="18">
+            <p class="k">Buzz <span class="keys">A</span> · answer <span class="keys">1</span> <span class="keys">2</span> <span class="keys">3</span> <span class="keys">4</span></p></div>
+          <div><label>Right player</label><input id="n2" value="Player 2" maxlength="18">
+            <p class="k">Buzz <span class="keys">L</span> · answer <span class="keys">7</span> <span class="keys">8</span> <span class="keys">9</span> <span class="keys">0</span></p></div>
+        </div>
+      </div>
+      <div id="soloInfo" class="hidden">
+        <p><b>Solo, against the clock.</b> Click an answer or press <span class="keys">1</span> to <span class="keys">4</span>. Each wrong answer adds 10 seconds. After each question you see what you chose beside the right answer.<br>
+        <span class="fr">Seul, contre la montre. Chaque erreur ajoute 10 secondes. Après chaque question, votre réponse reste affichée à côté de la bonne.</span></p>
+      </div>
+      <p class="k">16 questions per game, two from each topic, in a new order every game.</p>
+      <div class="row"><button id="go">Start</button></div>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game" class="hidden">
+    <div class="board">
+      <div class="pl p1" id="pl1"><div class="nm" id="nm1"></div><div class="sc" id="sc1">0</div><div class="k">Buzz <span class="keys">A</span> · <span class="keys">1</span>-<span class="keys">4</span></div></div>
+      <div class="mid">
+        <div class="card" id="qcard">
+          <span class="cat" id="cat"></span><span class="count" id="count"></span>
+          <div class="stem" id="stem"></div>
+          <div class="fr" id="hint"></div>
+          <div class="opts" id="opts"></div>
+          <div class="bar"><i id="bar"></i></div>
+          <div class="status" id="status"></div>
+          <div id="rule"></div>
+          <div class="row"><button id="next" class="hidden">Next question</button><span class="k" id="nextk"></span></div>
+        </div>
+      </div>
+      <div class="pl p2" id="pl2"><div class="nm" id="nm2"></div><div class="sc" id="sc2">0</div><div class="k">Buzz <span class="keys">L</span> · <span class="keys">7</span>-<span class="keys">0</span></div></div>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="hidden">
+    <div class="card">
+      <div class="big" id="verdict"></div>
+      <p id="endline"></p>
+      <div id="endtable"></div>
+      <div class="row"><button id="again">Play again</button><button id="menu" class="ghost">Change mode or names</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Bank: c = topic, q = question, o = options (FIRST is right; shuffled at play), r = the rule, shown once the question is closed.
+// Built by make_s5_revision.py (29 Nov 2026). None copies a stem or an option of the S5 midterm banks A, C, D or a Connect Four sentence (checked at build).
+const BANK = [
+{
+"c": "Personality tests",
+"q": "\"Most people answer the questions SUBCONSCIOUSLY.\"",
+"o": [
+"without being aware of it",
+"on purpose, after thinking",
+"under pressure",
+"in a second language"
+],
+"r": "Subconsciously: sans s'en rendre compte. Deliberately is the opposite."
+},
+{
+"c": "Personality tests",
+"q": "\"Patience is one of her best TRAITS.\" A trait is...",
+"o": [
+"a feature of someone's character",
+"a trace someone leaves behind",
+"a mark on a test",
+"a training session"
+],
+"r": "A trait: un trait de caractère. A trace is a sign that something was there."
+},
+{
+"c": "Personality tests",
+"q": "\"Is a taste for risk INNATE?\"",
+"o": [
+"present from birth",
+"learnt at school",
+"very rare",
+"easy to measure"
+],
+"r": "Innate: inné, not learnt. Ornate (very decorated) is a look-alike."
+},
+{
+"c": "Personality tests",
+"q": "\"Your score depends on the METRICS the company chose.\" Metrics are...",
+"o": [
+"the measures used to score something",
+"the metres of a room",
+"the people who mark the test",
+"the questions you skip"
+],
+"r": "Metrics: les indicateurs, the measures. Matrices are grids of numbers."
+},
+{
+"c": "Personality tests",
+"q": "\"Personality is more MALLEABLE than the test suggests.\"",
+"o": [
+"able to be shaped and changed",
+"easy to remember",
+"fixed for life",
+"hard to describe"
+],
+"r": "Malleable: malléable, it can be shaped. Memorable is a look-alike."
+},
+{
+"c": "Personality tests",
+"q": "\"For an introvert, an evening alone is RESTORATIVE.\"",
+"o": [
+"it gives their energy back",
+"it restricts their freedom",
+"it makes them tired",
+"it repairs old furniture"
+],
+"r": "Restorative: ressourçant. Restrictive is a look-alike."
+},
+{
+"c": "Ethics and driverless cars",
+"q": "\"Should the car PRIORITIZE its passengers?\"",
+"o": [
+"put them first",
+"protect them equally",
+"drive them faster",
+"warn them"
+],
+"r": "Prioritize: donner la priorité, put first."
+},
+{
+"c": "Ethics and driverless cars",
+"q": "A human driver's reaction is INSTINCTUAL; the car's is PREDETERMINED. Which pair is right?",
+"o": [
+"automatic, without thinking / decided in advance",
+"decided in advance / automatic, without thinking",
+"slow / fast",
+"illegal / legal"
+],
+"r": "Instinctual: instinctif. Predetermined: prédéterminé, decided before it happens."
+},
+{
+"c": "Ethics and driverless cars",
+"q": "\"Programming a car to hit someone looks like PREMEDITATED homicide.\"",
+"o": [
+"planned in advance",
+"caused by a fault",
+"done by accident",
+"done in a hurry"
+],
+"r": "Premeditated: prémédité, planned before. Forethought is the noun of the same idea."
+},
+{
+"c": "Ethics and driverless cars",
+"q": "\"Engineers must FACTOR IN the weather.\"",
+"o": [
+"take it into account",
+"leave it out",
+"forecast it",
+"complain about it"
+],
+"r": "Factor in: prendre en compte."
+},
+{
+"c": "Ethics and driverless cars",
+"q": "\"Self-driving cars could reduce CONGESTION.\" Congestion is...",
+"o": [
+"traffic jams",
+"pollution",
+"road accidents",
+"parking fines"
+],
+"r": "Congestion: les embouteillages. Emissions is the word for pollution from engines."
+},
+{
+"c": "Ethics and driverless cars",
+"q": "\"For the machine, swerving into a wall is a DELIBERATE choice.\"",
+"o": [
+"made on purpose",
+"made by accident",
+"made too late",
+"made by a human"
+],
+"r": "Deliberate: délibéré, on purpose. A human who swerves acts on instinct."
+},
+{
+"c": "Energy and AI",
+"q": "\"AI could RESHAPE the energy market.\"",
+"o": [
+"change it deeply",
+"shrink it a little",
+"copy it",
+"close it down"
+],
+"r": "Reshape: remodeler, change the shape of."
+},
+{
+"c": "Energy and AI",
+"q": "\"Electricity use has been TICKING UP.\"",
+"o": [
+"rising slowly, little by little",
+"rising very fast",
+"falling slowly",
+"staying the same"
+],
+"r": "Ticking up: augmenter progressivement. Skyrocket is the very fast one."
+},
+{
+"c": "Energy and AI",
+"q": "\"The model learns from huge TRAINING SETS.\" They are...",
+"o": [
+"the data used to teach an AI",
+"sports clothes for engineers",
+"courses for new staff",
+"groups of servers"
+],
+"r": "Training sets: les ensembles d'entraînement, the data an AI learns from."
+},
+{
+"c": "Energy and AI",
+"q": "\"The company CLAIMS its data centres run on clean energy.\"",
+"o": [
+"says it is true",
+"proves it is true",
+"denies it",
+"hides it"
+],
+"r": "Claim: affirmer. A claim is not a proof: ask for the evidence."
+},
+{
+"c": "Energy and AI",
+"q": "\"Data centres need more and more COMPUTING POWER.\"",
+"o": [
+"capacity to do calculations",
+"electricity from the grid",
+"fast internet",
+"staff to run them"
+],
+"r": "Computing power: la puissance de calcul. Not electrical power."
+},
+{
+"c": "Energy and AI",
+"q": "\"Can AI MEANINGFULLY cut energy waste?\"",
+"o": [
+"in a way that really counts",
+"in a mean way",
+"by meaning well",
+"a tiny bit"
+],
+"r": "Meaningfully: de manière significative."
+},
+{
+"c": "Contrast",
+"q": "___ the sensor is cheap, it is very accurate.",
+"o": [
+"Although",
+"Despite",
+"However",
+"In spite of"
+],
+"r": "After the gap: the sensor is, a subject + verb. Although or even though."
+},
+{
+"c": "Contrast",
+"q": "___ its high price, the robot sold well.",
+"o": [
+"Despite",
+"Although",
+"However",
+"Even though"
+],
+"r": "After the gap: its high price, a noun. Despite or in spite of."
+},
+{
+"c": "Contrast",
+"q": "The battery is small. ___, it lasts ten hours.",
+"o": [
+"Nevertheless",
+"Although",
+"Despite",
+"Even though"
+],
+"r": "After the full stop: a new sentence. However or nevertheless, then a comma."
+},
+{
+"c": "Contrast",
+"q": "___ testing the code twice, we found a bug.",
+"o": [
+"In spite of",
+"Although",
+"However",
+"Even though"
+],
+"r": "After the gap: testing, an -ing form. Despite or in spite of."
+},
+{
+"c": "Contrast",
+"q": "Which word is NOT in the contrast family?",
+"o": [
+"therefore",
+"however",
+"nevertheless",
+"although"
+],
+"r": "Therefore gives a result. However, nevertheless, although: contrast."
+},
+{
+"c": "Contrast",
+"q": "\"WHEREAS wind power varies, nuclear power is steady.\" Whereas...",
+"o": [
+"sets two facts against each other",
+"gives a reason",
+"means at the same time as",
+"adds an example"
+],
+"r": "Whereas: alors que, tandis que. It puts two facts side by side to contrast them."
+},
+{
+"c": "Cause, result, addition",
+"q": "The lab closed early ___ the heatwave.",
+"o": [
+"because of",
+"because",
+"therefore",
+"as a result"
+],
+"r": "After the gap: the heatwave, a noun. Because of or due to."
+},
+{
+"c": "Cause, result, addition",
+"q": "The data centre uses a lot of water ___ it needs cooling.",
+"o": [
+"because",
+"because of",
+"due to",
+"as a result"
+],
+"r": "After the gap: it needs, a subject + verb. Because."
+},
+{
+"c": "Cause, result, addition",
+"q": "Demand rose sharply. ___, prices went up.",
+"o": [
+"As a result",
+"Due to",
+"Because of",
+"Despite"
+],
+"r": "A new sentence that gives a result: as a result, therefore, then a comma."
+},
+{
+"c": "Cause, result, addition",
+"q": "\"The test was inconsistent, SO the company stopped using it.\" So introduces...",
+"o": [
+"a result",
+"a cause",
+"a contrast",
+"an example"
+],
+"r": "So: donc. What comes after so is the result."
+},
+{
+"c": "Cause, result, addition",
+"q": "Which sentence is correct?",
+"o": [
+"Due to the cold, the battery died.",
+"Due to it was cold, the battery died.",
+"Because the cold, the battery died.",
+"Therefore the cold, the battery died."
+],
+"r": "Due to + noun (the cold). Because + subject + verb (it was cold)."
+},
+{
+"c": "Cause, result, addition",
+"q": "The robot is fast. ___, it is very quiet.",
+"o": [
+"Moreover",
+"Because",
+"Despite",
+"Although"
+],
+"r": "Moreover, furthermore, in addition: they add a point. A new sentence, then a comma."
+},
+{
+"c": "Joining two sentences",
+"q": "Which sentence is WRONG?",
+"o": [
+"The motor is old, however it still works.",
+"The motor is old. However, it still works.",
+"Although the motor is old, it still works.",
+"Despite its age, the motor still works."
+],
+"r": "However starts a new sentence: full stop before, comma after. A comma alone cannot hold two sentences together."
+},
+{
+"c": "Joining two sentences",
+"q": "Join with DESPITE: \"It was raining.\" \"We flew the drone outside.\"",
+"o": [
+"Despite the rain, we flew the drone outside.",
+"Despite it was raining, we flew the drone outside.",
+"Despite of the rain, we flew the drone outside.",
+"Despite, it was raining, we flew the drone outside."
+],
+"r": "Despite + noun (the rain) or -ing. Never despite of, never despite + subject + verb."
+},
+{
+"c": "Joining two sentences",
+"q": "Join with EVEN THOUGH: \"The code was tested.\" \"It crashed.\"",
+"o": [
+"Even though the code was tested, it crashed.",
+"Even though the code was tested. It crashed.",
+"Even though testing the code, it crashed.",
+"The code was tested, even though, it crashed."
+],
+"r": "Even though + subject + verb, then a comma: one sentence, not two."
+},
+{
+"c": "Joining two sentences",
+"q": "Which sentence is correct?",
+"o": [
+"In spite of the heat, the drone kept flying.",
+"In spite the heat, the drone kept flying.",
+"In spite of it was hot, the drone kept flying.",
+"In spite of, the heat, the drone kept flying."
+],
+"r": "In spite OF + noun or -ing. The of is never optional."
+},
+{
+"c": "Joining two sentences",
+"q": "Which sentence is correct?",
+"o": [
+"Although the test is short, it is reliable.",
+"Although the test is short, but it is reliable.",
+"Although the test is short. It is reliable.",
+"Although short the test, it is reliable."
+],
+"r": "Although already does the contrast: no but after it. Bien que... mais is French, not English."
+},
+{
+"c": "Joining two sentences",
+"q": "Which sentence is correct?",
+"o": [
+"The first test failed. However, the second one worked.",
+"The first test failed, however, the second one worked.",
+"The first test failed however the second one worked.",
+"The first test failed. However the second, one worked."
+],
+"r": "However at the start of a new sentence, with a comma after it."
+},
+{
+"c": "W and TH",
+"q": "In which word is the w SILENT?",
+"o": [
+"wrap",
+"window",
+"swing",
+"wide"
+],
+"r": "W before r is silent: wrap = RAP, like write and wrong."
+},
+{
+"c": "W and TH",
+"q": "Which word has a double-u SOUND but no letter w?",
+"o": [
+"quartz",
+"quiche",
+"technique",
+"guide"
+],
+"r": "QU is usually KW: quartz = KWORTS. French-born words keep a plain K: quiche, technique."
+},
+{
+"c": "W and TH",
+"q": "WHO and WHOLE: how do they start?",
+"o": [
+"with an H sound: HOO, HOLE",
+"with a W sound: WOO, WOLE",
+"with a V sound: VOO, VOLE",
+"with the vowel: OO, OLE"
+],
+"r": "WH before o: only the h survives. Who, whose, whole."
+},
+{
+"c": "W and TH",
+"q": "Which word has a QUIET th (no buzz)?",
+"o": [
+"thermal",
+"those",
+"either",
+"smooth"
+],
+"r": "Content word: quiet th (thermal, think). Those, either, smooth: buzzing."
+},
+{
+"c": "W and TH",
+"q": "In which word does the th BUZZ (throat on)?",
+"o": [
+"northern",
+"north",
+"depth",
+"thousand"
+],
+"r": "North is quiet, northern buzzes: between two vowels the th buzzes. Same root, the sound changes."
+},
+{
+"c": "W and TH",
+"q": "THINK and SINK: what is the difference?",
+"o": [
+"the tongue: between the teeth for think",
+"the throat: it buzzes for think",
+"nothing, they sound the same",
+"the lips: rounded for think"
+],
+"r": "TH: tip of the tongue between the teeth. S: tongue behind the teeth. Think is quiet, like sink: only the tongue changes."
+},
+{
+"c": "Word stress",
+"q": "Where is the beat in PRODUCTIVITY?",
+"o": [
+"prod-uk-TIV-i-tee",
+"PROD-uk-tiv-i-tee",
+"pro-DUK-tiv-i-tee",
+"prod-uk-tiv-i-TEE"
+],
+"r": "-ity: count back one. The beat is on TIV."
+},
+{
+"c": "Word stress",
+"q": "\"We RECORD the demand.\" \"It is a new RECORD.\" Which line is right?",
+"o": [
+"verb re-CORD, noun REC-ord",
+"verb REC-ord, noun re-CORD",
+"both REC-ord",
+"both re-CORD"
+],
+"r": "Two-syllable pairs: the noun leans on the first syllable, the verb on the second. A PER-mit, to per-MIT."
+},
+{
+"c": "Word stress",
+"q": "Where is the beat in AUTOMATIC?",
+"o": [
+"aw-tuh-MAT-ik",
+"AW-tuh-mat-ik",
+"aw-TOM-uh-tik",
+"aw-tuh-mat-IK"
+],
+"r": "-ic: count back one. The beat is on MAT."
+},
+{
+"c": "Word stress",
+"q": "Which word has the beat on its THIRD syllable?",
+"o": [
+"regulation",
+"renewable",
+"technology",
+"battery"
+],
+"r": "reg-yuh-LAY-shun: -ion, count back one. ri-NYOO-uh-bul, tek-NOL-uh-jee, BAT-uh-ree."
+},
+{
+"c": "Word stress",
+"q": "Where is the beat in TECHNOLOGY?",
+"o": [
+"tek-NOL-uh-jee",
+"TEK-nuh-lo-jee",
+"tek-nuh-LO-jee",
+"tek-nuh-lo-JEE"
+],
+"r": "-cy, -gy, -phy: the beat goes two syllables before the ending. tech-NO-lo-gy, like EN-er-gy and de-MOC-ra-cy."
+},
+{
+"c": "Word stress",
+"q": "Where is the beat in ARTIFICIAL?",
+"o": [
+"ar-ti-FISH-ul",
+"AR-ti-fish-ul",
+"ar-TIF-ish-ul",
+"ar-ti-fish-UL"
+],
+"r": "-ial: the beat goes just before it, on FISH. Like in-DUS-tri-al."
+}
+];
+const TOPICS = [...new Set(BANK.map(b=>b.c))];
+const PER_TOPIC = 2, BUZZ_S = 25, ANSWER_S = 8, PENALTY_S = 10;
+const $ = s => document.getElementById(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let mode = "pair", G = null, best = null, tick = null;   // best: this session only, never stored (shared lab machines)
+
+function setMode(m){ mode = m; $("mPair").className = m==="pair"?"":"ghost"; $("mSolo").className = m==="solo"?"":"ghost";
+  $("pairInfo").classList.toggle("hidden", m!=="pair"); $("soloInfo").classList.toggle("hidden", m!=="solo"); }
+$("mPair").onclick = () => setMode("pair"); $("mSolo").onclick = () => setMode("solo");
+
+function newGame(){
+  const qs = shuffle(TOPICS.flatMap(t => shuffle(BANK.filter(b=>b.c===t)).slice(0, PER_TOPIC)));
+  G = {qs: qs.map(q => ({...q, order: shuffle([0,1,2,3])})), i: -1, score: [0,0], phase: "idle", buzzer: null,
+       log: [], start: Date.now(), penalty: 0, closed: false};
+  $("nm1").textContent = ($("n1").value.trim() || "Player 1"); $("nm2").textContent = ($("n2").value.trim() || "Player 2");
+  ["pl1","pl2"].forEach(id => $(id).classList.toggle("hidden", mode==="solo"));
+  $("setup").classList.add("hidden"); $("end").classList.add("hidden"); $("game").classList.remove("hidden");
+  show(); nextQ();
+}
+
+function show(){ $("sc1").textContent = G.score[0]; $("sc2").textContent = G.score[1]; }
+
+function nextQ(){
+  clearInterval(tick);
+  G.i++; G.buzzer = null; G.closed = false; G.pick = null;
+  if(G.i >= G.qs.length) return finish();
+  const q = G.qs[G.i];
+  $("cat").textContent = q.c; $("count").textContent = `${G.i+1} / ${G.qs.length}`;
+  $("stem").textContent = q.q;
+  $("hint").textContent = mode==="pair" ? "Buzz first: A (left) or L (right)." : "Click, or press 1 to 4.";
+  $("status").textContent = ""; $("status").className = "status"; $("rule").innerHTML = "";
+  $("next").classList.add("hidden"); $("nextk").textContent = "";
+  $("pl1").classList.remove("live"); $("pl2").classList.remove("live");
+  renderOpts();
+  G.phase = mode==="pair" ? "buzz" : "answer";
+  if(mode==="pair") countdown(BUZZ_S, () => closeQ(null, "time"));
+  else { $("bar").style.width = "100%"; startSoloClock(); }
+}
+
+function renderOpts(){
+  const q = G.qs[G.i];
+  $("opts").innerHTML = q.order.map((o,k) => {
+    let cls = "opt", tag = "";
+    if(G.closed){
+      if(o===0){ cls += " ok"; tag = `<span class="tag right">${G.pick===0?"You chose: right":"Right answer"}</span>`; }
+      else if(o===G.pick){ cls += " no"; tag = `<span class="tag you">${mode==="pair"?"Chosen":"You chose"}</span>`; }
+    }
+    const lab = mode==="pair" ? `${k+1} · ${(k+7)%10}` : `${k+1}`;
+    return `<button class="${cls}" id="op${k}" ${G.closed||mode==="pair"?"tabindex=-1":""}><span class="n">${lab}</span><span>${esc(q.o[o])}</span>${tag}</button>`;
+  }).join("");
+  q.order.forEach((o,k) => $("op"+k).onclick = () => { if(mode==="solo") choose(k); });
+}
+
+function countdown(sec, onEnd){
+  clearInterval(tick); const t0 = Date.now(), ms = sec*1000; $("bar").style.width = "100%";
+  tick = setInterval(() => { const left = ms - (Date.now()-t0);
+    $("bar").style.width = Math.max(0, left/ms*100) + "%";
+    if(left <= 0){ clearInterval(tick); onEnd(); } }, 100);
+}
+
+function startSoloClock(){
+  clearInterval(tick);
+  tick = setInterval(() => { $("count").textContent = `${G.i+1} / ${G.qs.length} · ${clock()}`; }, 250);
+}
+function clock(){ const s = Math.floor((Date.now()-G.start)/1000) + G.penalty; return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+
+function buzz(p){
+  if(mode!=="pair" || G.phase!=="buzz" || G.closed) return;   // lock first
+  G.phase = "answer"; G.buzzer = p;
+  $("pl"+(p+1)).classList.add("live");
+  $("status").textContent = `${$("nm"+(p+1)).textContent} buzzed: answer now with ${p===0?"1 to 4":"7 to 0"}.`;
+  countdown(ANSWER_S, () => closeQ(null, "slow"));
+}
+
+function choose(k){
+  if(G.phase!=="answer" || G.closed) return;                   // lock first
+  G.phase = "closed";
+  closeQ(G.qs[G.i].order[k], "pick");
+}
+
+function closeQ(pick, why){
+  if(G.closed) return;
+  G.closed = true; G.phase = "closed"; G.pick = pick; clearInterval(tick);
+  const q = G.qs[G.i], right = pick===0;
+  let msg = "", cls = "no";
+  if(mode==="pair"){
+    const p = G.buzzer, other = p===null ? null : 1-p, nm = i => $("nm"+(i+1)).textContent;
+    if(why==="time"){ msg = "Nobody buzzed. No point."; cls = ""; }
+    else if(right){ G.score[p]++; msg = `Right! 1 point for ${nm(p)}.`; cls = "ok"; }
+    else { G.score[other]++; msg = `${why==="slow"?"Too slow":"Wrong"}. 1 point for ${nm(other)}.`; }
+    G.log.push({q: q.q, c: q.c, who: p, right});
+  } else {
+    if(right){ msg = "Right!"; cls = "ok"; } else { G.penalty += PENALTY_S; msg = `Not this one: +${PENALTY_S} seconds.`; }
+    G.log.push({q: q.q, c: q.c, right, pick: pick===null?null:q.o[pick], key: q.o[0]});
+  }
+  show(); renderOpts();
+  $("status").textContent = msg; $("status").className = "status " + cls;
+  // The question is closed and never comes back in this game, so the rule can be shown to both players.
+  $("rule").innerHTML = `<div class="rule">${esc(q.r)}</div>`;
+  $("pl1").classList.remove("live"); $("pl2").classList.remove("live");
+  $("next").classList.remove("hidden"); $("next").textContent = G.i+1 >= G.qs.length ? "See the result" : "Next question";
+  $("nextk").textContent = "or press Enter";
+  if(mode==="solo") $("count").textContent = `${G.i+1} / ${G.qs.length} · ${clock()}`;
+  setTimeout(() => $("next").focus(), 50);
+}
+$("next").onclick = () => { if(G && G.closed) nextQ(); };
+
+function finish(){
+  clearInterval(tick); G.phase = "over";
+  $("game").classList.add("hidden"); $("end").classList.remove("hidden");
+  if(mode==="pair"){
+    const [a,b] = G.score, n1 = $("nm1").textContent, n2 = $("nm2").textContent;
+    $("verdict").textContent = a===b ? `A draw, ${a} all!` : `${a>b?n1:n2} wins, ${Math.max(a,b)} to ${Math.min(a,b)}!`;
+    $("endline").textContent = "The score decides. Every question was worth one point.";
+    $("endtable").innerHTML = topicTable(r => r.right && r.who!==null);
+  } else {
+    const s = Math.floor((Date.now()-G.start)/1000) + G.penalty, right = G.log.filter(r=>r.right).length;
+    const isBest = best===null || s < best; if(isBest) best = s;
+    const f = x => `${Math.floor(x/60)}:${String(x%60).padStart(2,"0")}`;
+    $("verdict").textContent = `${right} / ${G.qs.length} right · ${f(s)}`;
+    $("endline").textContent = isBest ? "Your best time this session." : `Your best this session: ${f(best)}. (Nothing is saved on this computer.)`;
+    $("endtable").innerHTML = `<table><tr><th>Topic</th><th>Question</th><th>You chose</th><th>Right answer</th></tr>` +
+      G.log.filter(r=>!r.right).map(r => `<tr><td>${esc(r.c)}</td><td>${esc(r.q)}</td><td style="color:var(--no);text-decoration:line-through">${esc(r.pick)}</td><td style="color:var(--ok);font-weight:700">${esc(r.key)}</td></tr>`).join("") +
+      `</table>` + (right===G.qs.length ? "<p>No mistakes. Try again for a faster time.</p>" : "");
+  }
+}
+
+function topicTable(){
+  const rows = TOPICS.map(t => { const r = G.log.filter(x=>x.c===t);
+    return `<tr><td>${esc(t)}</td><td>${r.filter(x=>x.right).length} / ${r.length} answered right</td></tr>`; });
+  return `<table><tr><th>Topic</th><th>Between you</th></tr>${rows.join("")}</table>`;
+}
+
+document.addEventListener("keydown", e => {
+  if(!G || $("game").classList.contains("hidden")) return;
+  if(e.target.tagName === "INPUT") return;
+  const k = e.key.toLowerCase();
+  if(G.closed && k === "enter"){ e.preventDefault(); nextQ(); return; }
+  if(mode==="pair"){
+    if(k==="a") return buzz(0);
+    if(k==="l") return buzz(1);
+    const left = {"1":0,"2":1,"3":2,"4":3}, right = {"7":0,"8":1,"9":2,"0":3};
+    if(G.phase==="answer" && G.buzzer===0 && k in left) return choose(left[k]);
+    if(G.phase==="answer" && G.buzzer===1 && k in right) return choose(right[k]);
+  } else {
+    const m = {"1":0,"2":1,"3":2,"4":3};
+    if(k in m) choose(m[k]);
+  }
+});
+
+$("go").onclick = newGame;
+$("again").onclick = newGame;
+$("menu").onclick = () => { $("end").classList.add("hidden"); $("setup").classList.remove("hidden"); };
+</script>
+</body>
+</html>

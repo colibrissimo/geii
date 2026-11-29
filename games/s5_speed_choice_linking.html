@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- Built by make_s5_revision.py from speed_choice_template.html. Edit the pairs in the script, not here.
+     Engine and look from 01_Grammar/Adjective order OSASCOMP/osascomp_speed_choice.html, with two changes:
+     the key lives in JS only (no data-is-correct on the cards), and the end screen shows the sentence the
+     student clicked beside the right one (solo drill: show what they saw). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linking Words Speed Choice</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0891b2;--teal-glow:rgba(8,145,178,.3);--orange:#f97316;--orange-glow:rgba(249,115,22,.3);
+  --gold:#ffd700;--gold-glow:rgba(255,215,0,.3);--dark:#0f172a;--grey:#94a3b8;--ok:#34d399;--no:#fb7185}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;min-height:100%;background:var(--dark);font-family:'Nunito',Arial,sans-serif;color:#e2e8f0}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 20% 25%,var(--teal-glow) 0%,transparent 50%),radial-gradient(ellipse at 80% 75%,var(--orange-glow) 0%,transparent 50%)}
+#app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 16px 48px}
+#header{width:100%;text-align:center;padding:18px 0 8px}
+#header .label{font-size:.62em;letter-spacing:.22em;color:var(--grey);text-transform:uppercase}
+h1,h2{background:linear-gradient(135deg,var(--teal),var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900}
+#header h1{font-size:1.6em;margin:4px 0 2px}
+#header .subtitle{font-size:.85em;color:var(--grey)}
+#hud{display:flex;gap:20px;align-items:center;font-size:.85em;font-weight:700;margin-bottom:14px}
+#hud .hud-streak{color:var(--gold)} #hud .hud-timer{color:var(--teal);font-variant-numeric:tabular-nums} #hud .hud-round{color:var(--grey)}
+#streak-badge{display:inline-block;min-width:28px;text-align:center;padding:2px 8px;border-radius:6px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.25)}
+#progress-bar{width:100%;max-width:760px;height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-bottom:20px;overflow:hidden}
+#progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--orange),var(--gold),var(--teal));transition:width .35s ease}
+#arena{width:100%;max-width:760px;display:flex;flex-direction:column;gap:14px}
+.choice-card{width:100%;background:rgba(30,41,59,.9);border:2px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 20px;text-align:left;cursor:pointer;
+  font-family:inherit;font-size:1.25em;font-weight:800;line-height:1.5;color:#e2e8f0;display:flex;gap:14px;align-items:center;transition:border-color .15s,background .15s,transform .12s}
+.choice-card .k{flex:0 0 auto;font-size:.7em;color:var(--grey);border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:2px 8px}
+.choice-card:hover{border-color:var(--teal);background:rgba(8,145,178,.1);transform:translateY(-2px)}
+.choice-card.flash-correct{border-color:var(--teal)!important;background:rgba(8,145,178,.22)!important;color:var(--teal)!important}
+.choice-card.flash-wrong{border-color:var(--orange)!important;background:rgba(249,115,22,.18)!important;color:var(--orange)!important}
+#feedback{position:fixed;top:44%;left:50%;transform:translate(-50%,-50%);z-index:30;font-size:2em;font-weight:900;pointer-events:none;opacity:0;transition:opacity .2s}
+#feedback.visible{opacity:1} #feedback.correct{color:var(--teal)} #feedback.wrong{color:var(--orange)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.97);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:14px;overflow:auto}
+.overlay.visible{display:flex}
+.overlay h2{font-size:1.9em}
+.overlay p{color:var(--grey);max-width:520px;line-height:1.6}
+.rules{background:rgba(30,41,59,.9);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 20px;text-align:left;max-width:520px;font-size:.95em;line-height:1.9;color:#cbd5e1}
+.rules b{color:var(--gold)} .rules .fr{color:var(--grey);font-size:.88em;font-style:italic;line-height:1.5;display:block;margin-top:6px}
+.summary{color:var(--grey);font-size:1em;line-height:2}
+.summary strong{color:#e2e8f0}
+.cmp{max-width:620px;width:100%;text-align:left;display:flex;flex-direction:column;gap:8px}
+.cmp .row{border-radius:10px;padding:10px 14px;line-height:1.5;font-weight:700}
+.cmp .row .lab{display:block;font-size:.72em;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin-bottom:2px}
+.cmp .you{background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:var(--no)}
+.cmp .you .t{text-decoration:line-through}
+.cmp .right{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:var(--ok)}
+.cmp .why{color:#cbd5e1;font-weight:600;font-size:.95em;padding:6px 2px}
+.btn{background:linear-gradient(135deg,var(--teal),var(--orange));border:none;color:#fff;padding:14px 40px;border-radius:12px;font-family:inherit;font-weight:800;font-size:1.05em;cursor:pointer}
+.small{font-size:.8em;color:var(--grey)}
+</style>
+</head>
+<body>
+
+<div id="start-overlay" class="overlay visible">
+  <h2>⚡ Linking Words Speed Choice</h2>
+  <p>Two sentences. One is correct English. Click it, fast.</p>
+  <div class="rules">
+    <b>Click the correct sentence</b> (or press <b>1</b> or <b>2</b>)<br>
+    <b>One mistake</b> and the run is over<br>
+    <b>Stopwatch</b>: a perfect run, then the fastest time<br>
+    <b>Race a friend</b>: take turns, the best time wins
+    <span class="fr">Cliquez sur la phrase correcte. Une erreur et c'est fini. Jouez à tour de rôle avec un ami : le meilleur temps gagne.</span>
+  </div>
+  <button class="btn" id="btn-start">▶ Start</button>
+</div>
+
+<div id="app">
+  <div id="header">
+    <div class="label">BUT3 GEII · S5 revision · linking words</div>
+    <h1>⚡ Speed Choice</h1>
+    <div class="subtitle">Which sentence is correct?</div>
+  </div>
+  <div id="hud">
+    <span class="hud-streak">🔥 <span id="streak-badge">0</span></span>
+    <span class="hud-timer">⏱ <span id="timer-val">0:00</span></span>
+    <span class="hud-round"><span id="round-cur">1</span> / <span id="round-tot">20</span></span>
+  </div>
+  <div id="progress-bar"><div id="progress-fill"></div></div>
+  <div id="arena">
+    <button class="choice-card" id="card-a"><span class="k">1</span><span class="s" id="txt-a"></span></button>
+    <button class="choice-card" id="card-b"><span class="k">2</span><span class="s" id="txt-b"></span></button>
+  </div>
+</div>
+
+<div id="feedback"></div>
+
+<div id="end-screen" class="overlay">
+  <h2 id="end-title"></h2>
+  <div class="summary" id="end-summary"></div>
+  <div class="cmp" id="end-cmp"></div>
+  <p class="small" id="end-best"></p>
+  <button class="btn" id="btn-again">↺ Try again</button>
+</div>
+
+<script>
+(function(){
+// { ok: the correct sentence, bad: the same sentence with one error, why: the rule, in the s38 cheat-sheet words }
+var PAIRS = [{"ok": "Although the robot is slow, it is very precise.", "bad": "Despite the robot is slow, it is very precise.", "why": "The robot is: a subject + verb. Although or even though, not despite."}, {"ok": "Despite the vibration, the sensor kept working.", "bad": "Although the vibration, the sensor kept working.", "why": "The vibration: a noun. Despite or in spite of, not although."}, {"ok": "The test is popular. However, it is not reliable.", "bad": "The test is popular, however it is not reliable.", "why": "However starts a new sentence: a full stop before it, a comma after it."}, {"ok": "In spite of the cost, the plant reopened.", "bad": "In spite the cost, the plant reopened.", "why": "In spite OF + noun. The of is never optional."}, {"ok": "Despite the cost, the plant reopened.", "bad": "Despite of the cost, the plant reopened.", "why": "Despite, never despite of. (In spite of keeps its of.)"}, {"ok": "Despite being tired, the engineers finished the test.", "bad": "Despite they were tired, the engineers finished the test.", "why": "After despite: a noun or an -ing form (being tired). Never a subject + verb."}, {"ok": "Even though the car braked, it hit the wall.", "bad": "Even though the car braked. It hit the wall.", "why": "Even though + subject + verb, then a comma: it stays in one sentence with the rest."}, {"ok": "Power cuts hit the city because of the heatwave.", "bad": "Power cuts hit the city because the heatwave.", "why": "The heatwave: a noun. Because of or due to."}, {"ok": "The servers overheated because the fan failed.", "bad": "The servers overheated because of the fan failed.", "why": "The fan failed: a subject + verb. Because, not because of."}, {"ok": "Demand doubled. As a result, prices rose.", "bad": "Demand doubled, as a result prices rose.", "why": "As a result starts a new sentence: a full stop before it, a comma after it."}, {"ok": "Due to the storm, the line was cut.", "bad": "Due to the storm was strong, the line was cut.", "why": "Due to + noun (the storm). With a subject + verb, use because."}, {"ok": "Solar panels are easy to install. Nevertheless, they produce nothing at night.", "bad": "Solar panels are easy to install, nevertheless they produce nothing at night.", "why": "Nevertheless starts a new sentence: a full stop before it, a comma after it."}, {"ok": "Whereas wind power varies, nuclear power is steady.", "bad": "Whereas wind power varies. Nuclear power is steady.", "why": "Whereas joins the two facts in one sentence, with a comma between them."}, {"ok": "The fans run all night so that the servers stay cool.", "bad": "The fans run all night so that the servers to stay cool.", "why": "So that + subject + verb (the servers stay). To + verb is the other way: to keep the servers cool."}, {"ok": "The chip is fast. Moreover, it uses less power.", "bad": "The chip is fast, moreover, it uses less power.", "why": "Moreover starts a new sentence: a full stop before it, a comma after it."}, {"ok": "Although the questionnaire is short, it is accurate.", "bad": "Although the questionnaire is short, but it is accurate.", "why": "Although already makes the contrast. No but after it."}, {"ok": "In spite of having a flaw, the test is still used.", "bad": "In spite of it has a flaw, the test is still used.", "why": "After in spite of: a noun or an -ing form (having). Never a subject + verb."}, {"ok": "The battery was flat. Therefore, the robot stopped.", "bad": "The battery was flat, therefore the robot stopped.", "why": "Therefore starts a new sentence here: a full stop before it, a comma after it."}, {"ok": "Even though the drone is small, it carries a camera.", "bad": "Even though its small size, the drone carries a camera.", "why": "Even though + subject + verb (the drone is). With a noun (its small size), use despite."}, {"ok": "The first test failed. However, the second one worked.", "bad": "The first test failed. However the second one worked.", "why": "However at the start of a sentence takes a comma after it."}, {"ok": "Although she is shy, she gave a great talk.", "bad": "Despite she is shy, she gave a great talk.", "why": "She is: a subject + verb. Although or even though. (Despite her shyness also works: a noun.)"}, {"ok": "Despite the warnings, the company kept the old reactor.", "bad": "Despite the company was warned, it kept the old reactor.", "why": "After despite: a noun (the warnings) or -ing (being warned). Never a subject + verb."}, {"ok": "The car could not stop in time because the road was icy.", "bad": "The car could not stop in time due to the road was icy.", "why": "The road was icy: a subject + verb. Because, not due to."}, {"ok": "Nuclear power is steady, while solar power depends on the weather.", "bad": "Nuclear power is steady. While solar power depends on the weather.", "why": "While (contrast) joins two facts in one sentence. It cannot stand alone after a full stop."}];
+var ROUNDS = Math.min(20, PAIRS.length);
+
+var actx = null;
+function ctx(){ if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if(actx.state === 'suspended') actx.resume(); return actx; }
+function beep(f, type, vol, dur, t0){ try{ var c = ctx(), o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination);
+  o.type = type; o.frequency.setValueAtTime(f, t0); g.gain.setValueAtTime(vol, t0); g.gain.linearRampToValueAtTime(0, t0 + dur); o.start(t0); o.stop(t0 + dur + .01); }catch(e){} }
+function sndOk(){ try{ var t = ctx().currentTime; beep(440,'sine',.12,.18,t); beep(660,'sine',.12,.18,t+.12); }catch(e){} }
+function sndNo(){ try{ beep(180,'sawtooth',.1,.3,ctx().currentTime); }catch(e){} }
+function sndWin(){ try{ var t = ctx().currentTime; [523,659,784,1047].forEach(function(f,i){ beep(f,'sine',.11,.28,t+i*.13); }); }catch(e){} }
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function fmt(ms){ var s = Math.floor(ms/1000); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+
+var rounds, cur, streak, live, okSide, t0, sw, ms, best = null;   // best: this session only, never stored (shared lab machines)
+
+function load(){
+  if(cur >= rounds.length){ end(true, null); return; }
+  var p = rounds[cur];
+  okSide = Math.random() < .5 ? "a" : "b";                          // the key stays in JS, never in the DOM
+  $("txt-a").textContent = okSide === "a" ? p.ok : p.bad;
+  $("txt-b").textContent = okSide === "a" ? p.bad : p.ok;
+  $("card-a").className = "choice-card"; $("card-b").className = "choice-card";
+  $("round-cur").textContent = cur + 1;
+  $("progress-fill").style.width = (cur / rounds.length * 100) + "%";
+  $("streak-badge").textContent = streak;
+  live = true;
+}
+function flash(t, cls){ var f = $("feedback"); f.textContent = t; f.className = "visible " + cls; setTimeout(function(){ f.className = ""; }, 650); }
+function choose(side){
+  if(!live) return;                                                  // lock first
+  live = false;
+  var card = $("card-" + side);
+  if(side === okSide){
+    card.classList.add("flash-correct"); streak++; $("streak-badge").textContent = streak; sndOk(); flash("✓", "correct");
+    setTimeout(function(){ cur++; load(); }, 520);
+  } else {
+    card.classList.add("flash-wrong"); sndNo(); flash("✗", "wrong");
+    var picked = $("txt-" + side).textContent;
+    setTimeout(function(){ end(false, picked); }, 900);
+  }
+}
+function end(won, picked){
+  clearInterval(sw); live = false; ms = Date.now() - t0; $("timer-val").textContent = fmt(ms);
+  if(won){
+    sndWin();
+    var isBest = best === null || ms < best; if(isBest) best = ms;
+    $("end-title").textContent = "⚡ Perfect run!";
+    $("end-summary").innerHTML = "Time: <strong>" + fmt(ms) + "</strong><br>All <strong>" + rounds.length + "</strong> sentences right";
+    $("end-cmp").innerHTML = "";
+    $("end-best").textContent = isBest ? "Your best time this session. Nothing is saved on this computer." : "Your best this session: " + fmt(best) + ". Nothing is saved on this computer.";
+  } else {
+    var p = rounds[cur];
+    $("end-title").textContent = "💥 Run over";
+    $("end-summary").innerHTML = "Right in a row: <strong>" + streak + "</strong> / " + rounds.length + " · Time: <strong>" + fmt(ms) + "</strong>";
+    $("end-cmp").innerHTML =
+      '<div class="row you"><span class="lab">You clicked</span><span class="t">' + esc(picked) + '</span></div>' +
+      '<div class="row right"><span class="lab">Correct</span>' + esc(p.ok) + '</div>' +
+      '<div class="why">' + esc(p.why) + '</div>';
+    $("end-best").textContent = best === null ? "No perfect run yet this session." : "Your best perfect run this session: " + fmt(best) + ".";
+  }
+  $("progress-fill").style.width = won ? "100%" : $("progress-fill").style.width;
+  $("end-screen").classList.add("visible");
+}
+function start(){
+  rounds = shuffle(PAIRS).slice(0, ROUNDS); cur = 0; streak = 0; live = false;
+  $("round-tot").textContent = rounds.length;
+  $("end-screen").classList.remove("visible"); $("start-overlay").classList.remove("visible");
+  ms = 0; $("timer-val").textContent = "0:00"; clearInterval(sw); t0 = Date.now();
+  sw = setInterval(function(){ ms = Date.now() - t0; $("timer-val").textContent = fmt(ms); }, 250);
+  load();
+}
+$("card-a").addEventListener("click", function(){ choose("a"); });
+$("card-b").addEventListener("click", function(){ choose("b"); });
+$("btn-start").addEventListener("click", start);
+$("btn-again").addEventListener("click", start);
+document.addEventListener("keydown", function(e){
+  if(e.key === "1" || e.key === "ArrowUp") choose("a");
+  if(e.key === "2" || e.key === "ArrowDown") choose("b");
+  if(e.key === "Enter" && $("end-screen").classList.contains("visible")){ e.preventDefault(); start(); }
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overload: Do personality tests work? (Y3 revision)</title>
+<style>
+#ovl-game {
+  --p0:   #2563eb; --p0-l: #dbeafe; --p0-d: #1e40af;
+  --p1:   #ea580c; --p1-l: #ffedd5; --p1-d: #9a3412;
+  --cream:#f8fafc; --ink:#1c1917; --muted:#78716c; --line:#e7e5e4;
+  --charge:#ca8a04; --charge-l:#fef3c7; --good:#15803d; --bad:#b91c1c;
+  --radius: 12px;
+  font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+  background: var(--cream); color: var(--ink);
+  min-height: 100vh; padding: 16px 12px 28px; box-sizing: border-box;
+}
+#ovl-game *, #ovl-game *::before, #ovl-game *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; background: #f8fafc; }
+#ovl-game .ovl-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+#ovl-game h1 { text-align: center; font-size: 1.9rem; font-weight: 900; letter-spacing: 3px; }
+#ovl-game .ovl-sub { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: -8px; letter-spacing: 0.04em; }
+#ovl-game [hidden] { display: none !important; }
+#ovl-game button { font-family: inherit; cursor: pointer; }
+
+/* ---------- start ---------- */
+#ovl-game .ovl-rules {
+  background: white; border: 1.5px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; font-size: 0.95rem; line-height: 1.5;
+}
+#ovl-game .ovl-rules p { margin-bottom: 8px; }
+#ovl-game .ovl-rules p:last-child { margin-bottom: 0; }
+#ovl-game .ovl-rules b { color: var(--charge); }
+#ovl-game .ovl-setup { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+#ovl-game .ovl-field {
+  background: white; border: 1.5px solid var(--line); border-radius: var(--radius);
+  padding: 10px 14px; display: flex; flex-direction: column; gap: 6px;
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+}
+#ovl-game .ovl-field input, #ovl-game .ovl-field select {
+  font: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 8px; background: white;
+}
+#ovl-game .ovl-field.p0 { border-color: var(--p0); }
+#ovl-game .ovl-field.p1 { border-color: var(--p1); }
+#ovl-game .ovl-go {
+  align-self: center; background: var(--ink); color: white; border: none;
+  border-radius: var(--radius); padding: 14px 44px; font-size: 1.15rem; font-weight: 800;
+}
+#ovl-game .ovl-go:hover { background: #44403c; }
+
+/* ---------- players ---------- */
+#ovl-game .ovl-players { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#ovl-game .ovl-player {
+  background: white; border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  opacity: 0.55; transition: opacity 0.15s, box-shadow 0.15s;
+}
+#ovl-game .ovl-player.ovl-active { opacity: 1; }
+#ovl-game .ovl-player.p0.ovl-active { border-color: var(--p0); box-shadow: 0 0 0 4px var(--p0-l); }
+#ovl-game .ovl-player.p1.ovl-active { border-color: var(--p1); box-shadow: 0 0 0 4px var(--p1-l); }
+#ovl-game .ovl-pname { font-weight: 800; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ovl-game .p0 .ovl-pname { color: var(--p0-d); }
+#ovl-game .p1 .ovl-pname { color: var(--p1-d); }
+#ovl-game .ovl-turns { font-size: 0.75rem; color: var(--muted); }
+#ovl-game .ovl-battery { display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+#ovl-game .ovl-battery svg { width: 26px; height: 16px; }
+
+/* ---------- capacitor ---------- */
+#ovl-game .ovl-board {
+  background: white; border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 14px;
+}
+#ovl-game .ovl-who { text-align: center; font-size: 0.95rem; color: var(--muted); }
+#ovl-game .ovl-who b { color: var(--ink); }
+#ovl-game .ovl-cap { display: flex; align-items: center; gap: 12px; }
+#ovl-game .ovl-cap-label { flex: 0 0 auto; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+#ovl-game .ovl-cells { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+#ovl-game .ovl-cell {
+  height: 34px; border-radius: 6px; border: 2px solid var(--line); background: #fafaf9;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 800; color: #d6d3d1;
+}
+#ovl-game .ovl-cell.on { background: var(--charge-l); border-color: var(--charge); color: var(--charge); }
+#ovl-game .ovl-cell.next { border-style: dashed; border-color: var(--charge); color: var(--charge); }
+#ovl-game .ovl-cell.lost { background: #fee2e2; border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+#ovl-game .ovl-charge { flex: 0 0 auto; font-weight: 900; font-size: 1.4rem; color: var(--charge); min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+
+#ovl-game .ovl-q { text-align: center; display: flex; flex-direction: column; gap: 6px; }
+#ovl-game .ovl-q-head { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+#ovl-game .ovl-fr { font-size: 1.9rem; font-weight: 900; line-height: 1.15; word-break: break-word; }
+#ovl-game .ovl-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#ovl-game .ovl-opt {
+  background: white; border: 2px solid #d6d3d1; border-radius: 10px; padding: 14px 10px;
+  font-size: 1.1rem; font-weight: 800; color: var(--ink); text-align: left;
+  display: flex; gap: 10px; align-items: center;
+}
+#ovl-game .ovl-opt:not(:disabled):hover { border-color: var(--ink); }
+#ovl-game .ovl-opt:disabled { cursor: default; }
+#ovl-game .ovl-opt .k { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: #f5f5f4; color: var(--muted); font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+#ovl-game .ovl-opt.picked-good { border-color: var(--good); background: #dcfce7; color: var(--good); }
+#ovl-game .ovl-opt.picked-bad { border-color: var(--bad); background: #fee2e2; color: var(--bad); text-decoration: line-through; }
+#ovl-game .ovl-opt.was-right { border-color: var(--good); color: var(--good); }
+
+/* ---------- panels ---------- */
+#ovl-game .ovl-panel {
+  border-radius: var(--radius); padding: 14px 16px; text-align: center;
+  display: flex; flex-direction: column; gap: 10px; border: 2px solid var(--ink); background: white;
+}
+#ovl-game .ovl-panel h2 { font-size: 1.4rem; font-weight: 900; letter-spacing: 1px; }
+#ovl-game .ovl-panel.good h2 { color: var(--good); }
+#ovl-game .ovl-panel.bad { border-color: var(--bad); }
+#ovl-game .ovl-panel.bad h2 { color: var(--bad); }
+#ovl-game .ovl-panel.full h2, #ovl-game .ovl-panel.stored h2 { color: var(--charge); }
+#ovl-game .ovl-panel p { font-size: 1rem; line-height: 1.45; }
+#ovl-game .ovl-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#ovl-game .ovl-store, #ovl-game .ovl-on, #ovl-game .ovl-next {
+  border-radius: 10px; padding: 12px 10px; font-size: 1.05rem; font-weight: 800; line-height: 1.2; border: 2px solid;
+}
+#ovl-game .ovl-store { background: var(--charge-l); color: #854d0e; border-color: var(--charge); }
+#ovl-game .ovl-on { background: var(--ink); color: white; border-color: var(--ink); }
+#ovl-game .ovl-next { background: var(--ink); color: white; border-color: var(--ink); align-self: center; padding: 12px 34px; }
+#ovl-game .ovl-store small, #ovl-game .ovl-on small { display: block; font-size: 0.72rem; font-weight: 600; opacity: 0.8; margin-top: 3px; }
+#ovl-game .ovl-keyhint { font-size: 0.72rem; color: var(--muted); }
+
+/* ---------- end ---------- */
+#ovl-game .ovl-winner { text-align: center; font-size: 1.6rem; font-weight: 900; }
+#ovl-game .ovl-final { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#ovl-game .ovl-final-card { background: white; border: 2px solid var(--line); border-radius: var(--radius); padding: 14px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+#ovl-game .ovl-final-card.p0 { border-color: var(--p0); }
+#ovl-game .ovl-final-card.p1 { border-color: var(--p1); }
+#ovl-game .ovl-final-card .ovl-battery { justify-content: center; font-size: 2.2rem; }
+#ovl-game .ovl-runs { font-size: 0.85rem; color: var(--muted); }
+#ovl-game .ovl-runs .s { color: #854d0e; font-weight: 700; }
+#ovl-game .ovl-runs .b { color: var(--bad); font-weight: 700; }
+#ovl-game .ovl-missed { background: white; border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px 16px; }
+#ovl-game .ovl-missed h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+#ovl-game table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+#ovl-game td { padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+#ovl-game td.x { color: var(--bad); text-decoration: line-through; }
+#ovl-game td.ok { color: var(--good); font-weight: 700; }
+#ovl-game .ovl-endbtns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+#ovl-game .ovl-ghost { background: white; color: var(--ink); border: 2px solid var(--ink); border-radius: 10px; padding: 12px 26px; font-size: 1rem; font-weight: 800; }
+
+@media (max-width: 600px) {
+  #ovl-game .ovl-setup, #ovl-game .ovl-final { grid-template-columns: 1fr; }
+  #ovl-game .ovl-opts, #ovl-game .ovl-choice { grid-template-columns: 1fr; }
+  #ovl-game .ovl-fr { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div id="ovl-game">
+<div class="ovl-inner">
+
+  <!-- ===== start ===== -->
+  <section id="ovl-start" class="ovl-inner">
+    <h1>OVERLOAD</h1>
+    <p class="ovl-sub">Do personality tests work? (Y3 revision) · 28 words · two players</p>
+    <div class="ovl-rules">
+      <p>On your turn, read the definition: pick the right word from four.</p>
+      <p>Each right answer <b>charges your capacitor</b> by 10. The charge climbs: 10, 20, 30, 40, 50.</p>
+      <p>After each right answer, choose: <b>store</b> the charge in your battery, where it is safe, or <b>charge on</b> and put all of it at risk for 10 more.</p>
+      <p>One wrong answer <b>blows the fuse</b>: the charge you did not store is lost, and your turn ends. Five right answers in a row and the capacitor is full: it stores itself.</p>
+      <p>Same number of turns each. The fuller battery wins.</p>
+    </div>
+    <div class="ovl-setup">
+      <label class="ovl-field p0">Player 1<input id="ovl-n0" maxlength="16" value="Player 1"></label>
+      <label class="ovl-field p1">Player 2<input id="ovl-n1" maxlength="16" value="Player 2"></label>
+      <label class="ovl-field">Turns each
+        <select id="ovl-nturns"><option value="4">4 turns</option><option value="5" selected>5 turns</option><option value="6">6 turns</option></select>
+      </label>
+    </div>
+    <button class="ovl-go" id="ovl-startbtn">Power up</button>
+  </section>
+
+  <!-- ===== game ===== -->
+  <section id="ovl-play" class="ovl-inner" hidden>
+    <div class="ovl-players">
+      <div class="ovl-player p0" id="ovl-pp0">
+        <div><div class="ovl-pname" id="ovl-pn0"></div><div class="ovl-turns" id="ovl-pt0"></div></div>
+        <div class="ovl-battery"><svg viewBox="0 0 26 16"><rect x="1" y="1" width="21" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="23" y="5" width="2.5" height="6" fill="currentColor"/></svg><span id="ovl-pb0">0</span></div>
+      </div>
+      <div class="ovl-player p1" id="ovl-pp1">
+        <div><div class="ovl-pname" id="ovl-pn1"></div><div class="ovl-turns" id="ovl-pt1"></div></div>
+        <div class="ovl-battery"><svg viewBox="0 0 26 16"><rect x="1" y="1" width="21" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="23" y="5" width="2.5" height="6" fill="currentColor"/></svg><span id="ovl-pb1">0</span></div>
+      </div>
+    </div>
+
+    <div class="ovl-board">
+      <div class="ovl-who" id="ovl-who"></div>
+      <div class="ovl-cap">
+        <span class="ovl-cap-label">Capacitor</span>
+        <div class="ovl-cells" id="ovl-cells"></div>
+        <span class="ovl-charge" id="ovl-charge">0</span>
+      </div>
+      <div class="ovl-q">
+        <div class="ovl-q-head" id="ovl-qhead"></div>
+        <div class="ovl-fr" id="ovl-fr"></div>
+      </div>
+      <div class="ovl-opts" id="ovl-opts"></div>
+    </div>
+
+    <div class="ovl-panel good" id="ovl-p-right" hidden>
+      <h2 id="ovl-right-h"></h2>
+      <div class="ovl-choice">
+        <button class="ovl-store" id="ovl-storebtn"></button>
+        <button class="ovl-on" id="ovl-onbtn"></button>
+      </div>
+      <div class="ovl-keyhint">S to store · C to charge on</div>
+    </div>
+
+    <div class="ovl-panel" id="ovl-p-end" hidden>
+      <h2 id="ovl-end-h"></h2>
+      <p id="ovl-end-p"></p>
+      <button class="ovl-next" id="ovl-nextbtn">Next player</button>
+      <div class="ovl-keyhint">or press Enter</div>
+    </div>
+  </section>
+
+  <!-- ===== end ===== -->
+  <section id="ovl-end" class="ovl-inner" hidden>
+    <h1>POWER DOWN</h1>
+    <div class="ovl-winner" id="ovl-winner"></div>
+    <div class="ovl-final">
+      <div class="ovl-final-card p0"><div class="ovl-pname" id="ovl-fn0"></div><div class="ovl-battery"><span id="ovl-fb0"></span></div><div class="ovl-runs" id="ovl-fr0"></div></div>
+      <div class="ovl-final-card p1"><div class="ovl-pname" id="ovl-fn1"></div><div class="ovl-battery"><span id="ovl-fb1"></span></div><div class="ovl-runs" id="ovl-fr1"></div></div>
+    </div>
+    <div class="ovl-missed" id="ovl-missed"></div>
+    <div class="ovl-endbtns">
+      <button class="ovl-go" id="ovl-againbtn">Play again</button>
+      <button class="ovl-ghost" id="ovl-menubtn">Change players</button>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+(function () {
+  // [French, correct English, distractor 1, 2, 3], generated from the session's quiz workbook.
+  var WORDS = [
+[
+"A set of written questions used to collect information from people.",
+"a questionnaire",
+"an interview",
+"a checklist",
+"a report"
+],
+[
+"A sign or measure that shows what something is like.",
+"an indicator",
+"an indication",
+"a symptom",
+"a forecast"
+],
+[
+"A test or judgement of the quality or nature of something.",
+"an assessment",
+"an assignment",
+"an assumption",
+"an assertion"
+],
+[
+"The set of qualities that make one person different from another.",
+"personality",
+"personnel",
+"popularity",
+"formality"
+],
+[
+"A single feature of someone's character.",
+"a trait",
+"a trace",
+"a treat",
+"a strait"
+],
+[
+"A person who finds time alone restful and restoring.",
+"an introvert",
+"an extrovert",
+"an ambivert",
+"an introduction"
+],
+[
+"A person who draws energy from being with other people.",
+"an extrovert",
+"an introvert",
+"an ambivert",
+"an extract"
+],
+[
+"A person who enjoys company but also needs time alone.",
+"an ambivert",
+"an introvert",
+"an extrovert",
+"an ambassador"
+],
+[
+"The feeling of being nervous or uncomfortable with other people.",
+"shyness",
+"sadness",
+"laziness",
+"kindness"
+],
+[
+"Friendly and comfortable talking to new people.",
+"outgoing",
+"outstanding",
+"ongoing",
+"outspoken"
+],
+[
+"Based on what people say about themselves, not on outside observation.",
+"self-reported",
+"self-employed",
+"self-taught",
+"self-confident"
+],
+[
+"A tendency to lean one way, often without knowing it.",
+"a bias",
+"a basis",
+"a belief",
+"a bonus"
+],
+[
+"Without being aware that you are doing it.",
+"subconsciously",
+"deliberately",
+"consciously",
+"reluctantly"
+],
+[
+"Based on facts rather than on feelings or opinions.",
+"objective",
+"subjective",
+"selective",
+"effective"
+],
+[
+"How correct or exact something is.",
+"accuracy",
+"efficiency",
+"frequency",
+"urgency"
+],
+[
+"A question that makes you pick one option even if both fit you.",
+"a forced choice",
+"a free choice",
+"a first choice",
+"a multiple choice"
+],
+[
+"A fault or weakness in the design of something.",
+"a flaw",
+"a flow",
+"a claw",
+"a floor"
+],
+[
+"Not giving the same result each time.",
+"inconsistent",
+"incompetent",
+"inconvenient",
+"inexpensive"
+],
+[
+"A small difference in meaning that a strict category cannot show.",
+"a nuance",
+"a nuisance",
+"a novelty",
+"a notion"
+],
+[
+"The measures chosen to define and score something.",
+"metrics",
+"matrices",
+"mechanics",
+"graphics"
+],
+[
+"Present from birth and not learned.",
+"innate",
+"ornate",
+"infinite",
+"inmate"
+],
+[
+"Able to be shaped and changed.",
+"malleable",
+"memorable",
+"manageable",
+"valuable"
+],
+[
+"The way a person was raised as a child.",
+"upbringing",
+"uprising",
+"upgrading",
+"offspring"
+],
+[
+"Having the effect of restoring your energy.",
+"restorative",
+"restrictive",
+"decorative",
+"representative"
+],
+[
+"To shape something, or to shape yourself to fit a situation.",
+"to mould",
+"to mount",
+"to melt",
+"to mend"
+],
+[
+"To follow or go after something, such as a career.",
+"to pursue",
+"to persuade",
+"to postpone",
+"to purchase"
+],
+[
+"To stop someone from having something they should have.",
+"to deprive",
+"to derive",
+"to deliver",
+"to depress"
+],
+[
+"To be very good at something.",
+"to excel",
+"to exceed",
+"to expel",
+"to excuse"
+]
+];
+
+  var STEP = 10;        // every right answer adds STEP; the risk is what grows, not the reward
+  var FULL = 5;         // capacitor full after this many in a row: stores itself
+
+  var $ = function (id) { return document.getElementById(id); };
+  var G = null;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function show(id) { ['ovl-start', 'ovl-play', 'ovl-end'].forEach(function (s) { $(s).hidden = (s !== id); }); }
+  function worth(k) { return STEP; }                      // value of the k-th right answer in a run
+  function runTotal(k) { return STEP * k; }               // charge after k right answers
+
+  // ---------- game flow ----------
+  function newGame() {
+    G = {
+      players: [0, 1].map(function (p) {
+        return { name: ($('ovl-n' + p).value.trim() || ('Player ' + (p + 1))), battery: 0, turnsTaken: 0, runs: [] };
+      }),
+      turnsEach: parseInt($('ovl-nturns').value, 10),
+      starter: Math.random() < 0.5 ? 0 : 1,
+      deck: [], missed: [], phase: 'idle', over: false
+    };
+    G.active = G.starter;
+    $('ovl-pn0').textContent = G.players[0].name;
+    $('ovl-pn1').textContent = G.players[1].name;
+    show('ovl-play');
+    startTurn();
+  }
+
+  // Each word once before any word comes back, so a blown fuse can show the answer safely.
+  function drawWord() {
+    if (!G.deck.length) G.deck = shuffle(WORDS.slice());
+    return G.deck.pop();
+  }
+
+  function startTurn() {
+    G.run = 0;           // right answers in a row this turn
+    renderPlayers();
+    ask();
+  }
+
+  function ask() {
+    var w = drawWord();
+    var opts = shuffle([0, 1, 2, 3]);                     // 0 is the right answer; ids stay opaque
+    G.q = { fr: w[0], right: w[1], options: opts.map(function (i) { return w[1 + i]; }), rightIdx: opts.indexOf(0) };
+    G.phase = 'answer';
+    $('ovl-p-right').hidden = true; $('ovl-p-end').hidden = true;
+    $('ovl-who').innerHTML = '<b>' + esc(G.players[G.active].name) + '</b>, turn ' +
+      (G.players[G.active].turnsTaken + 1) + ' of ' + G.turnsEach;
+    $('ovl-qhead').textContent = 'For +' + worth(G.run + 1);
+    $('ovl-fr').textContent = G.q.fr;
+    $('ovl-opts').innerHTML = G.q.options.map(function (o, i) {
+      return '<button class="ovl-opt" id="ovl-o' + i + '"><span class="k">' + (i + 1) + '</span><span>' + esc(o) + '</span></button>';
+    }).join('');
+    G.q.options.forEach(function (_, i) { $('ovl-o' + i).addEventListener('click', function () { answer(i); }); });
+    renderCap();
+  }
+
+  function answer(i) {
+    if (!G || G.phase !== 'answer') return;               // lock first: a double-click cannot answer twice
+    G.phase = 'judged';
+    for (var k = 0; k < 4; k++) $('ovl-o' + k).disabled = true;
+    if (i === G.q.rightIdx) {
+      $('ovl-o' + i).classList.add('picked-good');
+      G.run++;
+      if (G.run >= FULL) { endTurn('full'); return; }
+      G.phase = 'choose';
+      renderCap();
+      $('ovl-right-h').textContent = 'Right! +' + worth(G.run);
+      $('ovl-storebtn').innerHTML = 'Store ' + runTotal(G.run) + '<small>safe in your battery, turn ends</small>';
+      $('ovl-onbtn').innerHTML = 'Charge on<small>risk ' + runTotal(G.run) + ' for +' + worth(G.run + 1) + '</small>';
+      $('ovl-p-right').hidden = false;
+    } else {
+      $('ovl-o' + i).classList.add('picked-bad');
+      $('ovl-o' + G.q.rightIdx).classList.add('was-right');   // the word will not come back this round
+      G.missed.push({ who: G.active, fr: G.q.fr, chose: G.q.options[i], right: G.q.right });
+      endTurn('blown');
+    }
+  }
+
+  function store() { if (G && G.phase === 'choose') endTurn('stored'); }
+  function chargeOn() { if (G && G.phase === 'choose') ask(); }
+
+  function endTurn(how) {
+    G.phase = 'turnover';
+    var pl = G.players[G.active], charge = runTotal(G.run);
+    var banked = how === 'blown' ? 0 : charge;
+    pl.battery += banked;
+    pl.turnsTaken++;
+    pl.runs.push({ how: how, charge: charge, banked: banked });
+    renderCap(how === 'blown');
+    renderPlayers();
+    $('ovl-p-right').hidden = true;
+    var panel = $('ovl-p-end');
+    panel.className = 'ovl-panel ' + (how === 'blown' ? 'bad' : how === 'full' ? 'full' : 'stored');
+    if (how === 'blown') {
+      $('ovl-end-h').textContent = 'FUSE BLOWN';
+      $('ovl-end-p').innerHTML = esc(G.q.fr) + ' = <b style="color:var(--good)">' + esc(G.q.right) + '</b>. ' +
+        (charge ? charge + ' charge lost.' : 'Nothing was charged yet.');
+    } else if (how === 'full') {
+      $('ovl-end-h').textContent = 'FULLY CHARGED';
+      $('ovl-end-p').innerHTML = 'Five in a row: <b>' + charge + '</b> stored automatically.';
+    } else {
+      $('ovl-end-h').textContent = 'STORED';
+      $('ovl-end-p').innerHTML = '<b>' + charge + '</b> safe in ' + esc(pl.name) + '’s battery.';
+    }
+    var last = G.players[0].turnsTaken >= G.turnsEach && G.players[1].turnsTaken >= G.turnsEach;
+    $('ovl-nextbtn').textContent = last ? 'See the results' : 'Next player';
+    panel.hidden = false;
+    $('ovl-nextbtn').focus();
+  }
+
+  function nextPlayer() {
+    if (!G || G.phase !== 'turnover') return;
+    if (G.players[0].turnsTaken >= G.turnsEach && G.players[1].turnsTaken >= G.turnsEach) { endGame(); return; }
+    G.active = 1 - G.active;
+    startTurn();
+  }
+
+  function endGame() {
+    G.phase = 'over'; G.over = true;
+    var b0 = G.players[0].battery, b1 = G.players[1].battery;
+    $('ovl-winner').textContent = b0 === b1 ? "It's a draw!" : (b0 > b1 ? G.players[0].name : G.players[1].name) + ' wins!';
+    [0, 1].forEach(function (p) {
+      var pl = G.players[p];
+      $('ovl-fn' + p).textContent = pl.name;
+      $('ovl-fb' + p).textContent = pl.battery;
+      $('ovl-fr' + p).innerHTML = pl.runs.map(function (r) {
+        return r.how === 'blown' ? '<span class="b">blown' + (r.charge ? ' (−' + r.charge + ')' : '') + '</span>'
+                                 : '<span class="s">' + r.banked + (r.how === 'full' ? ' full' : '') + '</span>';
+      }).join(' · ');
+    });
+    $('ovl-missed').innerHTML = G.missed.length
+      ? '<h3>Words that blew a fuse</h3><table>' + G.missed.map(function (m) {
+          return '<tr><td>' + esc(m.fr) + '</td><td class="x">' + esc(m.chose) + '</td><td class="ok">' + esc(m.right) +
+                 '</td><td>' + esc(G.players[m.who].name) + '</td></tr>';
+        }).join('') + '</table>'
+      : '<h3>No fuse blown all game</h3>';
+    show('ovl-end');
+  }
+
+  // ---------- rendering ----------
+  function renderPlayers() {
+    [0, 1].forEach(function (p) {
+      var pl = G.players[p];
+      $('ovl-pb' + p).textContent = pl.battery;
+      $('ovl-pt' + p).textContent = 'Turns: ' + pl.turnsTaken + ' / ' + G.turnsEach;
+      $('ovl-pp' + p).classList.toggle('ovl-active', p === G.active && !G.over);
+    });
+  }
+  function renderCap(blown) {
+    var html = '';
+    for (var k = 1; k <= FULL; k++) {
+      var cls = k <= G.run ? (blown ? 'on lost' : 'on') : (k === G.run + 1 && G.phase === 'answer' ? 'next' : '');
+      html += '<div class="ovl-cell ' + cls + '">' + runTotal(k) + '</div>';
+    }
+    $('ovl-cells').innerHTML = html;
+    $('ovl-charge').textContent = blown ? 0 : runTotal(G.run);
+  }
+
+  // ---------- input ----------
+  $('ovl-startbtn').addEventListener('click', newGame);
+  $('ovl-againbtn').addEventListener('click', newGame);
+  $('ovl-menubtn').addEventListener('click', function () { show('ovl-start'); });
+  $('ovl-storebtn').addEventListener('click', store);
+  $('ovl-onbtn').addEventListener('click', chargeOn);
+  $('ovl-nextbtn').addEventListener('click', nextPlayer);
+  document.addEventListener('keydown', function (e) {
+    if (!G || $('ovl-play').hidden || e.repeat) return;
+    if (e.target && /INPUT|SELECT/.test(e.target.tagName)) return;
+    var k = e.key.toLowerCase();
+    if (G.phase === 'answer' && /^[1-4]$/.test(k)) { answer(parseInt(k, 10) - 1); return; }
+    if (G.phase === 'choose' && k === 's') { store(); return; }
+    if (G.phase === 'choose' && k === 'c') { chargeOn(); return; }
+    if (G.phase === 'turnover' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextPlayer(); }
+  });
+
+  // exposed for testing from the console
+  window.OVL = { newGame: newGame, answer: answer, store: store, chargeOn: chargeOn, nextPlayer: nextPlayer, state: function () { return G; } };
+})();
+</script>
+</body>
+</html>

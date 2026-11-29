@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Word: S5 revision: personality, driverless cars, energy and AI</title>
+<!-- Built by S5 revision/make_s5_revision.py from the S3 page. Change the words in the script, not here. -->
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#14202b;--muted:#5b6b7c;--paper:#f4f7fa;--card:#fff;--line:#d9e0ea;
+    --teal:#0891B2;--teal-d:#0e6f88;--teal-bg:#e0f4f9;--orange:#F97316;--orange-bg:#fff1e6;
+    --ok:#1f8a4c;--ok-bg:#e6f5ec;--no:#b23a3a;--no-bg:#fbeaea;--gold:#b7791f;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Raleway,Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  h1{font-size:30px;margin:4px 0;color:var(--teal-d);font-weight:800}
+  h2{font-size:24px;margin:0 0 8px;color:var(--teal-d)}
+  .sub{color:var(--muted);margin:0 0 12px;font-size:16px}
+  .fr{color:var(--muted);font-size:14px;font-style:italic}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+  button{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--teal);border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--teal);color:#fff}
+  button.ghost{background:#fff;color:var(--teal-d)}
+  button:disabled{opacity:.45;cursor:default}
+  input{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%}
+  input.guess{font-size:24px;border-color:var(--orange)}
+  .hidden{display:none !important}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+  .topbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .clock{font-family:"Share Tech Mono",monospace;font-size:52px;line-height:1;color:var(--teal-d)}
+  .clock.low{color:var(--no)}
+  .bank{font-family:"Share Tech Mono",monospace;font-size:40px;color:var(--gold);line-height:1;text-align:right}
+  .bank small{font-size:15px;color:var(--muted);display:block;font-family:Raleway,sans-serif}
+  .chip{border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px;margin-right:6px}
+  .chip.ex{background:var(--teal);color:#fff} .chip.gu{background:var(--orange);color:#fff}
+  .count{font-family:"Share Tech Mono",monospace;color:var(--muted)}
+  .hold{display:block;width:100%;min-height:200px;border:3px dashed var(--teal);background:#fff;color:var(--teal-d);border-radius:16px;font-size:21px;user-select:none;-webkit-user-select:none;touch-action:none;padding:16px}
+  .hold.on{border-style:solid;background:var(--teal-bg);color:var(--ink)}
+  .hold .w{font-size:38px;font-weight:800;color:var(--teal-d);display:block;margin:6px 0}
+  .hold .f{font-size:17px;color:var(--muted);display:block}
+  .panel h3{margin:0 0 6px;font-size:18px}
+  .msg{min-height:30px;font-weight:800;margin-top:8px;font-size:19px}
+  .msg.ok{color:var(--ok)} .msg.no{color:var(--no)}
+  .rules li{margin-bottom:4px}
+  .big{font-size:48px;font-weight:800;color:var(--gold);font-family:"Share Tech Mono",monospace}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .keys{display:inline-block;border:2px solid var(--ink);border-bottom-width:4px;border-radius:6px;padding:0 7px;font-family:"Share Tech Mono",monospace;font-weight:bold;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Guess the Word</h1>
+  <p class="sub">S5 revision: personality tests, driverless cars, energy and AI · 40 words</p>
+
+  <!-- SETUP -->
+  <div id="setup">
+    <div class="card">
+      <b>Two players, one team.</b>
+      <ul class="rules">
+        <li>The <b>explainer</b> holds the card to see the word, then explains it <b>in English</b>: what it is, what it does, where you find it, its opposite…</li>
+        <li>Never say the word itself, part of it, or a French word.</li>
+        <li>The <b>guesser</b> types the answer. The screen checks it: <b>£10 for the team</b> for every word found.</li>
+        <li>60 seconds a round. Stuck? <b>Skip</b>, the word is gone. Four rounds: you each explain twice, from your own half of the list.</li>
+      </ul>
+      <span class="fr">Celui qui explique maintient la carte pour voir le mot, puis l'explique en anglais, sans dire le mot ni un mot français. L'autre tape sa réponse ; l'écran vérifie. 60 secondes par manche, quatre manches.</span>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div><label>Player A</label><input id="nA" value="Player A" maxlength="18"></div>
+        <div><label>Player B</label><input id="nB" value="Player B" maxlength="18"></div>
+      </div>
+      <div class="row"><button id="startGame">Start</button></div>
+    </div>
+  </div>
+
+  <!-- PLAY -->
+  <div id="play" class="hidden">
+    <div class="card">
+      <div class="topbar">
+        <div>
+          <div class="count" id="roundInfo"></div>
+          <div id="roles" style="margin-top:4px"></div>
+        </div>
+        <div class="clock" id="clock">1:00</div>
+        <div class="bank" id="bank"></div>
+      </div>
+    </div>
+
+    <div class="card" id="readyBox">
+      <h2 id="readyTitle"></h2>
+      <p id="readyText" style="margin:0 0 12px"></p>
+      <button id="goBtn">Start the 60 seconds</button>
+    </div>
+
+    <div class="grid2" id="liveBox">
+      <div class="card panel">
+        <h3 id="exTitle"></h3>
+        <button class="hold" id="holdBtn"></button>
+        <p class="fr" style="margin:8px 0 0">Maintenez appuyé (ou la barre <span class="keys">espace</span> hors du champ de réponse) : la carte disparaît dès que vous lâchez.</p>
+        <div class="row"><button class="ghost" id="skipBtn">Skip this word</button></div>
+      </div>
+      <div class="card panel">
+        <h3 id="guTitle"></h3>
+        <input class="guess" id="guess" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your guess, then Enter">
+        <div class="row"><button id="tryBtn" style="background:var(--orange);border-color:var(--orange)">Check</button></div>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="timeBox">
+      <h2 id="timeTitle"></h2>
+      <p id="timeText" style="margin:0 0 12px"></p>
+      <button id="nextRound"></button>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="end" class="hidden">
+    <div class="card">
+      <h2 id="endTitle"></h2>
+      <div class="big" id="endBank"></div>
+      <p id="endBest" style="margin:4px 0 12px"></p>
+      <div class="row">
+        <button id="againBtn">Play again (new split)</button>
+      </div>
+    </div>
+    <div class="card"><b>Every word you met</b><table id="endTable" style="margin-top:8px"></table></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WORDS = [["un trait de caractère", "trait"], ["un biais (une tendance)", "bias"], ["la timidité", "shyness"], ["sociable, à l'aise avec les gens", "outgoing"], ["autodéclaré (ce que la personne dit d'elle-même)", "self-reported"], ["inconsciemment", "subconsciously"], ["un défaut (de conception)", "flaw"], ["inné", "innate"], ["malléable", "malleable"], ["l'éducation (la façon dont on a été élevé)", "upbringing"], ["exceller", "to excel"], ["priver (quelqu'un de quelque chose)", "to deprive"], ["poursuivre (une carrière, un but)", "to pursue"], ["prendre la responsabilité (porter le chapeau)", "to take the rap"], ["indécis", "on the fence"], ["une décision évidente", "a no-brainer"], ["pile ou face (les deux se valent)", "a toss-up"], ["faire une embardée", "to swerve"], ["coincé, bloqué", "boxed in"], ["la préméditation", "forethought"], ["la malveillance", "malice"], ["les décès (les morts)", "fatalities"], ["les embouteillages", "congestion"], ["un virage en épingle", "a hairpin turn", ["hairpin bend"]], ["prendre en compte", "to factor in"], ["pénaliser", "to penalize", ["penalise"]], ["la consommation (d'énergie)", "consumption"], ["un tournant", "a turning point"], ["un centre de données", "a data centre", ["data center"]], ["la relocalisation", "reshoring"], ["parier sur", "to bet on"], ["s'intensifier", "to escalate"], ["l'échelle (l'ampleur)", "scale"], ["le réseau électrique", "the grid", ["energy grid", "power grid"]], ["une contrainte (une pression)", "strain"], ["monter en flèche", "to skyrocket"], ["les énergies renouvelables", "renewables"], ["rattraper son retard", "to play catch up", ["catch up"]], ["la charge de base", "baseload", ["base load"]], ["une croyance", "belief"]];
+  var $ = function(id){ return document.getElementById(id); };
+  var ROUND_MS = 60000, ROUNDS = 4, PER_WORD = 10;
+  var best = null;                     // this session only
+  var skew = 0; function now(){ return Date.now() + skew; }
+
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  /* ---------- answer checking: typed, normalised explicitly ---------- */
+  function norm(s){
+    return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/[-_]/g," ").replace(/[^a-z0-9' ]/g,"")
+      .replace(/\s+/g," ").trim().replace(/^(to|a|an|the) /,"");
+  }
+  function variants(ans){
+    var n = norm(ans), v = [n];
+    if(/[^su]s$/.test(n)) v.push(n.replace(/s$/,"")); else if(!/s$/.test(n)) v.push(n + "s");   // plates/plate; never across → acros
+    return v;
+  }
+  function lev(a, b){
+    var m = a.length, n = b.length, d = [], i, j;
+    for(i=0;i<=m;i++){ d[i] = [i]; } for(j=0;j<=n;j++){ d[0][j] = j; }
+    for(i=1;i<=m;i++) for(j=1;j<=n;j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1] + (a[i-1]===b[j-1]?0:1));
+    return d[m][n];
+  }
+  function check(typed, ans){            // "exact" | "near" | false
+    var t = norm(typed); if(!t) return false;
+    var v = variants(ans);
+    if(v.indexOf(t) > -1) return "exact";
+    if(v[0].length >= 6 && v.some(function(x){ return lev(t, x) <= 1; })) return "near";
+    return false;
+  }
+
+  /* ---------- game ---------- */
+  var g = null, phase = "setup", held = false, timer = null;
+  function show(id){ ["setup","play","end"].forEach(function(p){ $(p).classList.toggle("hidden", p !== id); }); window.scrollTo(0,0); }
+
+  function newGame(){
+    var pool = shuffle(WORDS.slice()), half = Math.floor(pool.length / 2);
+    g = {names:[$("nA").value.trim() || "Player A", $("nB").value.trim() || "Player B"],
+         sets:[pool.slice(0, half), pool.slice(half, half * 2)], first: Math.random() < 0.5 ? 0 : 1,
+         round:0, bank:0, log:[], cur:null, end:0};
+    show("play"); readyRound();
+  }
+  $("startGame").onclick = newGame;
+  $("againBtn").onclick = function(){ show("setup"); };
+
+  function ex(){ return (g.first + g.round) % 2; }
+  function gu(){ return 1 - ex(); }
+  function setTop(){
+    $("roundInfo").textContent = "Round " + (g.round + 1) + " of " + ROUNDS;
+    $("roles").innerHTML = '<span class="chip ex">Explains: ' + esc(g.names[ex()]) + '</span><span class="chip gu">Guesses: ' + esc(g.names[gu()]) + '</span>';
+    $("bank").innerHTML = "£" + g.bank + "<small>team bank</small>";
+  }
+  function readyRound(){
+    phase = "ready"; setTop();
+    $("clock").textContent = "1:00"; $("clock").classList.remove("low");
+    $("readyTitle").textContent = g.names[ex()] + " explains, " + g.names[gu()] + " types.";
+    $("readyText").innerHTML = g.sets[ex()].length ? "<b>" + esc(g.names[gu()]) + "</b>: hands on the keyboard. <b>" + esc(g.names[ex()]) + "</b>: hold the card, explain, never say the word." :
+      "No words left in " + esc(g.names[ex()]) + "'s half.";
+    $("readyBox").classList.remove("hidden"); $("liveBox").classList.add("hidden"); $("timeBox").classList.add("hidden");
+  }
+  $("goBtn").onclick = function(){
+    if(phase !== "ready") return;
+    if(!g.sets[ex()].length){ endRound("empty"); return; }
+    phase = "live"; g.end = now() + ROUND_MS; g.cur = g.sets[ex()].shift();
+    $("exTitle").textContent = g.names[ex()] + ": hold to see your word";
+    $("guTitle").textContent = g.names[gu()] + ": what is it?";
+    $("msg").textContent = ""; $("msg").className = "msg";
+    hideCard(); $("guess").value = ""; $("guess").disabled = false;
+    $("readyBox").classList.add("hidden"); $("liveBox").classList.remove("hidden");
+    $("guess").focus();
+    timer = setInterval(tick, 200); tick();
+  };
+  function tick(){
+    if(phase !== "live") return;
+    var left = Math.max(0, g.end - now()), s = Math.ceil(left / 1000);
+    $("clock").textContent = "0:" + (s < 10 ? "0" : "") + s;
+    if(s === 60) $("clock").textContent = "1:00";
+    $("clock").classList.toggle("low", s <= 10);
+    if(left <= 0) endRound("time");
+  }
+  function nextWord(){
+    if(g.sets[ex()].length){ g.cur = g.sets[ex()].shift(); hideCard(); return true; }
+    g.cur = null; endRound("done"); return false;
+  }
+
+  /* hold card */
+  function showCard(){
+    if(phase !== "live" || !g.cur) return;
+    held = true; $("holdBtn").classList.add("on");
+    $("holdBtn").innerHTML = '<span class="w">' + esc(g.cur[1]) + '</span><span class="f">' + esc(g.cur[0]) + '</span>' +
+      '<span class="f" style="margin-top:6px">Explain it in English. Don\'t say it, or any French.</span>';
+  }
+  function hideCard(){
+    held = false; $("holdBtn").classList.remove("on");
+    $("holdBtn").innerHTML = "Hold here to see the word<br><span style='font-size:16px;font-weight:400'>" + (g ? esc(g.names[ex()]) : "") + " only</span>";
+  }
+  var hb = $("holdBtn");
+  hb.addEventListener("pointerdown", function(e){ e.preventDefault(); showCard(); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ hb.addEventListener(ev, function(){ if(held) hideCard(); }); });
+  hb.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  document.addEventListener("keydown", function(e){
+    if(e.code === "Space" && phase === "live" && document.activeElement !== $("guess")){ e.preventDefault(); if(!e.repeat) showCard(); }
+  });
+  document.addEventListener("keyup", function(e){ if(e.code === "Space" && held) hideCard(); });
+
+  /* guessing */
+  function tryGuess(){
+    if(phase !== "live" || !g.cur) return;   // first line: nothing scores outside a live round
+    var typed = $("guess").value, r = [g.cur[1]].concat(g.cur[2] || []).reduce(function(acc, a){ var x = check(typed, a); return acc === "exact" ? acc : (x || acc); }, false);
+    if(!typed.trim()) return;
+    if(r){
+      g.bank += PER_WORD;
+      g.log.push({w:g.cur, by:ex(), ok:true, typed:typed, near:r === "near"});
+      $("msg").className = "msg ok";
+      $("msg").innerHTML = "✓ " + esc(g.cur[1]) + "! +£" + PER_WORD + (r === "near" ? ' <span style="font-weight:400;color:var(--ink)">(you typed <s>' + esc(typed) + '</s>: watch the spelling)</span>' : "");
+      $("bank").innerHTML = "£" + g.bank + "<small>team bank</small>";
+      $("guess").value = "";
+      nextWord();
+    } else {
+      $("msg").className = "msg no"; $("msg").textContent = "Not that one. Keep guessing!";
+      $("guess").select();
+    }
+  }
+  $("tryBtn").onclick = tryGuess;
+  $("guess").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); tryGuess(); } });
+  $("skipBtn").onclick = function(){
+    if(phase !== "live" || !g.cur) return;
+    g.log.push({w:g.cur, by:ex(), ok:false});
+    $("msg").className = "msg"; $("msg").innerHTML = "Skipped: it was <b>" + esc(g.cur[1]) + "</b>.";
+    nextWord();
+  };
+
+  function endRound(why){
+    if(phase !== "live" && phase !== "ready") return;
+    clearInterval(timer); phase = "between";
+    if(why === "time" && g.cur){ g.log.push({w:g.cur, by:ex(), ok:false, timeout:true}); g.cur = null; }
+    hideCard(); $("guess").disabled = true;
+    var mine = g.log.filter(function(l){ return l.by === ex() && l.round === undefined; });
+    mine.forEach(function(l){ l.round = g.round; });
+    var found = mine.filter(function(l){ return l.ok; }).length;
+    $("timeTitle").textContent = (why === "time" ? "Time! " : why === "done" ? "All of this half done! " : "") + found + (found === 1 ? " word" : " words") + " found this round.";
+    var last = mine.filter(function(l){ return !l.ok; }).map(function(l){ return l.w[1]; });
+    $("timeText").innerHTML = last.length ? "Not found: <b>" + last.map(esc).join(", ") + "</b>." : "";
+    $("nextRound").textContent = g.round + 1 < ROUNDS ? "Next round: " + g.names[gu()] + " explains" : "See the result";
+    $("liveBox").classList.add("hidden"); $("readyBox").classList.add("hidden"); $("timeBox").classList.remove("hidden");
+  }
+  $("nextRound").onclick = function(){
+    if(phase !== "between") return;
+    g.round++;
+    if(g.round < ROUNDS) readyRound(); else endGame();
+  };
+
+  function endGame(){
+    phase = "end";
+    var prev = best; if(best === null || g.bank > best) best = g.bank;
+    $("endTitle").textContent = g.names[0] + " and " + g.names[1];
+    $("endBank").textContent = "£" + g.bank;
+    $("endBest").textContent = prev === null ? "Your first game this session." : g.bank > prev ? "New best this session (it was £" + prev + ")." : "Best this session: £" + best + ".";
+    var rows = "<tr><th>Word</th><th>French</th><th>Explained by</th><th></th></tr>";
+    g.log.forEach(function(l){
+      rows += "<tr><td><b>" + esc(l.w[1]) + "</b></td><td>" + esc(l.w[0]) + "</td><td>" + esc(g.names[l.by]) + "</td><td>" +
+        (l.ok ? "✓" + (l.near ? " (typed " + esc(l.typed) + ")" : "") : l.timeout ? "time ran out" : "skipped") + "</td></tr>";
+    });
+    $("endTable").innerHTML = rows;
+    show("end");
+  }
+
+  window.GTW = {state:function(){ return {phase:phase, g:g}; }, _skew:function(ms){ skew += ms; tick(); }, _check:check};
+})();
+</script>
+</body>
+</html>
