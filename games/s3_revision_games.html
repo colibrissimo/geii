@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  S3 revision games: the menu page. One Moodle link (URL resource, Display: New window) points here.
+  Built 29 Nov 2026 (Sarah chose one menu page over seven Moodle links). Lives on the geii Pages site in games/,
+  next to the games it links to, so the links are bare file names. Edit here, in the library, then copy out.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 Revision Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14202b; --muted:#5b6b7c; --paper:#f4f7fa; --card:#fff; --line:#d9e0ea;
+  --teal:#0891B2; --teal-d:#0e6f88; --teal-bg:#e0f4f9; --orange:#F97316; --orange-d:#c2560c; --orange-bg:#fff1e6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Raleway,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+.wrap{max-width:1020px;margin:0 auto;padding:34px 16px 48px}
+header{margin-bottom:26px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.5px}
+h1 span{color:var(--teal)}
+.sub{font-size:18px;margin-top:8px;max-width:760px}
+.fr{color:var(--muted);font-size:15px;margin-top:4px;max-width:760px}
+.how{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px;flex:1 1 220px}
+.how b{color:var(--teal-d)}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:30px 0 12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+a.game{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);
+  border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+a.game:hover,a.game:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,32,43,.10);outline:none}
+a.game.speak{border-left-color:var(--orange)}
+.name{font-size:21px;font-weight:800}
+.what{font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-size:13px;font-weight:700;border-radius:20px;padding:3px 10px;background:var(--teal-bg);color:var(--teal-d)}
+.tag.o{background:var(--orange-bg);color:var(--orange-d)}
+.tag.g{background:#eef1f5;color:var(--muted)}
+footer{margin-top:36px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>S3 revision <span>games</span></h1>
+  <p class="sub">Pick a game and play with a partner. You can't play everything in one hour: play the rest at home, with a friend or someone in your family.</p>
+  <p class="fr">Choisissez un jeu et jouez à deux. Une heure ne suffit pas pour tout faire : jouez aux autres jeux chez vous, avec un ami ou quelqu'un de votre famille.</p>
+  <div class="how">
+    <div><b>Not sure where to start?</b> Breaker Duel has a bit of everything in the DS.</div>
+    <div><b>Orange</b> games are speaking games: you have to say the words out loud.</div>
+  </div>
+</header>
+
+<h2>Everything in the DS</h2>
+<div class="grid">
+  <a class="game" href="breaker_duel_S3.html">
+    <span class="name">Breaker Duel</span>
+    <span class="what">Read the question, buzz first, answer. Conditionals, vocabulary, adjective order, faux amis, pronunciation.</span>
+    <span class="tags"><span class="tag">2 players</span><span class="tag g">or solo</span><span class="tag g">all topics</span></span>
+  </a>
+</div>
+
+<h2>Pronunciation and speaking</h2>
+<div class="grid">
+  <a class="game speak" href="say_it_i_pick_S3.html">
+    <span class="name">Say it, I pick</span>
+    <span class="what">One of you reads a secret card out loud, the other picks what they heard. The six sounds of the DS, adjective order, conditionals.</span>
+    <span class="tags"><span class="tag o">2 players</span><span class="tag o">speaking</span><span class="tag g">pronunciation</span></span>
+  </a>
+  <a class="game speak" href="s3_revision_guess_the_word.html">
+    <span class="name">Guess the Word</span>
+    <span class="what">Explain the word in English without saying it. Your partner types the answer. 60 seconds a round.</span>
+    <span class="tags"><span class="tag o">2 players</span><span class="tag o">speaking</span><span class="tag g">the 40 words</span></span>
+  </a>
+</div>
+
+<h2>Grammar</h2>
+<div class="grid">
+  <a class="game" href="conditional_sentences_boardgame.html">
+    <span class="name">Conditionals board game</span>
+    <span class="what">Roll the dice, complete the sentence or say it. The rule is at the top. The best score wins, not the first to finish.</span>
+    <span class="tags"><span class="tag">2 players</span><span class="tag g">first and second conditionals</span></span>
+  </a>
+  <a class="game" href="osascomp_speed_choice.html">
+    <span class="name">OSASCOMP Speed Choice</span>
+    <span class="what">Two phrases, one in the right order. Click it, fast. One mistake and it's over. Take turns: the best time wins.</span>
+    <span class="tags"><span class="tag">1 player</span><span class="tag g">or take turns</span><span class="tag g">adjective order</span></span>
+  </a>
+</div>
+
+<h2>Vocabulary: the 40 words</h2>
+<div class="grid">
+  <a class="game" href="s3_revision_fake_word_auction.html">
+    <span class="name">Fake-Word Auction</span>
+    <span class="what">Some translations are real, some are fakes. Bid on the real ones, and don't pay for a fake.</span>
+    <span class="tags"><span class="tag">2 players</span><span class="tag g">the 40 words</span></span>
+  </a>
+  <a class="game" href="s3_revision_memory.html">
+    <span class="name">Memory</span>
+    <span class="what">Find each English word and its French partner, in as few moves as you can. Good for home.</span>
+    <span class="tags"><span class="tag">1 player</span><span class="tag g">the 40 words</span></span>
+  </a>
+</div>
+
+<footer>BUT2 GEII · S3 · DS revision</footer>
+</div>
+</body>
+</html>

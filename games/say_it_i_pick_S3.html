@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Say it, I pick</title>
+<!-- Built by make_say_it_i_pick.py from this template. Edit the decks in the .py, never the generated HTML. -->
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#14202b;--muted:#5b6b7c;--paper:#f4f7fa;--card:#fff;--line:#d9e0ea;
+    --teal:#0891B2;--teal-d:#0e6f88;--teal-bg:#e0f4f9;--orange:#F97316;--orange-bg:#fff1e6;
+    --ok:#1f8a4c;--ok-bg:#e6f5ec;--no:#b23a3a;--no-bg:#fbeaea;--gold:#b7791f;--gold-bg:#fdf4e3;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Raleway,Verdana,Arial,sans-serif;font-size:18px;line-height:1.45}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  h1{font-size:30px;margin:4px 0;color:var(--teal-d);font-weight:800}
+  h2{font-size:24px;margin:0 0 8px;color:var(--teal-d)}
+  .mono{font-family:"Share Tech Mono",ui-monospace,monospace}
+  .sub{color:var(--muted);margin:0 0 12px;font-size:16px}
+  .fr{color:var(--muted);font-size:14px;font-style:italic}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+  button{font-family:inherit;font-size:17px;font-weight:700;border:2px solid var(--teal);border-radius:10px;padding:10px 18px;cursor:pointer;background:var(--teal);color:#fff}
+  button.ghost{background:#fff;color:var(--teal-d)}
+  button:disabled{opacity:.45;cursor:default}
+  input{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:8px;width:100%}
+  .hidden{display:none !important}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:700px){.grid2{grid-template-columns:1fr}}
+  .decks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:820px){.decks{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.decks{grid-template-columns:1fr}}
+  .deck{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);font-weight:700;min-height:86px}
+  .deck:hover{border-color:var(--teal)}
+  .deck .s{display:block;font-family:"Share Tech Mono",monospace;font-size:14px;color:var(--muted);font-weight:400;margin-top:4px}
+  .deck.gram{border-left:6px solid var(--orange)} .deck.pron{border-left:6px solid var(--teal)}
+  .sec{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+  .rule{padding:12px 14px;background:var(--teal-bg);border-radius:10px;font-size:17px}
+  .rule .fr{display:block;margin-top:6px}
+  .topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .bank{font-family:"Share Tech Mono",monospace;font-size:40px;color:var(--gold);line-height:1}
+  .bank small{font-size:15px;color:var(--muted);display:block;font-family:Raleway,sans-serif}
+  .roles{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+  .chip.sp{background:var(--teal);color:#fff} .chip.li{background:var(--orange);color:#fff}
+  .count{font-family:"Share Tech Mono",monospace;color:var(--muted)}
+  .who{font-size:22px;font-weight:800;margin:6px 0}
+  .hold{display:block;width:100%;min-height:190px;border:3px dashed var(--teal);background:#fff;color:var(--teal-d);border-radius:16px;font-size:22px;user-select:none;-webkit-user-select:none;touch-action:none;padding:16px}
+  .hold.on{border-style:solid;background:var(--teal-bg);color:var(--ink);text-align:left;font-size:20px}
+  .sline{padding:8px 0;border-bottom:1px solid var(--line)}
+  .sline:last-child{border-bottom:0}
+  .sline .say{font-size:26px;font-weight:800;color:var(--teal-d)}
+  .sline .hint{font-size:16px;color:var(--muted)}
+  .purpose{display:inline-block;background:var(--orange);color:#fff;font-size:13px;font-weight:800;border-radius:6px;padding:1px 7px;margin-left:6px}
+  .cue{display:inline-block;font-size:16px;font-weight:800;border-radius:8px;padding:3px 10px;color:#fff}
+  .cue.real{background:var(--ok)} .cue.imag{background:#6b46c1}
+  .slot{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+  .slot .stem{font-size:22px;font-weight:800;margin-bottom:8px}
+  .slot .n{font-family:"Share Tech Mono",monospace;color:var(--muted);margin-right:8px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opts.four{grid-template-columns:1fr}
+  @media (max-width:600px){.opts{grid-template-columns:1fr}}
+  .opt{border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:700;text-align:left;padding:12px 14px;border-radius:10px;min-height:54px;font-size:19px}
+  .opt .lab{display:block;font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .opt.sel{border-color:var(--orange);background:var(--orange-bg)}
+  .res{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .res.ok{border-color:var(--ok);background:var(--ok-bg)} .res.no{border-color:var(--no);background:var(--no-bg)}
+  .res .mk{font-size:26px;font-weight:800;min-width:28px;text-align:center}
+  .res.ok .mk{color:var(--ok)} .res.no .mk{color:var(--no)}
+  .res .body{flex:1}
+  .res .eng{font-size:15px;color:var(--ink);margin-top:3px}
+  .strike{text-decoration:line-through;color:var(--no)}
+  .play{background:#fff;color:var(--teal-d);border:2px solid var(--teal);padding:4px 10px;font-size:15px;border-radius:8px;margin:2px 4px 0 0}
+  .gopt{border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;background:#fff;display:flex;gap:10px;align-items:center}
+  .gopt.key{border-color:var(--ok);background:var(--ok-bg)} .gopt.heard{border-color:var(--no);background:var(--no-bg)}
+  .gopt.key.heard{border-color:var(--ok);background:var(--ok-bg)}
+  .tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;color:#fff;white-space:nowrap;margin-left:auto}
+  .tag.k{background:var(--ok)} .tag.h{background:var(--no)} .tag.hk{background:var(--ok)}
+  .status{font-weight:800;font-size:20px;margin:6px 0 10px}
+  .status.ok{color:var(--ok)} .status.no{color:var(--no)}
+  .big{font-size:48px;font-weight:800;color:var(--gold);font-family:"Share Tech Mono",monospace}
+  table{border-collapse:collapse;width:100%;font-size:15px}
+  td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  .keys{display:inline-block;border:2px solid var(--ink);border-bottom-width:4px;border-radius:6px;padding:0 7px;font-family:"Share Tech Mono",monospace;font-weight:bold;background:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Say it, I pick <span class="mono" style="font-size:16px;color:var(--muted)">S3 revision</span></h1>
+  <p class="sub">Two players, one team. One says it, the other picks what they heard.</p>
+
+  <!-- HOME -->
+  <div id="home">
+    <div class="card">
+      <b>How it works.</b> The <b>speaker</b> holds the card and says what it asks, out loud. The <b>listener</b> looks away while the card is open, then picks what they heard.
+      Your team earns money <b>only when the listener picks what the card asked</b>. So say it clearly, and listen hard. You swap roles on every card.
+      <span class="fr" style="display:block;margin-top:6px">Deux joueurs, une seule équipe. Celui qui parle maintient la carte appuyée et dit à voix haute ce qu'elle demande. L'autre regarde ailleurs, puis choisit ce qu'il a entendu. Vous gagnez de l'argent seulement si le choix correspond à la carte. On échange les rôles à chaque carte.</span>
+    </div>
+    <div class="sec">Pronunciation: one game per sound</div>
+    <div class="decks" id="pronDecks"></div>
+    <div class="sec">Grammar</div>
+    <div class="decks" id="gramDecks"></div>
+  </div>
+
+  <!-- DECK PAGE -->
+  <div id="deckPage" class="hidden">
+    <div class="card">
+      <h2 id="dpTitle"></h2>
+      <div class="rule" id="dpRule"></div>
+      <p id="dpNote" style="margin:12px 0 0"></p>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div><label>Player A</label><input id="nA" value="Player A" maxlength="18"></div>
+        <div><label>Player B</label><input id="nB" value="Player B" maxlength="18"></div>
+      </div>
+      <p class="sub" style="margin-top:10px" id="dpLen"></p>
+      <div class="row">
+        <button id="startBtn">Start</button>
+        <button id="backHome" class="ghost">Choose another game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLAY -->
+  <div id="playPage" class="hidden">
+    <div class="card">
+      <div class="topbar">
+        <div>
+          <div style="font-weight:800" id="pTitle"></div>
+          <div class="count" id="pCount"></div>
+        </div>
+        <div class="roles" id="pRoles"></div>
+        <div class="bank" id="pBank"></div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost" id="ruleBtn" style="padding:4px 12px;font-size:15px">Show the rule</button>
+      </div>
+      <div class="rule hidden" id="pRule" style="margin-top:8px"></div>
+    </div>
+
+    <!-- phase 1: speak -->
+    <div class="card" id="phSpeak">
+      <div class="who" id="spWho"></div>
+      <p style="margin:0 0 10px" id="spInstr"></p>
+      <button class="hold" id="holdBtn"></button>
+      <p class="fr" style="margin:8px 0 0">Maintenez appuyé pour lire la carte (ou la barre <span class="keys">espace</span>). Elle disparaît dès que vous lâchez.</p>
+      <div class="row"><button id="saidBtn" disabled></button></div>
+    </div>
+
+    <!-- phase 2: pick -->
+    <div class="card hidden" id="phPick">
+      <div class="who" id="liWho"></div>
+      <div id="slots"></div>
+      <div class="row"><button id="confirmBtn" disabled>That's what I heard</button></div>
+    </div>
+
+    <!-- phase 3: reveal -->
+    <div class="card hidden" id="phReveal">
+      <div class="status" id="rvStatus"></div>
+      <div id="rvBody"></div>
+      <div class="rule hidden" id="rvRule" style="margin-top:8px"></div>
+      <div class="row"><button id="nextBtn">Next card</button></div>
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="endPage" class="hidden">
+    <div class="card">
+      <h2 id="eTitle"></h2>
+      <div class="big" id="eBank"></div>
+      <p id="eBest" style="margin:4px 0 12px"></p>
+      <div class="row">
+        <button id="againBtn">Play again (new cards)</button>
+        <button id="endHome" class="ghost">Choose another game</button>
+      </div>
+    </div>
+    <div class="card">
+      <b>Every card, as asked and as heard</b>
+      <table id="eTable" style="margin-top:8px"></table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DATA = {"decks": [{"id": "h", "kind": "pron", "title": "Breathe the H", "s": "s25", "pool": [{"t": "pair", "o": ["heat", "eat"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hair", "air"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["harm", "arm"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hold", "old"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hand", "and"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hill", "ill"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hate", "eight"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["heart", "art"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["high", "eye"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hear", "ear"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hedge", "edge"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hit", "it"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hat", "at"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "pair", "o": ["hall", "all"], "h": ["breathe the H: a puff of air", "no H: start on the vowel"]}, {"t": "way", "w": "honest", "o": ["ON-ist", "HON-ist"], "l": ["English", "Wrong: silent H said"]}, {"t": "way", "w": "hour", "o": ["OW-uh", "HOW-uh"], "l": ["English", "Wrong: silent H said"]}, {"t": "way", "w": "vehicle", "o": ["VEE-uh-kul", "VEE-HEE-kul"], "l": ["English", "Wrong: silent H said"]}, {"t": "way", "w": "exhaust", "o": ["eg-ZAWST", "ex-HAWST"], "l": ["English", "Wrong: silent H said"]}, {"t": "way", "w": "engineer", "o": ["en-ji-NEER", "h-en-ji-NEER"], "l": ["English", "Wrong: invented H"]}, {"t": "way", "w": "energy", "o": ["EN-uh-jee", "h-EN-uh-jee"], "l": ["English", "Wrong: invented H"]}], "clips": "h", "rule": "<b>/h/ is breath, not noise.</b> Hand in front of your mouth: <i>house, happy, behind</i>, you feel the air. Two French traps: dropping it (<i>'ouse, 'appy</i>) and adding it where there is none (<i>h-engineer, h-energy</i>). Silent H: <i>hour, honest, honour, vehicle</i>, and <i>exhaust</i> = eg-ZAWST.", "fr": "Le H anglais est un souffle. Ne le supprimez pas, et ne l'ajoutez pas devant une voyelle."}, {"id": "vr", "kind": "pron", "title": "Vowel reduction", "s": "s26", "pool": [{"t": "way", "w": "capacitor", "o": ["kuh-PASS-i-tuh", "KA-PA-SI-TOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "sensor", "o": ["SEN-suh", "SEN-SOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "resistor", "o": ["ri-ZIS-tuh", "RE-ZIS-TOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "generator", "o": ["JEN-uh-ray-tuh", "JE-NE-RA-TOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "signal", "o": ["SIG-nul", "SIG-NAL"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "connector", "o": ["kuh-NEK-tuh", "KON-NEK-TOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "motor", "o": ["MOH-tuh", "MO-TOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "digital", "o": ["DIJ-i-tul", "DI-JI-TAL"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "metal", "o": ["MET-ul", "ME-TAL"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "conductor", "o": ["kun-DUK-tuh", "KON-DUK-TOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "voltage", "o": ["VOHL-tij", "VOL-TAJE"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "minute", "o": ["MIN-it", "MI-NUTE"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "circuit", "o": ["SUH-kit", "SIR-KWEET"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "actor", "o": ["AK-tuh", "AK-TOR"], "l": ["English", "Every vowel full"]}, {"t": "way", "w": "banana", "o": ["buh-NAH-nuh", "BA-NA-NA"], "l": ["English", "Every vowel full"]}, {"t": "pair", "o": ["resist", "resistor"], "h": ["ri-ZIST: stop on the T", "ri-ZIS-tuh: the -or is tiny, but it is there"]}, {"t": "pair", "o": ["connect", "connector"], "h": ["kuh-NEKT: stop on the T", "kuh-NEK-tuh: the -or is tiny, but it is there"]}, {"t": "pair", "o": ["conduct", "conductor"], "h": ["kun-DUKT: stop on the T", "kun-DUK-tuh: the -or is tiny, but it is there"]}, {"t": "pair", "o": ["drive", "driver"], "h": ["DRIVE: stop on the V", "DRY-vuh: one tiny extra syllable"]}, {"t": "pair", "o": ["dress", "address"], "h": ["DRESS: one syllable", "uh-DRESS: a tiny uh in front"]}], "clips": "vowel-reduction", "rule": "<b>Lean on one syllable, swallow the rest.</b> The swallowed vowel lands on the schwa (<i>SEN-suh, kuh-PASS-i-tuh</i>) or on a short i (<i>SUH-kit, MIN-it, VOHL-tij</i>). Saying every vowel at full strength is what makes a word sound French. It is not mumbling: it is the language.", "fr": "On appuie sur une syllabe, on avale les autres. Toutes les voyelles pleines, c'est l'accent français."}, {"id": "tw", "kind": "pron", "title": "Transparent words", "s": "s27", "pool": [{"t": "way", "w": "accuracy", "o": ["AK-yuh-ruh-see", "a-ku-ra-SEE"], "l": ["English", "French way"]}, {"t": "way", "w": "precision", "o": ["pri-SIZH-un", "pre-si-ZYON"], "l": ["English", "French way"]}, {"t": "way", "w": "important", "o": ["im-PAW-tunt", "am-por-TAN"], "l": ["English", "French way"]}, {"t": "way", "w": "condition", "o": ["kun-DISH-un", "kon-di-SYON"], "l": ["English", "French way"]}, {"t": "way", "w": "international", "o": ["in-tuh-NASH-uh-nul", "an-ter-na-syo-NAL"], "l": ["English", "French way"]}, {"t": "way", "w": "possible", "o": ["POSS-i-bul", "po-SEE-bl"], "l": ["English", "French way"]}, {"t": "way", "w": "excellent", "o": ["EK-suh-lunt", "ek-se-LAN"], "l": ["English", "French way"]}, {"t": "way", "w": "transistor", "o": ["tran-ZIS-tuh", "tran-sis-TOR"], "l": ["English", "French way"]}, {"t": "way", "w": "question", "o": ["KWES-chun", "kes-TYON"], "l": ["English", "French way"]}, {"t": "way", "w": "special", "o": ["SPESH-ul", "spe-SYAL"], "l": ["English", "French way"]}, {"t": "way", "w": "accident", "o": ["AK-si-dunt", "ak-si-DAN"], "l": ["English", "French way"]}, {"t": "way", "w": "message", "o": ["MESS-ij", "me-SAJ"], "l": ["English", "French way"]}, {"t": "way", "w": "language", "o": ["LANG-gwij", "lan-GAJ"], "l": ["English", "French way"]}, {"t": "way", "w": "Canada", "o": ["KAN-uh-duh", "ka-na-DA"], "l": ["English", "French way"]}, {"t": "way", "w": "Paris", "o": ["PARR-iss", "pa-REE"], "l": ["English", "French way"]}, {"t": "way", "w": "position", "o": ["puh-ZISH-un", "po-zi-SYON"], "l": ["English", "French way"]}, {"t": "way", "w": "normal", "o": ["NAW-mul", "nor-MAL"], "l": ["English", "French way"]}, {"t": "way", "w": "original", "o": ["uh-RIJ-i-nul", "o-ri-zhi-NAL"], "l": ["English", "French way"]}, {"t": "way", "w": "simple", "o": ["SIM-pul", "SAMPL"], "l": ["English", "French way"]}, {"t": "way", "w": "hospital", "o": ["HOS-pi-tul", "os-pi-TAL"], "l": ["English", "French way"]}], "clips": "transparent-words", "rule": "<b>Same word as in French, different beat.</b> English leans on one syllable, very often near the front (<i>AK-yuh-ruh-see, POSS-i-bul</i>), and swallows the others. French puts the weight on the last syllable. Wrong beat, and a word your listener knows becomes a word they cannot recognise.", "fr": "Même mot qu'en français, mais pas le même accent : l'anglais appuie souvent au début et avale le reste."}, {"id": "fs", "kind": "pron", "title": "Final S", "s": "s28", "pool": [{"t": "pair", "o": ["cable", "cables"], "h": ["one only: no S at the end", "more than one: a buzzing Z at the end"]}, {"t": "pair", "o": ["sensor", "sensors"], "h": ["one only: no S at the end", "more than one: a buzzing Z at the end"]}, {"t": "pair", "o": ["wire", "wires"], "h": ["one only: no S at the end", "more than one: a buzzing Z at the end"]}, {"t": "pair", "o": ["motor", "motors"], "h": ["one only: no S at the end", "more than one: a buzzing Z at the end"]}, {"t": "pair", "o": ["valve", "valves"], "h": ["one only: no S at the end", "more than one: a buzzing Z at the end"]}, {"t": "pair", "o": ["relay", "relays"], "h": ["one only: no S at the end", "more than one: a buzzing Z at the end"]}, {"t": "pair", "o": ["load", "loads"], "h": ["one only: no S at the end", "more than one: a buzzing Z at the end"]}, {"t": "pair", "o": ["chip", "chips"], "h": ["one only: no S at the end", "more than one: a hissing S at the end"]}, {"t": "pair", "o": ["circuit", "circuits"], "h": ["one only: no S at the end", "more than one: a hissing S at the end"]}, {"t": "pair", "o": ["output", "outputs"], "h": ["one only: no S at the end", "more than one: a hissing S at the end"]}, {"t": "pair", "o": ["volt", "volts"], "h": ["one only: no S at the end", "more than one: a hissing S at the end"]}, {"t": "pair", "o": ["plate", "plates"], "h": ["one only: no S at the end", "more than one: a hissing S at the end"]}, {"t": "pair", "o": ["socket", "sockets"], "h": ["one only: no S at the end", "more than one: a hissing S at the end"]}, {"t": "pair", "o": ["switch", "switches"], "h": ["one only: no S at the end", "more than one: IZ at the end, one more syllable"]}, {"t": "pair", "o": ["fuse", "fuses"], "h": ["one only: no S at the end", "more than one: IZ at the end, one more syllable"]}, {"t": "pair", "o": ["device", "devices"], "h": ["one only: no S at the end", "more than one: IZ at the end, one more syllable"]}, {"t": "pair", "o": ["bridge", "bridges"], "h": ["one only: no S at the end", "more than one: IZ at the end, one more syllable"]}, {"t": "pair", "o": ["box", "boxes"], "h": ["one only: no S at the end", "more than one: IZ at the end, one more syllable"]}, {"t": "pair", "o": ["gauge", "gauges"], "h": ["one only: no S at the end", "more than one: IZ at the end, one more syllable"]}, {"t": "pair", "o": ["pulse", "pulses"], "h": ["one only: no S at the end", "more than one: IZ at the end, one more syllable"]}], "clips": "final-s", "rule": "<b>The final S is never silent.</b> /z/ after a vowel or a voiced sound: <i>cables, wires</i>. /s/ after a voiceless sound: <i>chips, circuits</i>. /iz/ after a hissing sound, one more syllable: <i>switches, fuses, bridges</i>. Fingers on your throat: the Z buzzes, the S does not.", "fr": "Le S final se prononce toujours : Z, S, ou IZ (une syllabe de plus)."}, {"id": "cs", "kind": "pron", "title": "CH and SH", "s": "s29", "pool": [{"t": "pair", "o": ["chip", "ship"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["cheap", "sheep"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["chop", "shop"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["watch", "wash"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["match", "mash"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["catch", "cash"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["chair", "share"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["cheat", "sheet"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["chew", "shoe"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["choose", "shoes"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["chin", "shin"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "pair", "o": ["witch", "wish"], "h": ["CH: a short burst, t + sh", "SH: a long quiet stream of air"]}, {"t": "way", "w": "machine", "o": ["muh-SHEEN", "muh-CHEEN"], "l": ["English", "The wrong way"]}, {"t": "way", "w": "brochure", "o": ["BROH-shuh", "BROH-chuh"], "l": ["English", "The wrong way"]}, {"t": "way", "w": "parachute", "o": ["PARR-uh-shoot", "PARR-uh-choot"], "l": ["English", "The wrong way"]}, {"t": "way", "w": "chassis", "o": ["SHASS-ee", "CHASS-ee"], "l": ["English", "The wrong way"]}, {"t": "way", "w": "chef", "o": ["SHEF", "CHEF"], "l": ["English", "The wrong way"]}, {"t": "way", "w": "chemical", "o": ["KEM-i-kul", "SHEM-i-kul"], "l": ["English", "The wrong way"]}, {"t": "way", "w": "schematic", "o": ["skee-MAT-ik", "shay-MAT-ik"], "l": ["English", "The wrong way"]}, {"t": "way", "w": "structure", "o": ["STRUK-chuh", "struk-TYOOR"], "l": ["English", "The wrong way"]}], "clips": "ch-sh", "rule": "<b>SH is always sh.</b> CH has three sounds: <b>ch</b> in ordinary words (<i>chip, chart, switch</i>), <b>k</b> in Greek words (<i>technical, chemical, schematic</i>), <b>sh</b> in French words (<i>machine, brochure, chef</i>). And <i>-ture</i> is always chuh: <i>structure</i> = STRUK-chuh.", "fr": "SH = ch français. CH = tch, k (mots grecs) ou ch (mots français)."}, {"id": "r", "kind": "pron", "title": "The R sound", "s": "s30", "pool": [{"t": "pair", "o": ["right", "white"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["read", "weed"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["rave", "wave"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["red", "wed"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["ring", "wing"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["rest", "west"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["ride", "wide"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["rail", "whale"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["rate", "wait"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "pair", "o": ["rip", "whip"], "h": ["R: lips slightly round, tongue up, throat tight. Not the French R", "W: lips pushed into a small round O, like 'oui'"]}, {"t": "way", "w": "server", "o": ["SUH-vuh", "SURR-vurr"], "l": ["British", "American"]}, {"t": "way", "w": "circuit", "o": ["SUH-kit", "SURR-kit"], "l": ["British", "American"]}, {"t": "way", "w": "motor", "o": ["MOH-tuh", "MOH-turr"], "l": ["British", "American"]}, {"t": "way", "w": "power", "o": ["POW-uh", "POW-urr"], "l": ["British", "American"]}, {"t": "way", "w": "sensor", "o": ["SEN-suh", "SEN-surr"], "l": ["British", "American"]}, {"t": "way", "w": "water", "o": ["WAW-tuh", "WAH-turr"], "l": ["British", "American"]}, {"t": "way", "w": "port", "o": ["PAWT", "PORRT"], "l": ["British", "American"]}, {"t": "way", "w": "network", "o": ["NET-wuhk", "NET-wurrk"], "l": ["British", "American"]}, {"t": "way", "w": "hardware", "o": ["HAHD-weh", "HARRD-wair"], "l": ["British", "American"]}, {"t": "way", "w": "car", "o": ["KAH", "KARR"], "l": ["British", "American"]}], "clips": "r", "rule": "<b>The English R is not made in the throat.</b> Lips in a slight O, tongue curled up at the sides, throat tight. R is not W: hand on your throat, R buzzes more. In British English a written r before a consonant or at the end is silent and stretches the vowel: <i>server</i> = SUH-vuh, <i>circuit</i> = SUH-kit. American says every r. Pick one accent and keep it.", "fr": "Le R anglais ne se fait pas dans la gorge. En anglais britannique, le r final ou devant une consonne ne se prononce pas."}, {"id": "mix", "kind": "pron", "title": "All six sounds", "s": "s25 to s30", "pool": null, "clips": null, "rule": "One slot from three different sounds on every card: H, vowel reduction, transparent words, final S, CH and SH, R. Open the rule on any card if you need it.", "fr": "Un mélange des six sons."}, {"id": "os", "kind": "order", "title": "Adjective order", "s": "s28", "pool": [{"noun": "screw", "adjs": [["tiny", "size"], ["German", "origin"], ["steel", "material"]], "si": 1, "sw": "Swiss", "swap": [0, 1]}, {"noun": "radio", "adjs": [["beautiful", "opinion"], ["old", "age"], ["wooden", "material"]], "si": 0, "sw": "strange", "swap": [0, 1]}, {"noun": "server", "adjs": [["huge", "size"], ["new", "age"], ["black", "colour"]], "si": 2, "sw": "grey", "swap": [1, 2]}, {"noun": "fan", "adjs": [["cheap", "opinion"], ["small", "size"], ["plastic", "material"]], "si": 0, "sw": "noisy", "swap": [0, 1]}, {"noun": "clock", "adjs": [["old", "age"], ["round", "shape"], ["brass", "material"]], "si": 1, "sw": "square", "swap": [0, 1]}, {"noun": "engineer", "adjs": [["brilliant", "opinion"], ["young", "age"], ["French", "origin"]], "si": 2, "sw": "Italian", "swap": [1, 2]}, {"noun": "button", "adjs": [["small", "size"], ["square", "shape"], ["blue", "colour"]], "si": 2, "sw": "green", "swap": [1, 2]}, {"noun": "chair", "adjs": [["comfortable", "opinion"], ["big", "size"], ["leather", "material"]], "si": 1, "sw": "small", "swap": [0, 1]}, {"noun": "car", "adjs": [["dangerous", "opinion"], ["old", "age"], ["American", "origin"]], "si": 2, "sw": "Russian", "swap": [1, 2]}, {"noun": "panel", "adjs": [["large", "size"], ["rectangular", "shape"], ["white", "colour"]], "si": 2, "sw": "black", "swap": [0, 1]}, {"noun": "robot", "adjs": [["silly", "opinion"], ["little", "size"], ["Chinese", "origin"]], "si": 2, "sw": "Korean", "swap": [1, 2]}, {"noun": "van", "adjs": [["ugly", "opinion"], ["old", "age"], ["green", "colour"]], "si": 2, "sw": "yellow", "swap": [0, 1]}, {"noun": "tube", "adjs": [["short", "size"], ["grey", "colour"], ["plastic", "material"]], "si": 1, "sw": "white", "swap": [1, 2]}, {"noun": "table", "adjs": [["lovely", "opinion"], ["round", "shape"], ["Danish", "origin"]], "si": 2, "sw": "Swedish", "swap": [0, 1]}], "clips": null, "rule": "<b>opinion · size · quality · age · shape · colour · origin · material · noun</b><br><i>a lovely small old round black Italian leather bag</i>. Nobody uses eight at once: two or three is normal, and they keep the same order.", "fr": "L'ordre des adjectifs : opinion, taille, qualité, âge, forme, couleur, origine, matière, puis le nom."}, {"id": "co", "kind": "cond", "title": "First and second conditionals", "s": "s25", "pool": [{"s": "the fan", "pres": "fails", "past": "failed", "base": "fail", "ifr": "", "r": "we", "verb": "replace", "rr": " it"}, {"s": "the battery", "pres": "dies", "past": "died", "base": "die", "ifr": "", "r": "the robot", "verb": "stop", "rr": ""}, {"s": "I", "pres": "have", "past": "had", "base": "have", "ifr": " more time", "r": "I", "verb": "finish", "rr": " the report"}, {"s": "the sensor", "pres": "detects", "past": "detected", "base": "detect", "ifr": " smoke", "r": "the alarm", "verb": "ring", "rr": ""}, {"s": "you", "pres": "press", "past": "pressed", "base": "press", "ifr": " this button", "r": "the machine", "verb": "start", "rr": ""}, {"s": "the client", "pres": "pays", "past": "paid", "base": "pay", "ifr": " on time", "r": "we", "verb": "deliver", "rr": " on Friday"}, {"s": "it", "pres": "rains", "past": "rained", "base": "rain", "ifr": "", "r": "the drone", "verb": "stay", "rr": " on the ground"}, {"s": "the voltage", "pres": "drops", "past": "dropped", "base": "drop", "ifr": "", "r": "the LED", "verb": "switch off", "rr": ""}, {"s": "I", "pres": "win", "past": "won", "base": "win", "ifr": " the lottery", "r": "I", "verb": "buy", "rr": " a robot dog"}, {"s": "the teacher", "pres": "gives", "past": "gave", "base": "give", "ifr": " us a break", "r": "we", "verb": "play", "rr": " more games"}, {"s": "my phone", "pres": "breaks", "past": "broke", "base": "break", "ifr": "", "r": "I", "verb": "be", "rr": " lost"}, {"s": "the printer", "pres": "works", "past": "worked", "base": "work", "ifr": "", "r": "I", "verb": "print", "rr": " the poster"}, {"s": "it", "pres": "is", "past": "were", "base": "be", "ifr": " cheaper", "r": "we", "verb": "buy", "rr": " two"}], "clips": null, "rule": "<b>Real possibility: If + present, will + verb.</b> <i>If the fan fails, we will replace it.</i><br><b>Imagined, not real now: If + past, would + verb.</b> <i>If the fan failed, we would replace it.</i><br>Never <i>will</i> or <i>would</i> right after <i>if</i>. <i>We'll</i> = we will, <i>we'd</i> = we would.", "fr": "Possible : If + présent, will. Imaginaire : If + passé, would. Jamais will ou would juste après if."}], "mixFrom": ["h", "vr", "tw", "fs", "cs", "r"], "clips": {"h": ["air", "and", "answer", "apple", "arm", "art", "ate", "behind", "breathe-the-h", "ear", "eat", "electricity", "energy", "engineer", "exhaust", "exhibit", "eye", "ghost", "hair", "hand", "happy", "harm", "harry-hammer", "hate", "hear", "heart", "heat", "high", "hill", "hold", "honest", "honour", "hospital", "hour", "house", "how", "hugo-helmet", "idea", "ill", "letter-h-breath", "old", "perhaps", "rheostat", "shepherd", "upcycling", "vehicle", "what", "what-where-when-why-which", "when", "where", "who", "who-how-breathe", "who-whose-whole-vs-what-where-when", "whose", "why"], "vowel-reduction": ["a-resistor-a-capacitor-a-generator", "actor", "address", "away", "banana", "cabbage", "capacitor", "carrot", "circuit", "circuit-minute-voltage", "conduct", "conductor", "connect", "connector", "cucumber", "current", "dangerous", "digital", "dress", "drive", "driver", "generate", "generator", "lemon", "lettuce", "machine", "metal", "minute", "motor", "office", "officer", "orange", "potato", "pumpkin", "radish", "resist", "resistor", "sensor", "signal", "socket", "the-sensor-sends-a-signal-to-the-connector", "ticket", "village", "voltage", "way", "woman", "women"], "transparent-words": ["accident", "amsterdam", "author", "berlin", "canada", "circuit", "condition", "country", "digital", "excellent", "firm", "he-is-an-elegant-and-intelligent-man-he-looks-ideal-but-he-is-arrogant", "hero", "hong-kong", "important", "international", "language", "message", "minute", "myth", "paris", "possible", "question", "simple", "special", "texas", "the-distance-between-the-hospital-and-the-theatre-is-important", "the-transistor-is-in-position-the-circuit-is-stable-and-the-digital-signal-is-normal", "transistor", "yesterday-i-went-to-the-zoo-and-i-saw-a-lot-of-animals-lions-elephants-crocodiles-it-was-an-excellent-day", "your-oral-presentation-was-original-and-admirable"], "final-s": ["boxes", "bridge", "bridges", "cables", "check-the-switches-the-fuses-and-the-bridges", "chips", "circuit", "circuits", "devices", "fuse", "fuses", "it-charges", "it-controls", "it-detects", "it-measures", "it-produces", "it-runs", "it-starts", "it-works", "it-works-it-runs-it-charges-and-it-measures-the-current", "jjjjjj", "mikes", "mikes-cat", "motors", "my-parents-meeting", "outputs", "roses", "roses-cat", "sensors", "shhhhh", "ssssss", "switch", "switches", "tesss", "tesss-car", "the-board-has-four-outputs-two-inputs-and-six-test-points", "the-engineers", "the-engineers-report", "the-engineers-report-says-the-devices-failed", "the-girls-car", "the-sensors-and-the-cables-go-to-the-motors", "valves", "volts", "wires", "zzzzzz"], "ch-sh": ["a-machine-a-chassis-and-a-brochure-three-french-words-that-all-say-sh", "architecture", "brochure", "chain", "chair", "champagne", "chandelier", "change", "chaos", "chapter", "character", "charge", "chart", "chassis", "chchch", "cheat", "check-the-pressure-the-temperature-and-the-mixture-then-change-the-chip", "cheese", "chef", "chemical", "chew", "chicken", "chip", "chips", "chlorine", "chocolate", "choose", "christmas", "cliche", "closure", "commercial", "connection", "culture", "decision", "echo", "essential", "fascination", "feature", "future", "insure", "machine", "manufacture", "measure", "mechanical", "mixture", "orchestra", "parachute", "picture", "pleasure", "potential", "pressure", "production", "schematic", "session", "shampoo", "share", "she-is", "she-sells-seashells-by-the-seashore-the-shells-she-sells-are-seashells-i-am-sure", "sheet", "shhh", "shield", "ships", "shoe", "shoes", "shout", "shunt", "solution", "structure", "sunshine", "switch", "synchronous", "technical", "technique", "technology", "television", "temperature", "tension", "the-mechanical-chart-shows-the-technical-structure"], "r": ["board", "capacitor", "check-the-circuit-the-resistor-and-the-power-board", "circuit", "converter", "current", "error", "firmware", "hardware", "library", "motor", "my-tailor-is-rich", "network", "parameter", "port", "power", "primary", "ratio", "rave", "read", "rectifier", "relay", "remote", "reset", "resistor", "right", "rotary", "router", "sensor", "server", "the-remote-relay-reset-the-rectifier-four-real-rs-one-silent", "the-server-and-the-router-are-on-the-same-network", "transformer", "water", "watt", "wave", "weed", "weekend", "wet", "white", "wire"]}, "anywhere": {"accuracy": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/accuracy.mp3", "all": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/all.mp3", "at": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/at.mp3", "box": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/box.mp3", "cable": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/cable.mp3", "car": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/car.mp3", "chin": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/chin.mp3", "device": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/device.mp3", "edge": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/edge.mp3", "eight": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/eight.mp3", "gauge": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/gauge.mp3", "gauges": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/gauges.mp3", "hall": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/hall.mp3", "hat": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/hat.mp3", "hedge": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/hedge.mp3", "hit": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/hit.mp3", "it": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/it.mp3", "load": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/load.mp3", "loads": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/loads.mp3", "normal": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/normal.mp3", "original": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/original.mp3", "output": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/output.mp3", "plates": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/plates.mp3", "position": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/position.mp3", "precision": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/precision.mp3", "pulses": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/pulses.mp3", "rail": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/rail.mp3", "rate": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/rate.mp3", "relays": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/relays.mp3", "rest": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/rest.mp3", "ride": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/ride.mp3", "ring": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/ring.mp3", "rip": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/rip.mp3", "shin": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/shin.mp3", "sockets": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/sockets.mp3", "valve": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/valve.mp3", "volt": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/volt.mp3", "wait": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/wait.mp3", "whip": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/whip.mp3", "wide": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/wide.mp3", "wing": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/wing.mp3", "pulse": "https://colibrissimo.github.io/geii/pronunciation/diphthongs/assets/audio/pulse.mp3", "plate": "https://colibrissimo.github.io/geii/pronunciation/magic-e/assets/audio/plate.mp3", "sheep": "https://colibrissimo.github.io/geii/pronunciation/short-long-i/assets/audio/long/sheep.mp3", "ship": "https://colibrissimo.github.io/geii/pronunciation/short-long-i/assets/audio/short/ship.mp3", "west": "https://colibrissimo.github.io/geii/pronunciation/w/assets/audio/west.mp3", "whale": "https://colibrissimo.github.io/geii/pronunciation/w/assets/audio/whale.mp3", "cash": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/cash.mp3", "catch": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/catch.mp3", "cheap": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/cheap.mp3", "chop": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/chop.mp3", "mash": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/mash.mp3", "match": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/match.mp3", "shop": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/shop.mp3", "wash": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/wash.mp3", "watch": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/watch.mp3", "wish": "https://colibrissimo.github.io/GB/pronunciation/ch-sh/assets/audio/wish.mp3", "red": "https://colibrissimo.github.io/GB/pronunciation/silent-r/assets/audio/red.mp3", "wed": "https://colibrissimo.github.io/GB/pronunciation/silent-r/assets/audio/wed.mp3", "witch": "https://colibrissimo.github.io/geii/pronunciation/w/assets/audio/which.mp3"}};
+  var $ = function(id){ return document.getElementById(id); };
+  var DECK = {}; DATA.decks.forEach(function(d){ DECK[d.id] = d; });
+  var PRON_CARDS = 6, GRAM_CARDS = 8, SLOTS = 3, PER_SLOT = 10, ALL3 = 20, PER_GRAM = 50;
+  var best = {};                       // this session only: shared lab machines (no storage)
+
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function money(n){ return "£" + n; }
+
+  /* ---------- audio: recorded clip from the geii site if it exists, else the browser voice ---------- */
+  var CLIPBASE = "https://colibrissimo.github.io/geii/pronunciation/";
+  var HAVE = {}; Object.keys(DATA.clips).forEach(function(f){ HAVE[f] = {}; DATA.clips[f].forEach(function(k){ HAVE[f][k] = 1; }); });
+  var ttsOK = ('speechSynthesis' in window), voice = null, player = null;
+  function pickVoice(){ if(!ttsOK) return; var vs = speechSynthesis.getVoices() || [];
+    voice = vs.filter(function(v){ return /en[-_]GB/i.test(v.lang); })[0] || vs.filter(function(v){ return /^en/i.test(v.lang); })[0] || null; }
+  if(ttsOK){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function tts(t){ if(!ttsOK) return; try{ speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = 0.85; if(voice) u.voice = voice; speechSynthesis.speak(u); }
+  function key(t){ return String(t).toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+  function say(text, folder){
+    var k = key(text);
+    if(player){ try{ player.pause(); }catch(e){} }
+    if(!(folder && HAVE[folder] && HAVE[folder][k])){  /* not in this deck's folder: any lesson folder that has it */
+      folder = Object.keys(HAVE).filter(function(f){ return HAVE[f][k]; })[0] || null; }
+    if(!folder && DATA.anywhere && DATA.anywhere[k]){  /* another lesson, or the GB site */
+      try{ speechSynthesis.cancel(); }catch(e){}
+      player = new Audio(DATA.anywhere[k]);
+      player.onerror = function(){ tts(text); };
+      player.play().catch(function(){ tts(text); });
+      return;
+    }
+    if(folder && HAVE[folder] && HAVE[folder][k]){
+      try{ speechSynthesis.cancel(); }catch(e){}
+      player = new Audio(CLIPBASE + folder + "/assets/audio/" + encodeURIComponent(k) + ".mp3");
+      player.onerror = function(){ tts(text); };
+      player.play().catch(function(){ tts(text); });
+    } else tts(text);
+  }
+
+  /* ---------- home ---------- */
+  DATA.decks.forEach(function(d){
+    var b = document.createElement("button");
+    b.className = "deck " + (d.kind === "pron" ? "pron" : "gram");
+    b.innerHTML = esc(d.title) + '<span class="s">' + esc(d.s) + '</span>';
+    b.onclick = function(){ openDeck(d.id); };
+    $(d.kind === "pron" ? "pronDecks" : "gramDecks").appendChild(b);
+  });
+  function show(id){ ["home","deckPage","playPage","endPage"].forEach(function(p){ $(p).classList.toggle("hidden", p !== id); }); window.scrollTo(0,0); }
+
+  var cur = null;                      // the deck being played
+  function openDeck(id){
+    cur = DECK[id];
+    $("dpTitle").textContent = cur.title + " (" + cur.s + ")";
+    $("dpRule").innerHTML = cur.rule + '<span class="fr">' + esc(cur.fr) + '</span>';
+    if(cur.kind === "pron"){
+      $("dpNote").innerHTML = "Each card has three things to say. Sometimes the card asks you to say a word <b>the wrong way, on purpose</b>. Do it, and do it clearly: the listener has to hear the difference." +
+        '<span class="fr" style="display:block">Parfois la carte demande de dire un mot de la mauvaise façon, exprès. Faites-le bien : l\'autre doit entendre la différence.</span>';
+      $("dpLen").textContent = PRON_CARDS + " cards, three each. " + money(PER_SLOT) + " for each thing heard right, " + money(ALL3) + " more when all three are right.";
+    } else if(cur.kind === "order"){
+      $("dpNote").innerHTML = "The card gives the speaker the words in a jumble. Say the whole phrase in the right order. The listener picks the phrase they heard: listen for the order <b>and</b> the words." +
+        '<span class="fr" style="display:block">La carte donne les mots dans le désordre : dites la phrase dans le bon ordre. L\'autre choisit ce qu\'il a entendu.</span>';
+      $("dpLen").textContent = GRAM_CARDS + " cards, four each. " + money(PER_GRAM) + " for each card heard right.";
+    } else {
+      $("dpNote").innerHTML = "The card tells the speaker, secretly, if the situation is <b>real</b> (it can happen) or <b>imagined</b> (not real now). Say the whole sentence. The listener cannot know which, so they must listen." +
+        '<span class="fr" style="display:block">La carte dit en secret si la situation est réelle ou imaginaire. Dites la phrase entière ; l\'autre doit écouter pour savoir.</span>';
+      $("dpLen").textContent = GRAM_CARDS + " cards, four each. " + money(PER_GRAM) + " for each card heard right.";
+    }
+    show("deckPage");
+  }
+  $("backHome").onclick = function(){ show("home"); };
+  $("endHome").onclick = function(){ show("home"); };
+
+  /* ---------- building one game ---------- */
+  function slotFrom(s, deckId){
+    var t = Math.random() < 0.5 ? 0 : 1;
+    var order = shuffle([0,1]);       // on-screen order of the two options
+    return {src:s, deck:deckId, target:t, order:order, pick:null};
+  }
+  function art(p){ return (/^[aeiou]/i.test(p) ? "an " : "a ") + p; }
+  function orderCard(c){
+    var right = c.adjs.map(function(a){ return a[0]; });
+    var i = c.swap[0], j = c.swap[1];
+    var wrong = right.slice(); wrong[i] = right[j]; wrong[j] = right[i];
+    var sib = right.slice(); sib[c.si] = c.sw;
+    var sibw = sib.slice(); var t = sibw[i]; sibw[i] = sibw[j]; sibw[j] = t;
+    var opts = [right, wrong, sib, sibw].map(function(x, n){ return {text: art(x.concat([c.noun]).join(" ")), key: n === 0}; });
+    var jumble; do { jumble = shuffle(right.slice()); } while(jumble.join() === right.join());
+    return {kind:"order", src:c, opts:shuffle(opts), jumble:jumble, pick:null};
+  }
+  function condCard(c){
+    var real = Math.random() < 0.5;
+    var s = c.s, r = c.r, v = c.verb, ifr = c.ifr, rr = c.rr;
+    var lines = [
+      {text:"If " + s + " " + c.pres + ifr + ", " + r + " will " + v + rr + ".", key: real},
+      {text:"If " + s + " " + c.past + ifr + ", " + r + " would " + v + rr + ".", key: !real},
+      {text:"If " + s + " will " + c.base + ifr + ", " + r + " will " + v + rr + ".", key:false},
+      {text:"If " + s + " " + c.pres + ifr + ", " + r + " would " + v + rr + ".", key:false}
+    ];
+    return {kind:"cond", src:c, real:real, opts:shuffle(lines), pick:null};
+  }
+  var game = null;
+  function newGame(){
+    var cards = [];
+    if(cur.kind === "pron"){
+      var bag = {};
+      function draw(id){ if(!bag[id] || !bag[id].length) bag[id] = shuffle(DECK[id].pool.slice()); return bag[id].pop(); }
+      for(var n=0; n<PRON_CARDS; n++){
+        var ids = cur.id === "mix" ? shuffle(DATA.mixFrom.slice()).slice(0, SLOTS) : [cur.id, cur.id, cur.id];
+        cards.push({kind:"pron", slots: ids.map(function(id){ return slotFrom(draw(id), id); })});
+      }
+    } else {
+      var pool = shuffle(cur.pool.slice()).slice(0, GRAM_CARDS);
+      cards = pool.map(function(c){ return cur.kind === "order" ? orderCard(c) : condCard(c); });
+    }
+    var first = Math.random() < 0.5 ? 0 : 1;
+    game = {cards:cards, i:0, bank:0, first:first, names:[$("nA").value.trim() || "Player A", $("nB").value.trim() || "Player B"]};
+    $("pTitle").textContent = cur.title;
+    $("pRule").innerHTML = cur.rule; $("pRule").classList.add("hidden"); $("ruleBtn").textContent = "Show the rule";
+    show("playPage");
+    startCard();
+  }
+  $("startBtn").onclick = newGame;
+  $("againBtn").onclick = newGame;
+  $("ruleBtn").onclick = function(){ var h = $("pRule").classList.toggle("hidden"); this.textContent = h ? "Show the rule" : "Hide the rule"; };
+
+  function speaker(){ return game.names[(game.first + game.i) % 2]; }
+  function listener(){ return game.names[(game.first + game.i + 1) % 2]; }
+  function folder(id){ return DECK[id].clips; }
+
+  /* ---------- phase 1: the speaker holds the card ---------- */
+  var phase = "", held = false, seen = false, locked = false;
+  function startCard(){
+    phase = "speak"; seen = false; locked = false; held = false;
+    var c = game.cards[game.i];
+    $("pCount").textContent = "Card " + (game.i + 1) + " of " + game.cards.length;
+    $("pBank").innerHTML = money(game.bank) + "<small>team bank</small>";
+    $("pRoles").innerHTML = '<span class="chip sp">Speaker: ' + esc(speaker()) + '</span><span class="chip li">Listener: ' + esc(listener()) + '</span>';
+    $("spWho").textContent = speaker() + ", you speak.";
+    $("spInstr").innerHTML = "<b>" + esc(listener()) + ", look away</b> while the card is open.";
+    $("saidBtn").textContent = "Done: " + listener() + " picks";
+    $("saidBtn").disabled = true;
+    hideSecret();
+    $("phSpeak").classList.remove("hidden"); $("phPick").classList.add("hidden"); $("phReveal").classList.add("hidden");
+  }
+  function secretHTML(c){
+    if(c.kind === "pron"){
+      return c.slots.map(function(sl, n){
+        var s = sl.src;
+        if(s.t === "pair"){
+          return '<div class="sline"><span class="hint">' + (n+1) + '. Say:</span> <span class="say">' + esc(s.o[sl.target]) + '</span><div class="hint">' + esc(s.h[sl.target]) + '</div></div>';
+        }
+        var odd = sl.target === 1;
+        return '<div class="sline"><span class="hint">' + (n+1) + '. Say <b>' + esc(s.w) + '</b> like this:</span> <span class="say">' + esc(s.o[sl.target]) + '</span>' +
+               '<div class="hint">' + esc(s.l[sl.target]) + (odd ? ' <span class="purpose">on purpose</span>' : '') + '</div></div>';
+      }).join("");
+    }
+    if(c.kind === "order"){
+      return '<div class="hint">Put these words in the right order and say the whole phrase:</div>' +
+             '<div class="say" style="margin:8px 0">' + c.jumble.map(esc).join(" · ") + '</div>' +
+             '<div class="hint">and then the noun: <b style="font-size:24px;color:var(--ink)">' + esc(c.src.noun) + '</b></div>';
+    }
+    var s = c.src;
+    return (c.real ? '<span class="cue real">REAL: it can happen</span>' : '<span class="cue imag">IMAGINED: not real now</span>') +
+           '<div class="say" style="margin:10px 0 4px">If ' + esc(s.s) + ' (' + esc(s.base) + ')' + esc(s.ifr) + ', ' + esc(s.r) + ' (' + esc(s.verb) + ')' + esc(s.rr) + '.</div>' +
+           '<div class="hint">Say the whole sentence, with the verbs in the right form.</div>';
+  }
+  function showSecret(){
+    if(phase !== "speak") return;
+    held = true; seen = true;
+    $("holdBtn").classList.add("on");
+    $("holdBtn").innerHTML = secretHTML(game.cards[game.i]);
+    $("saidBtn").disabled = false;
+  }
+  function hideSecret(){
+    held = false;
+    $("holdBtn").classList.remove("on");
+    $("holdBtn").innerHTML = "Hold here to read the card<br><span style='font-size:16px;font-weight:400'>" + esc(speaker()) + " only</span>";
+  }
+  var hb = $("holdBtn");
+  hb.addEventListener("pointerdown", function(e){ e.preventDefault(); showSecret(); });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){ hb.addEventListener(ev, function(){ if(held) hideSecret(); }); });
+  hb.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  hb.addEventListener("click", function(e){ e.preventDefault(); });
+  document.addEventListener("keydown", function(e){
+    if(e.code === "Space" && phase === "speak" && !/INPUT/.test(document.activeElement.tagName)){ e.preventDefault(); if(!e.repeat) showSecret(); }
+  });
+  document.addEventListener("keyup", function(e){ if(e.code === "Space" && held) hideSecret(); });
+
+  $("saidBtn").onclick = function(){ if(!seen || phase !== "speak") return; hideSecret(); startPick(); };
+
+  /* ---------- phase 2: the listener picks ---------- */
+  function startPick(){
+    phase = "pick";
+    var c = game.cards[game.i];
+    $("phSpeak").classList.add("hidden"); $("phPick").classList.remove("hidden");
+    $("liWho").textContent = listener() + ", what did you hear?";
+    var box = $("slots"); box.innerHTML = "";
+    if(c.kind === "pron"){
+      c.slots.forEach(function(sl, n){
+        var s = sl.src, d = document.createElement("div"); d.className = "slot";
+        d.innerHTML = '<div class="stem"><span class="n">' + (n+1) + '</span>' + (s.t === "way" ? esc(s.w) : "") + '</div>';
+        var o = document.createElement("div"); o.className = "opts";
+        sl.order.forEach(function(ix){
+          var b = document.createElement("button"); b.className = "opt";
+          b.innerHTML = s.t === "way" ? '<span class="lab">' + esc(s.l[ix]) + '</span>' + esc(s.o[ix]) : esc(s.o[ix]);
+          b.onclick = function(){ if(locked) return; sl.pick = ix; [].forEach.call(o.children, function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); ready(); };
+          o.appendChild(b);
+        });
+        d.appendChild(o); box.appendChild(d);
+      });
+    } else {
+      var o = document.createElement("div"); o.className = "opts four";
+      c.opts.forEach(function(op, n){
+        var b = document.createElement("button"); b.className = "opt"; b.textContent = op.text;
+        b.onclick = function(){ if(locked) return; c.pick = n; [].forEach.call(o.children, function(x){ x.classList.remove("sel"); }); b.classList.add("sel"); ready(); };
+        o.appendChild(b);
+      });
+      box.appendChild(o);
+    }
+    $("confirmBtn").disabled = true;
+  }
+  function ready(){
+    var c = game.cards[game.i];
+    $("confirmBtn").disabled = c.kind === "pron" ? c.slots.some(function(s){ return s.pick === null; }) : c.pick === null;
+  }
+
+  /* ---------- phase 3: reveal ---------- */
+  $("confirmBtn").onclick = function(){
+    if(locked) return;                 // first line: one submission per card
+    var c = game.cards[game.i];
+    if(c.kind === "pron" ? c.slots.some(function(s){ return s.pick === null; }) : c.pick === null) return;
+    locked = true; phase = "reveal";
+    var gain = 0, body = "", right = 0;
+    if(c.kind === "pron"){
+      c.slots.forEach(function(sl, n){
+        var s = sl.src, ok = sl.pick === sl.target; if(ok) right++;
+        var asked = s.o[sl.target], heard = s.o[sl.pick], f = folder(sl.deck);
+        // a "way" slot can be missed by hearing the English way: never strike the English way through
+        var heardHTML = s.t === "way" ? esc(heard) + ' <span class="hint">(' + esc(s.l[sl.pick]) + ')</span>' : (ok ? esc(heard) : '<span class="strike">' + esc(heard) + '</span>');
+        var line = '<b>Card:</b> ' + esc(s.t === "way" ? s.w + " → " + asked : asked) + ' <span class="hint">' + (s.t === "way" ? "(" + esc(s.l[sl.target]) + ")" : "") + '</span> &nbsp; <b>Heard:</b> ' + heardHTML;
+        var eng;
+        if(s.t === "way"){
+          eng = '<div class="eng">The English way: <b>' + esc(s.o[0]) + '</b>' + (s.l[0] === "British" ? " (British, the accent we use)" : "") +
+                (sl.target === 1 ? ' · this card asked for the other way, on purpose' : '') + '</div>' +
+                '<button class="play" data-t="' + esc(s.w) + '" data-f="' + esc(f || "") + '">🔊 ' + esc(s.w) + '</button>';
+        } else {
+          eng = '<div class="eng">' + esc(s.o[0]) + ': ' + esc(s.h[0]) + ' · ' + esc(s.o[1]) + ': ' + esc(s.h[1]) + '</div>' +
+                '<button class="play" data-t="' + esc(s.o[0]) + '" data-f="' + esc(f || "") + '">🔊 ' + esc(s.o[0]) + '</button>' +
+                '<button class="play" data-t="' + esc(s.o[1]) + '" data-f="' + esc(f || "") + '">🔊 ' + esc(s.o[1]) + '</button>';
+        }
+        body += '<div class="res ' + (ok ? "ok" : "no") + '"><div class="mk">' + (ok ? "✓" : "✗") + '</div><div class="body">' + line + eng +
+                (cur.id === "mix" ? '<div class="eng" style="color:var(--muted)">' + esc(DECK[sl.deck].title) + '</div>' : '') + '</div></div>';
+      });
+      gain = right * PER_SLOT + (right === SLOTS ? ALL3 : 0);
+      $("rvStatus").textContent = right === SLOTS ? "All three heard right! +" + money(gain) : right === 0 ? "Nothing matched the card. +£0" : right + " of 3 heard right. +" + money(gain);
+      $("rvStatus").className = "status " + (right ? "ok" : "no");
+    } else {
+      var ok = c.opts[c.pick].key; right = ok ? 1 : 0; gain = ok ? PER_GRAM : 0;
+      var keyText = "";
+      c.opts.forEach(function(op, n){
+        var cls = "gopt" + (op.key ? " key" : "") + (n === c.pick ? " heard" : "");
+        var tag = op.key && n === c.pick ? '<span class="tag hk">card · heard</span>' : op.key ? '<span class="tag k">the card</span>' : n === c.pick ? '<span class="tag h">heard</span>' : "";
+        body += '<div class="' + cls + '"><span' + (n === c.pick && !op.key ? ' class="strike"' : '') + '>' + esc(op.text) + '</span>' + tag + '</div>';
+        if(op.key) keyText = op.text;
+      });
+      if(c.kind === "cond") body = '<p style="margin:0 0 8px">The card said: ' + (c.real ? '<span class="cue real">REAL</span> so <b>if + present, will</b>' : '<span class="cue imag">IMAGINED</span> so <b>if + past, would</b>') + '</p>' + body;
+      if(c.kind === "order") body += '<p style="margin:6px 0 0" class="sub">' + c.src.adjs.map(function(a){ return esc(a[0]) + " = " + a[1]; }).join(" · ") + '</p>';
+      body += '<button class="play" data-t="' + esc(keyText) + '" data-f="">🔊 the card\'s sentence</button>';
+      $("rvStatus").textContent = ok ? "Heard right! +" + money(gain) : "That's not what the card asked. +£0";
+      $("rvStatus").className = "status " + (ok ? "ok" : "no");
+    }
+    game.bank += gain; c.gain = gain; c.right = right;
+    $("pBank").innerHTML = money(game.bank) + "<small>team bank</small>";
+    $("rvBody").innerHTML = body;
+    [].forEach.call($("rvBody").querySelectorAll(".play"), function(b){ b.onclick = function(){ say(b.getAttribute("data-t"), b.getAttribute("data-f")); }; });
+    $("rvRule").innerHTML = cur.kind === "pron" && cur.id === "mix" ? "" : cur.rule;
+    $("rvRule").classList.toggle("hidden", right === (c.kind === "pron" ? SLOTS : 1) || cur.id === "mix");
+    $("nextBtn").textContent = game.i + 1 < game.cards.length ? "Next card: " + listener() + " speaks" : "See the result";
+    $("phPick").classList.add("hidden"); $("phReveal").classList.remove("hidden");
+  };
+  $("nextBtn").onclick = function(){
+    if(phase !== "reveal") return;
+    game.i++;
+    if(game.i < game.cards.length) startCard(); else endGame();
+  };
+
+  /* ---------- end ---------- */
+  function endGame(){
+    phase = "end";
+    var max = game.cards.length * (cur.kind === "pron" ? SLOTS * PER_SLOT + ALL3 : PER_GRAM);
+    var prev = best[cur.id];
+    if(prev === undefined || game.bank > prev) best[cur.id] = game.bank;
+    $("eTitle").textContent = cur.title + ": " + game.names[0] + " and " + game.names[1];
+    $("eBank").textContent = money(game.bank) + " / " + money(max);
+    $("eBest").textContent = prev === undefined ? "Your first game on this deck." : game.bank > prev ? "New best this session (it was " + money(prev) + ")." : "Best this session: " + money(best[cur.id]) + ".";
+    var rows = "<tr><th>#</th><th>Speaker</th><th>The card asked</th><th>Heard</th></tr>";
+    game.cards.forEach(function(c, n){
+      var sp = game.names[(game.first + n) % 2];
+      if(c.kind === "pron"){
+        c.slots.forEach(function(sl, k){
+          var s = sl.src, ok = sl.pick === sl.target;
+          rows += "<tr><td>" + (k === 0 ? n + 1 : "") + "</td><td>" + (k === 0 ? esc(sp) : "") + "</td><td>" + esc(s.t === "way" ? s.w + " → " + s.o[sl.target] : s.o[sl.target]) +
+                  "</td><td>" + (ok ? "✓ " : "✗ ") + esc(s.o[sl.pick]) + (s.t === "way" ? " (" + esc(s.l[sl.pick]) + ")" : "") + "</td></tr>";
+        });
+      } else {
+        var k = c.opts.filter(function(o){ return o.key; })[0].text, h = c.opts[c.pick].text, ok = c.opts[c.pick].key;
+        rows += "<tr><td>" + (n + 1) + "</td><td>" + esc(sp) + "</td><td>" + esc(k) + "</td><td>" + (ok ? "✓" : '<span class="strike">' + esc(h) + "</span>") + "</td></tr>";
+      }
+    });
+    $("eTable").innerHTML = rows;
+    show("endPage");
+  }
+
+  window.SIP = {state:function(){ return {phase:phase, game:game, deck:cur && cur.id}; }};   // for testing
+})();
+</script>
+</body>
+</html>
