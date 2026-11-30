@@ -313,6 +313,7 @@ body::before {
 </div>
 
 <script>
+(function(){
 // ═══════════════════════════════════════════════════════════════
 //  Audio
 // ═══════════════════════════════════════════════════════════════
@@ -354,108 +355,9 @@ function playWin() {
 //  correct = the properly ordered phrase
 //  wrong   = same phrase with one adjacent-category swap
 // ═══════════════════════════════════════════════════════════════
-const PAIRS = [
-  {
-    correct: 'a sleek small wireless device',
-    wrong:   'a small sleek wireless device',
-    hint:    'Opinion → Size → Purpose'
-  },
-  {
-    correct: 'a modern Japanese carbon-fibre robot',
-    wrong:   'a Japanese modern carbon-fibre robot',
-    hint:    'Age → Origin → Material'
-  },
-  {
-    correct: 'a small circular grey lens',
-    wrong:   'a circular small grey lens',
-    hint:    'Size → Shape → Colour'
-  },
-  {
-    correct: 'a beautiful tiny old-fashioned gadget',
-    wrong:   'a beautiful old-fashioned tiny gadget',
-    hint:    'Opinion → Size → Age'
-  },
-  {
-    correct: 'a sleek Japanese wireless drone',
-    wrong:   'a Japanese sleek wireless drone',
-    hint:    'Opinion → Origin → Purpose'
-  },
-  {
-    correct: 'a sophisticated real-time algorithmic chip',
-    wrong:   'a real-time sophisticated algorithmic chip',
-    hint:    'Opinion → Age → Purpose'
-  },
-  {
-    correct: 'a heavy square plastic TV',
-    wrong:   'a square heavy plastic TV',
-    hint:    'Size → Shape → Material'
-  },
-  {
-    correct: 'a lightweight organic touch-sensitive patch',
-    wrong:   'an organic lightweight touch-sensitive patch',
-    hint:    'Size → Material → Purpose'
-  },
-  {
-    correct: 'a huge old transparent visor',
-    wrong:   'a huge transparent old visor',
-    hint:    'Size → Age → Colour'
-  },
-  {
-    correct: 'a rectangular glass wireless screen',
-    wrong:   'a glass rectangular wireless screen',
-    hint:    'Shape → Material → Purpose'
-  },
-  {
-    correct: 'a minimalist Scandinavian-designed carbon-fibre earpiece',
-    wrong:   'a Scandinavian-designed minimalist carbon-fibre earpiece',
-    hint:    'Opinion → Origin → Material'
-  },
-  {
-    correct: 'a holographic 3D digital interface',
-    wrong:   'a 3D holographic digital interface',
-    hint:    'Opinion → Shape → Purpose'
-  },
-  {
-    correct: 'a clumsy old-fashioned plastic remote',
-    wrong:   'an old-fashioned clumsy plastic remote',
-    hint:    'Opinion → Age → Material'
-  },
-  {
-    correct: 'a tiny rectangular transparent lens',
-    wrong:   'a tiny transparent rectangular lens',
-    hint:    'Size → Shape → Colour'
-  },
-  {
-    correct: 'a beautiful modern glass building',
-    wrong:   'a modern beautiful glass building',
-    hint:    'Opinion → Age → Material'
-  },
-  {
-    correct: 'a lightweight Japanese carbon-fibre frame',
-    wrong:   'a Japanese lightweight carbon-fibre frame',
-    hint:    'Size → Origin → Material'
-  },
-  {
-    correct: 'a huge circular transparent screen',
-    wrong:   'a circular huge transparent screen',
-    hint:    'Size → Shape → Colour'
-  },
-  {
-    correct: 'a sophisticated Japanese wireless device',
-    wrong:   'a sophisticated wireless Japanese device',
-    hint:    'Opinion → Origin → Purpose'
-  },
-  {
-    correct: 'a small old-fashioned grey sensor',
-    wrong:   'a small grey old-fashioned sensor',
-    hint:    'Size → Age → Colour'
-  },
-  {
-    correct: 'a revolutionary lightweight touch-sensitive implant',
-    wrong:   'a lightweight revolutionary touch-sensitive implant',
-    hint:    'Opinion → Size → Purpose'
-  }
-];
+// Encoded so View Source does not show which phrase is right (30 Nov 2026: Y2 ESE read the key in devtools).
+const PAIRS = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('XX0iZXNvcHJ1UCDihpIgZXppUyDihpIgbm9pbmlwTyIgOiJoIiAsInRuYWxwbWkgZXZpdGlzbmVzLWhjdW90IHlyYW5vaXR1bG92ZXIgdGhnaWV3dGhnaWwgYSIgOiJ3IiAsInRuYWxwbWkgZXZpdGlzbmVzLWhjdW90IHRoZ2lld3RoZ2lsIHlyYW5vaXR1bG92ZXIgYSIgOiJjInsgLH0icnVvbG9DIOKGkiBlZ0Eg4oaSIGV6aVMiIDoiaCIgLCJyb3NuZXMgZGVub2loc2FmLWRsbyB5ZXJnIGxsYW1zIGEiIDoidyIgLCJyb3NuZXMgeWVyZyBkZW5vaWhzYWYtZGxvIGxsYW1zIGEiIDoiYyJ7ICx9ImVzb3BydVAg4oaSIG5pZ2lyTyDihpIgbm9pbmlwTyIgOiJoIiAsImVjaXZlZCBlc2VuYXBhSiBzc2VsZXJpdyBkZXRhY2l0c2locG9zIGEiIDoidyIgLCJlY2l2ZWQgc3NlbGVyaXcgZXNlbmFwYUogZGV0YWNpdHNpaHBvcyBhIiA6ImMieyAsfSJydW9sb0Mg4oaSIGVwYWhTIOKGkiBlemlTIiA6ImgiICwibmVlcmNzIHRuZXJhcHNuYXJ0IGVndWggcmFsdWNyaWMgYSIgOiJ3IiAsIm5lZXJjcyB0bmVyYXBzbmFydCByYWx1Y3JpYyBlZ3VoIGEiIDoiYyJ7ICx9ImxhaXJldGFNIOKGkiBuaWdpck8g4oaSIGV6aVMiIDoiaCIgLCJlbWFyZiBlcmJpZi1ub2JyYWMgdGhnaWV3dGhnaWwgZXNlbmFwYUogYSIgOiJ3IiAsImVtYXJmIGVyYmlmLW5vYnJhYyBlc2VuYXBhSiB0aGdpZXd0aGdpbCBhIiA6ImMieyAsfSJsYWlyZXRhTSDihpIgZWdBIOKGkiBub2luaXBPIiA6ImgiICwiZ25pZGxpdWIgc3NhbGcgbHVmaXR1YWViIG5yZWRvbSBhIiA6InciICwiZ25pZGxpdWIgc3NhbGcgbnJlZG9tIGx1Zml0dWFlYiBhIiA6ImMieyAsfSJydW9sb0Mg4oaSIGVwYWhTIOKGkiBlemlTIiA6ImgiICwic25lbCByYWx1Z25hdGNlciB0bmVyYXBzbmFydCB5bml0IGEiIDoidyIgLCJzbmVsIHRuZXJhcHNuYXJ0IHJhbHVnbmF0Y2VyIHluaXQgYSIgOiJjInsgLH0ibGFpcmV0YU0g4oaSIGVnQSDihpIgbm9pbmlwTyIgOiJoIiAsImV0b21lciBjaXRzYWxwIHlzbXVsYyBkZW5vaWhzYWYtZGxvIG5hIiA6InciICwiZXRvbWVyIGNpdHNhbHAgZGVub2loc2FmLWRsbyB5c211bGMgYSIgOiJjInsgLH0iZXNvcHJ1UCDihpIgZXBhaFMg4oaSIG5vaW5pcE8iIDoiaCIgLCJlY2FmcmV0bmkgbGF0aWdpZCBjaWhwYXJnb2xvaCBEMyBhIiA6InciICwiZWNhZnJldG5pIGxhdGlnaWQgRDMgY2locGFyZ29sb2ggYSIgOiJjInsgLH0ibGFpcmV0YU0g4oaSIG5pZ2lyTyDihpIgbm9pbmlwTyIgOiJoIiAsImVjZWlwcmFlIGVyYmlmLW5vYnJhYyB0c2lsYW1pbmltIGRlbmdpc2VkLW5haXZhbmlkbmFjUyBhIiA6InciICwiZWNlaXByYWUgZXJiaWYtbm9icmFjIGRlbmdpc2VkLW5haXZhbmlkbmFjUyB0c2lsYW1pbmltIGEiIDoiYyJ7ICx9ImVzb3BydVAg4oaSIGxhaXJldGFNIOKGkiBlcGFoUyIgOiJoIiAsIm5lZXJjcyBzc2VsZXJpdyByYWx1Z25hdGNlciBzc2FsZyBhIiA6InciICwibmVlcmNzIHNzZWxlcml3IHNzYWxnIHJhbHVnbmF0Y2VyIGEiIDoiYyJ7ICx9InJ1b2xvQyDihpIgZWdBIOKGkiBlemlTIiA6ImgiICwicm9zaXYgZGxvIHRuZXJhcHNuYXJ0IGVndWggYSIgOiJ3IiAsInJvc2l2IHRuZXJhcHNuYXJ0IGRsbyBlZ3VoIGEiIDoiYyJ7ICx9ImVzb3BydVAg4oaSIGxhaXJldGFNIOKGkiBlemlTIiA6ImgiICwiaGN0YXAgZXZpdGlzbmVzLWhjdW90IHRoZ2lld3RoZ2lsIGNpbmFncm8gbmEiIDoidyIgLCJoY3RhcCBldml0aXNuZXMtaGN1b3QgY2luYWdybyB0aGdpZXd0aGdpbCBhIiA6ImMieyAsfSJsYWlyZXRhTSDihpIgZXBhaFMg4oaSIGV6aVMiIDoiaCIgLCJWVCBjaXRzYWxwIHl2YWVoIGVyYXVxcyBhIiA6InciICwiVlQgY2l0c2FscCBlcmF1cXMgeXZhZWggYSIgOiJjInsgLH0iZXNvcHJ1UCDihpIgZWdBIOKGkiBub2luaXBPIiA6ImgiICwicGloYyBjaW1odGlyb2dsYSBkZXRhY2l0c2locG9zIGVtaXQtbGFlciBhIiA6InciICwicGloYyBjaW1odGlyb2dsYSBlbWl0LWxhZXIgZGV0YWNpdHNpaHBvcyBhIiA6ImMieyAsfSJlc29wcnVQIOKGkiBuaWdpck8g4oaSIG5vaW5pcE8iIDoiaCIgLCJlbm9yZCBzc2VsZXJpdyBrZWVscyBlc2VuYXBhSiBhIiA6InciICwiZW5vcmQgc3NlbGVyaXcgZXNlbmFwYUoga2VlbHMgYSIgOiJjInsgLH0iZWdBIOKGkiBlemlTIOKGkiBub2luaXBPIiA6ImgiICwidGVnZGFnIHluaXQgZGVub2loc2FmLWRsbyBsdWZpdHVhZWIgYSIgOiJ3IiAsInRlZ2RhZyBkZW5vaWhzYWYtZGxvIHluaXQgbHVmaXR1YWViIGEiIDoiYyJ7ICx9InJ1b2xvQyDihpIgZXBhaFMg4oaSIGV6aVMiIDoiaCIgLCJzbmVsIHllcmcgbGxhbXMgcmFsdWNyaWMgYSIgOiJ3IiAsInNuZWwgeWVyZyByYWx1Y3JpYyBsbGFtcyBhIiA6ImMieyAsfSJsYWlyZXRhTSDihpIgbmlnaXJPIOKGkiBlZ0EiIDoiaCIgLCJ0b2JvciBlcmJpZi1ub2JyYWMgbnJlZG9tIGVzZW5hcGFKIGEiIDoidyIgLCJ0b2JvciBlcmJpZi1ub2JyYWMgZXNlbmFwYUogbnJlZG9tIGEiIDoiYyJ7ICx9ImVzb3BydVAg4oaSIGV6aVMg4oaSIG5vaW5pcE8iIDoiaCIgLCJlY2l2ZWQgc3NlbGVyaXcga2VlbHMgbGxhbXMgYSIgOiJ3IiAsImVjaXZlZCBzc2VsZXJpdyBsbGFtcyBrZWVscyBhIiA6ImMie1s='), c => c.charCodeAt(0))).split('').reverse().join(''))
+  .map(p => ({ correct: p.c, wrong: p.w, hint: p.h }));
 
 const MILESTONES = [
   { at: 5,  msg: '🔥 5 in a row!' },
@@ -466,7 +368,7 @@ const MILESTONES = [
 // ═══════════════════════════════════════════════════════════════
 //  State
 // ═══════════════════════════════════════════════════════════════
-let rounds, currentRound, streak, live;
+let rounds, currentRound, streak, live, okSide;   // okSide: the key, never in the DOM
 let stopwatchInterval, stopwatchMs = 0;
 
 // ═══════════════════════════════════════════════════════════════
@@ -534,8 +436,7 @@ function loadRound() {
 
   cardA.textContent = correctIsA ? pair.correct : pair.wrong;
   cardB.textContent = correctIsA ? pair.wrong   : pair.correct;
-  cardA.dataset.isCorrect = correctIsA ? '1' : '0';
-  cardB.dataset.isCorrect = correctIsA ? '0' : '1';
+  okSide = correctIsA ? 'a' : 'b';
 
   cardA.className = 'choice-card';
   cardB.className = 'choice-card';
@@ -619,8 +520,8 @@ function init() {
 // ═══════════════════════════════════════════════════════════════
 //  Events
 // ═══════════════════════════════════════════════════════════════
-$('card-a').addEventListener('click', () => onChoice($('card-a'), $('card-a').dataset.isCorrect === '1'));
-$('card-b').addEventListener('click', () => onChoice($('card-b'), $('card-b').dataset.isCorrect === '1'));
+$('card-a').addEventListener('click', e => { if (e.isTrusted) onChoice($('card-a'), okSide === 'a'); });
+$('card-b').addEventListener('click', e => { if (e.isTrusted) onChoice($('card-b'), okSide === 'b'); });
 
 $('btn-start').addEventListener('click', () => {
   $('start-overlay').style.display = 'none';
@@ -633,10 +534,11 @@ $('btn-again').addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', e => {
-  if (!live) return;
-  if (e.key === 'ArrowLeft'  || e.key === '1') onChoice($('card-a'), $('card-a').dataset.isCorrect === '1');
-  if (e.key === 'ArrowRight' || e.key === '2') onChoice($('card-b'), $('card-b').dataset.isCorrect === '1');
+  if (!live || !e.isTrusted) return;
+  if (e.key === 'ArrowLeft'  || e.key === '1') onChoice($('card-a'), okSide === 'a');
+  if (e.key === 'ArrowRight' || e.key === '2') onChoice($('card-b'), okSide === 'b');
 });
+})();
 </script>
 </body>
 </html>
