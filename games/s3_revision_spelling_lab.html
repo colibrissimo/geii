@@ -284,250 +284,9 @@
 <script>
 (function() {
 
-var WORDS = [
-  {
-    "correct": "CAPACITOR",
-    "wrong": [
-      "CAPACITER",
-      "CAPASITOR"
-    ],
-    "tip": "CAPACITY loses its Y and takes -OR: CA-PA-CI-TOR. The S sound is a C, and it ends -OR like resistor.",
-    "def": "un condensateur",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/capacitor.mp3"
-  },
-  {
-    "correct": "MEANING",
-    "wrong": [
-      "MEENING",
-      "MEANNING"
-    ],
-    "tip": "MEAN plus ING. EA as in mean, and one N before -ING.",
-    "def": "la signification, le sens",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/meaning.mp3"
-  },
-  {
-    "correct": "ALLOW",
-    "wrong": [
-      "ALLOU",
-      "ALLOWE"
-    ],
-    "tip": "Double L, then OW like cow and how: AL-LOW.",
-    "def": "permettre",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/allow.mp3"
-  },
-  {
-    "correct": "ACROSS",
-    "wrong": [
-      "ACCROSS",
-      "ACROS"
-    ],
-    "tip": "A plus CROSS: one C, double S. The voltage across the plates.",
-    "def": "aux bornes de",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/across.mp3"
-  },
-  {
-    "correct": "BOTTOM",
-    "wrong": [
-      "BOTOM",
-      "BOTTUM"
-    ],
-    "tip": "Double T, and an O in both halves: BOT-TOM.",
-    "def": "le bas (de la plaque)",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/bottom.mp3"
-  },
-  {
-    "correct": "SUCCEED",
-    "wrong": [
-      "SUCCED",
-      "SUCSEED"
-    ],
-    "tip": "Double C, then double E: SUC-CEED, like exceed.",
-    "def": "réussir",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/succeed.mp3"
-  },
-  {
-    "correct": "CLUSTER",
-    "wrong": [
-      "CLUSTRE",
-      "KLUSTER"
-    ],
-    "tip": "Ends -ER. Only a few British words end -RE (centre, metre). And a C at the start, never K.",
-    "def": "se grouper",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/cluster.mp3"
-  },
-  {
-    "correct": "RANDOM",
-    "wrong": [
-      "RANDUM",
-      "RANDOME"
-    ],
-    "tip": "RAN plus DOM. No E at the end.",
-    "def": "aléatoire",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/random.mp3"
-  },
-  {
-    "correct": "PATTERN",
-    "wrong": [
-      "PATERN",
-      "PATTERNE"
-    ],
-    "tip": "Double T, and no E at the end: PAT-TERN.",
-    "def": "un motif",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/pattern.mp3"
-  },
-  {
-    "correct": "ACCURACY",
-    "wrong": [
-      "ACURACY",
-      "ACCURRACY"
-    ],
-    "tip": "Double C, single R: AC-CU-RA-CY.",
-    "def": "l'exactitude",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/accuracy.mp3"
-  },
-  {
-    "correct": "WEIGH",
-    "wrong": [
-      "WIEGH",
-      "WEIGTH"
-    ],
-    "tip": "W plus the E-I-G-H of eight: W-E-I-G-H.",
-    "def": "peser",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/weigh.mp3"
-  },
-  {
-    "correct": "RELIABLY",
-    "wrong": [
-      "RELIABELY",
-      "RELYABLY"
-    ],
-    "tip": "RELY turns its Y into I, then -ABLY: RELI-ABLY. No E before LY.",
-    "def": "de manière fiable",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/reliably.mp3"
-  },
-  {
-    "correct": "INSULATOR",
-    "wrong": [
-      "INSOLATOR",
-      "INSULATEUR"
-    ],
-    "tip": "INSUL-A-TOR: U in the middle, not O, and it ends -OR. Think: insulate, then OR.",
-    "def": "un isolant",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/insulator.mp3"
-  },
-  {
-    "correct": "TERMINAL",
-    "wrong": [
-      "TERMINALL",
-      "TERMINEL"
-    ],
-    "tip": "TERM-IN-AL: one L at the end, and the last vowel is A.",
-    "def": "une borne",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/terminal.mp3"
-  },
-  {
-    "correct": "CHANNEL",
-    "wrong": [
-      "CHANEL",
-      "CHANNELL"
-    ],
-    "tip": "Double N, single L: CHAN-NEL. Chanel is a perfume, not a path for electrons.",
-    "def": "le canal",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/channel.mp3"
-  },
-  {
-    "correct": "CARRIERS",
-    "wrong": [
-      "CARIERS",
-      "CARRIORS"
-    ],
-    "tip": "CARRY becomes CARRIERS: double R, Y turns into I, then -ERS.",
-    "def": "les porteurs (de charge)",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/carriers.mp3"
-  },
-  {
-    "correct": "THICKNESS",
-    "wrong": [
-      "THIKNESS",
-      "THICKNES"
-    ],
-    "tip": "THICK plus NESS. Keep the CK, and -NESS always has a double S.",
-    "def": "l'épaisseur",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/thickness.mp3"
-  },
-  {
-    "correct": "THRESHOLD",
-    "wrong": [
-      "TRESHOLD",
-      "THRESHHOLD"
-    ],
-    "tip": "TH at the start (the video's subtitles forgot the H!), and only one H in the middle: THRES-HOLD.",
-    "def": "le seuil",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/threshold.mp3"
-  },
-  {
-    "correct": "RESISTOR",
-    "wrong": [
-      "RESISTEUR",
-      "RESISSTOR"
-    ],
-    "tip": "RE-SIS-TOR: a single S each time, and it ends -OR like motor and sensor, never -EUR.",
-    "def": "une résistance",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/resistor.mp3"
-  },
-  {
-    "correct": "EMBEDDED",
-    "wrong": [
-      "EMBEDED",
-      "EMBBEDED"
-    ],
-    "tip": "EM plus BED plus DED: one B, double D.",
-    "def": "embarqué",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/embedded.mp3"
-  },
-  {
-    "correct": "DEVELOP",
-    "wrong": [
-      "DEVELOPP",
-      "DEVLOP"
-    ],
-    "tip": "One P in English (French développer has two), and three syllables: DE-VEL-OP.",
-    "def": "développer",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/develop.mp3"
-  },
-  {
-    "correct": "GAUGE",
-    "wrong": [
-      "GUAGE",
-      "GAUJE"
-    ],
-    "tip": "A before U: G-A-U-G-E. Strain gauge.",
-    "def": "une jauge",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/gauge.mp3"
-  },
-  {
-    "correct": "OPERATE",
-    "wrong": [
-      "OPPERATE",
-      "OPERRATE"
-    ],
-    "tip": "One P, one R: OP-ER-ATE.",
-    "def": "fonctionner",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/operate.mp3"
-  },
-  {
-    "correct": "SUPPLY",
-    "wrong": [
-      "SUPLY",
-      "SUPPLIE"
-    ],
-    "tip": "Double P, and it ends with Y: SUP-PLY. External power supply.",
-    "def": "une alimentation",
-    "audio": "https://colibrissimo.github.io/geii/pronunciation/revisions/assets/audio/supply.mp3"
-  }
-];
+var WORDS = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('W3siY29ycmVjdCI6ICJDQVBBQ0lUT1IiLCAid3JvbmciOiBbIkNBUEFDSVRFUiIsICJDQVBBU0lUT1IiXSwgInRpcCI6ICJDQVBBQ0lUWSBsb3NlcyBpdHMgWSBhbmQgdGFrZXMgLU9SOiBDQS1QQS1DSS1UT1IuIFRoZSBTIHNvdW5kIGlzIGEgQywgYW5kIGl0IGVuZHMgLU9SIGxpa2UgcmVzaXN0b3IuIiwgImRlZiI6ICJ1biBjb25kZW5zYXRldXIiLCAiYXVkaW8iOiAiaHR0cHM6Ly9jb2xpYnJpc3NpbW8uZ2l0aHViLmlvL2dlaWkvZ2FtZXMvYXVkaW8vc3BlbGwvMzFjMzQ1OWIwNjk0Lm1wMyJ9LCB7ImNvcnJlY3QiOiAiTUVBTklORyIsICJ3cm9uZyI6IFsiTUVFTklORyIsICJNRUFOTklORyJdLCAidGlwIjogIk1FQU4gcGx1cyBJTkcuIEVBIGFzIGluIG1lYW4sIGFuZCBvbmUgTiBiZWZvcmUgLUlORy4iLCAiZGVmIjogImxhIHNpZ25pZmljYXRpb24sIGxlIHNlbnMiLCAiYXVkaW8iOiAiaHR0cHM6Ly9jb2xpYnJpc3NpbW8uZ2l0aHViLmlvL2dlaWkvZ2FtZXMvYXVkaW8vc3BlbGwvZjg4M2IzY2EzNDFlLm1wMyJ9LCB7ImNvcnJlY3QiOiAiQUxMT1ciLCAid3JvbmciOiBbIkFMTE9VIiwgIkFMTE9XRSJdLCAidGlwIjogIkRvdWJsZSBMLCB0aGVuIE9XIGxpa2UgY293IGFuZCBob3c6IEFMLUxPVy4iLCAiZGVmIjogInBlcm1ldHRyZSIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC84ODNkMjQxZmFhOTgubXAzIn0sIHsiY29ycmVjdCI6ICJBQ1JPU1MiLCAid3JvbmciOiBbIkFDQ1JPU1MiLCAiQUNST1MiXSwgInRpcCI6ICJBIHBsdXMgQ1JPU1M6IG9uZSBDLCBkb3VibGUgUy4gVGhlIHZvbHRhZ2UgYWNyb3NzIHRoZSBwbGF0ZXMuIiwgImRlZiI6ICJhdXggYm9ybmVzIGRlIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzBkZmViZjUxOGUyMi5tcDMifSwgeyJjb3JyZWN0IjogIkJPVFRPTSIsICJ3cm9uZyI6IFsiQk9UT00iLCAiQk9UVFVNIl0sICJ0aXAiOiAiRG91YmxlIFQsIGFuZCBhbiBPIGluIGJvdGggaGFsdmVzOiBCT1QtVE9NLiIsICJkZWYiOiAibGUgYmFzIChkZSBsYSBwbGFxdWUpIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzBmOGY3ZWE0NDllOC5tcDMifSwgeyJjb3JyZWN0IjogIlNVQ0NFRUQiLCAid3JvbmciOiBbIlNVQ0NFRCIsICJTVUNTRUVEIl0sICJ0aXAiOiAiRG91YmxlIEMsIHRoZW4gZG91YmxlIEU6IFNVQy1DRUVELCBsaWtlIGV4Y2VlZC4iLCAiZGVmIjogInLDqXVzc2lyIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzdjNDQ1YzJiMTA1Yy5tcDMifSwgeyJjb3JyZWN0IjogIkNMVVNURVIiLCAid3JvbmciOiBbIkNMVVNUUkUiLCAiS0xVU1RFUiJdLCAidGlwIjogIkVuZHMgLUVSLiBPbmx5IGEgZmV3IEJyaXRpc2ggd29yZHMgZW5kIC1SRSAoY2VudHJlLCBtZXRyZSkuIEFuZCBhIEMgYXQgdGhlIHN0YXJ0LCBuZXZlciBLLiIsICJkZWYiOiAic2UgZ3JvdXBlciIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC8zZmI3MDk0ZjM2NWIubXAzIn0sIHsiY29ycmVjdCI6ICJSQU5ET00iLCAid3JvbmciOiBbIlJBTkRVTSIsICJSQU5ET01FIl0sICJ0aXAiOiAiUkFOIHBsdXMgRE9NLiBObyBFIGF0IHRoZSBlbmQuIiwgImRlZiI6ICJhbMOpYXRvaXJlIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzdlZmNlNDFhNmQ5Yy5tcDMifSwgeyJjb3JyZWN0IjogIlBBVFRFUk4iLCAid3JvbmciOiBbIlBBVEVSTiIsICJQQVRURVJORSJdLCAidGlwIjogIkRvdWJsZSBULCBhbmQgbm8gRSBhdCB0aGUgZW5kOiBQQVQtVEVSTi4iLCAiZGVmIjogInVuIG1vdGlmIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzNmMWQyMTBkNDA0MC5tcDMifSwgeyJjb3JyZWN0IjogIkFDQ1VSQUNZIiwgIndyb25nIjogWyJBQ1VSQUNZIiwgIkFDQ1VSUkFDWSJdLCAidGlwIjogIkRvdWJsZSBDLCBzaW5nbGUgUjogQUMtQ1UtUkEtQ1kuIiwgImRlZiI6ICJsJ2V4YWN0aXR1ZGUiLCAiYXVkaW8iOiAiaHR0cHM6Ly9jb2xpYnJpc3NpbW8uZ2l0aHViLmlvL2dlaWkvZ2FtZXMvYXVkaW8vc3BlbGwvYjQ2YjAwNDUyZDBlLm1wMyJ9LCB7ImNvcnJlY3QiOiAiV0VJR0giLCAid3JvbmciOiBbIldJRUdIIiwgIldFSUdUSCJdLCAidGlwIjogIlcgcGx1cyB0aGUgRS1JLUctSCBvZiBlaWdodDogVy1FLUktRy1ILiIsICJkZWYiOiAicGVzZXIiLCAiYXVkaW8iOiAiaHR0cHM6Ly9jb2xpYnJpc3NpbW8uZ2l0aHViLmlvL2dlaWkvZ2FtZXMvYXVkaW8vc3BlbGwvOWI4MTA3MTI2YzhhLm1wMyJ9LCB7ImNvcnJlY3QiOiAiUkVMSUFCTFkiLCAid3JvbmciOiBbIlJFTElBQkVMWSIsICJSRUxZQUJMWSJdLCAidGlwIjogIlJFTFkgdHVybnMgaXRzIFkgaW50byBJLCB0aGVuIC1BQkxZOiBSRUxJLUFCTFkuIE5vIEUgYmVmb3JlIExZLiIsICJkZWYiOiAiZGUgbWFuacOocmUgZmlhYmxlIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzRhMTJhNzUwNWM1Yi5tcDMifSwgeyJjb3JyZWN0IjogIklOU1VMQVRPUiIsICJ3cm9uZyI6IFsiSU5TT0xBVE9SIiwgIklOU1VMQVRFVVIiXSwgInRpcCI6ICJJTlNVTC1BLVRPUjogVSBpbiB0aGUgbWlkZGxlLCBub3QgTywgYW5kIGl0IGVuZHMgLU9SLiBUaGluazogaW5zdWxhdGUsIHRoZW4gT1IuIiwgImRlZiI6ICJ1biBpc29sYW50IiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzU0ODQxOTg1Yjg0My5tcDMifSwgeyJjb3JyZWN0IjogIlRFUk1JTkFMIiwgIndyb25nIjogWyJURVJNSU5BTEwiLCAiVEVSTUlORUwiXSwgInRpcCI6ICJURVJNLUlOLUFMOiBvbmUgTCBhdCB0aGUgZW5kLCBhbmQgdGhlIGxhc3Qgdm93ZWwgaXMgQS4iLCAiZGVmIjogInVuZSBib3JuZSIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC8xNDllYjMzZjdmNjYubXAzIn0sIHsiY29ycmVjdCI6ICJDSEFOTkVMIiwgIndyb25nIjogWyJDSEFORUwiLCAiQ0hBTk5FTEwiXSwgInRpcCI6ICJEb3VibGUgTiwgc2luZ2xlIEw6IENIQU4tTkVMLiBDaGFuZWwgaXMgYSBwZXJmdW1lLCBub3QgYSBwYXRoIGZvciBlbGVjdHJvbnMuIiwgImRlZiI6ICJsZSBjYW5hbCIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC8wM2VhOTExMGM0MGYubXAzIn0sIHsiY29ycmVjdCI6ICJDQVJSSUVSUyIsICJ3cm9uZyI6IFsiQ0FSSUVSUyIsICJDQVJSSU9SUyJdLCAidGlwIjogIkNBUlJZIGJlY29tZXMgQ0FSUklFUlM6IGRvdWJsZSBSLCBZIHR1cm5zIGludG8gSSwgdGhlbiAtRVJTLiIsICJkZWYiOiAibGVzIHBvcnRldXJzIChkZSBjaGFyZ2UpIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzVmYzRlZDA0ZmJiOC5tcDMifSwgeyJjb3JyZWN0IjogIlRISUNLTkVTUyIsICJ3cm9uZyI6IFsiVEhJS05FU1MiLCAiVEhJQ0tORVMiXSwgInRpcCI6ICJUSElDSyBwbHVzIE5FU1MuIEtlZXAgdGhlIENLLCBhbmQgLU5FU1MgYWx3YXlzIGhhcyBhIGRvdWJsZSBTLiIsICJkZWYiOiAibCfDqXBhaXNzZXVyIiwgImF1ZGlvIjogImh0dHBzOi8vY29saWJyaXNzaW1vLmdpdGh1Yi5pby9nZWlpL2dhbWVzL2F1ZGlvL3NwZWxsLzA5NmMyYmNhN2IwZC5tcDMifSwgeyJjb3JyZWN0IjogIlRIUkVTSE9MRCIsICJ3cm9uZyI6IFsiVFJFU0hPTEQiLCAiVEhSRVNISE9MRCJdLCAidGlwIjogIlRIIGF0IHRoZSBzdGFydCAodGhlIHZpZGVvJ3Mgc3VidGl0bGVzIGZvcmdvdCB0aGUgSCEpLCBhbmQgb25seSBvbmUgSCBpbiB0aGUgbWlkZGxlOiBUSFJFUy1IT0xELiIsICJkZWYiOiAibGUgc2V1aWwiLCAiYXVkaW8iOiAiaHR0cHM6Ly9jb2xpYnJpc3NpbW8uZ2l0aHViLmlvL2dlaWkvZ2FtZXMvYXVkaW8vc3BlbGwvMDMwMDJhZTA1ZDg5Lm1wMyJ9LCB7ImNvcnJlY3QiOiAiUkVTSVNUT1IiLCAid3JvbmciOiBbIlJFU0lTVEVVUiIsICJSRVNJU1NUT1IiXSwgInRpcCI6ICJSRS1TSVMtVE9SOiBhIHNpbmdsZSBTIGVhY2ggdGltZSwgYW5kIGl0IGVuZHMgLU9SIGxpa2UgbW90b3IgYW5kIHNlbnNvciwgbmV2ZXIgLUVVUi4iLCAiZGVmIjogInVuZSByw6lzaXN0YW5jZSIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC8zOTQ3ODY0MjRkZDcubXAzIn0sIHsiY29ycmVjdCI6ICJFTUJFRERFRCIsICJ3cm9uZyI6IFsiRU1CRURFRCIsICJFTUJCRURFRCJdLCAidGlwIjogIkVNIHBsdXMgQkVEIHBsdXMgREVEOiBvbmUgQiwgZG91YmxlIEQuIiwgImRlZiI6ICJlbWJhcnF1w6kiLCAiYXVkaW8iOiAiaHR0cHM6Ly9jb2xpYnJpc3NpbW8uZ2l0aHViLmlvL2dlaWkvZ2FtZXMvYXVkaW8vc3BlbGwvYmEyMzQ1MTNhZGE0Lm1wMyJ9LCB7ImNvcnJlY3QiOiAiREVWRUxPUCIsICJ3cm9uZyI6IFsiREVWRUxPUFAiLCAiREVWTE9QIl0sICJ0aXAiOiAiT25lIFAgaW4gRW5nbGlzaCAoRnJlbmNoIGTDqXZlbG9wcGVyIGhhcyB0d28pLCBhbmQgdGhyZWUgc3lsbGFibGVzOiBERS1WRUwtT1AuIiwgImRlZiI6ICJkw6l2ZWxvcHBlciIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC82ZDZiNTMxN2FmYTcubXAzIn0sIHsiY29ycmVjdCI6ICJHQVVHRSIsICJ3cm9uZyI6IFsiR1VBR0UiLCAiR0FVSkUiXSwgInRpcCI6ICJBIGJlZm9yZSBVOiBHLUEtVS1HLUUuIFN0cmFpbiBnYXVnZS4iLCAiZGVmIjogInVuZSBqYXVnZSIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC81YWU4YWYyMzcyYmUubXAzIn0sIHsiY29ycmVjdCI6ICJPUEVSQVRFIiwgIndyb25nIjogWyJPUFBFUkFURSIsICJPUEVSUkFURSJdLCAidGlwIjogIk9uZSBQLCBvbmUgUjogT1AtRVItQVRFLiIsICJkZWYiOiAiZm9uY3Rpb25uZXIiLCAiYXVkaW8iOiAiaHR0cHM6Ly9jb2xpYnJpc3NpbW8uZ2l0aHViLmlvL2dlaWkvZ2FtZXMvYXVkaW8vc3BlbGwvNzIwY2UxMzA2NDhlLm1wMyJ9LCB7ImNvcnJlY3QiOiAiU1VQUExZIiwgIndyb25nIjogWyJTVVBMWSIsICJTVVBQTElFIl0sICJ0aXAiOiAiRG91YmxlIFAsIGFuZCBpdCBlbmRzIHdpdGggWTogU1VQLVBMWS4gRXh0ZXJuYWwgcG93ZXIgc3VwcGx5LiIsICJkZWYiOiAidW5lIGFsaW1lbnRhdGlvbiIsICJhdWRpbyI6ICJodHRwczovL2NvbGlicmlzc2ltby5naXRodWIuaW8vZ2VpaS9nYW1lcy9hdWRpby9zcGVsbC9mMTg2ODk3MTk4MjgubXAzIn1d'), function(c){ return c.charCodeAt(0); })));
 var TOTAL = WORDS.length;
-var pool, wordIdx, displayedWord, isCorrectShown;
+var pool, wordIdx, displayedWord, isCorrectShown, clip;
 var streak, wordCount, over, started;
 var startTime, timerInt;
 
@@ -667,19 +426,19 @@ function speak(word) {
   window.speechSynthesis.speak(utt);
 }
 
-document.getElementById('spgm-yes').addEventListener('click', function() { answer(true); });
-document.getElementById('spgm-no').addEventListener('click',  function() { answer(false); });
+document.getElementById('spgm-yes').addEventListener('click', function(e) { if (e.isTrusted) answer(true); });
+document.getElementById('spgm-no').addEventListener('click',  function(e) { if (e.isTrusted) answer(false); });
 document.getElementById('spgm-speak').addEventListener('click', function() {
   var w = pool[wordIdx]; if (!w || !w.audio) return;
   if (window.speechSynthesis) window.speechSynthesis.cancel();
-  if (window.spgmClip) { window.spgmClip.pause(); }
-  window.spgmClip = new Audio(w.audio); window.spgmClip.play();
+  if (clip) { clip.pause(); }
+  clip = new Audio(w.audio); clip.play();
 });
 document.getElementById('spgm-retry').addEventListener('click', init);
 document.getElementById('spgm-again').addEventListener('click', init);
 
 document.addEventListener('keydown', function(e) {
-  if (!started || over) return;
+  if (!started || over || !e.isTrusted) return;
   if (e.key === 'ArrowRight' || e.key === 'y' || e.key === 'Y') answer(true);
   if (e.key === 'ArrowLeft'  || e.key === 'n' || e.key === 'N') answer(false);
 });
