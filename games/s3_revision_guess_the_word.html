@@ -62,14 +62,17 @@
         <li>The <b>explainer</b> holds the card to see the word, then explains it <b>in English</b>: what it is, what it does, where you find it, its opposite…</li>
         <li>Never say the word itself, part of it, or a French word.</li>
         <li>The <b>guesser</b> types the answer. The screen checks it: <b>£10 for the team</b> for every word found.</li>
-        <li>60 seconds a round. Stuck? <b>Skip</b>, the word is gone. Four rounds: you each explain twice, from your own half of the list.</li>
+        <li>60 seconds a round, or no timer: then the explainer ends the round. Stuck? <b>Skip</b>, the word is gone. Four rounds: you each explain twice, from your own half of the list.</li>
       </ul>
-      <span class="fr">Celui qui explique maintient la carte pour voir le mot, puis l'explique en anglais, sans dire le mot ni un mot français. L'autre tape sa réponse ; l'écran vérifie. 60 secondes par manche, quatre manches.</span>
+      <span class="fr">Celui qui explique maintient la carte pour voir le mot, puis l'explique en anglais, sans dire le mot ni un mot français. L'autre tape sa réponse ; l'écran vérifie. 60 secondes par manche (ou sans chrono : vous terminez la manche vous-mêmes), quatre manches.</span>
     </div>
     <div class="card">
       <div class="grid2">
         <div><label>Player A</label><input id="nA" value="Player A" maxlength="18"></div>
         <div><label>Player B</label><input id="nB" value="Player B" maxlength="18"></div>
+      </div>
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="useTimer" checked style="width:22px;height:22px;margin:0"> 60-second timer</label>
       </div>
       <div class="row"><button id="startGame">Start</button></div>
     </div>
@@ -99,7 +102,7 @@
         <h3 id="exTitle"></h3>
         <button class="hold" id="holdBtn"></button>
         <p class="fr" style="margin:8px 0 0">Maintenez appuyé (ou la barre <span class="keys">espace</span> hors du champ de réponse) : la carte disparaît dès que vous lâchez.</p>
-        <div class="row"><button class="ghost" id="skipBtn">Skip this word</button></div>
+        <div class="row"><button class="ghost" id="skipBtn">Skip this word</button><button class="ghost hidden" id="stopBtn">End this round</button></div>
       </div>
       <div class="card panel">
         <h3 id="guTitle"></h3>
@@ -173,7 +176,8 @@
     var pool = shuffle(WORDS.slice()), half = Math.floor(pool.length / 2);
     g = {names:[$("nA").value.trim() || "Player A", $("nB").value.trim() || "Player B"],
          sets:[pool.slice(0, half), pool.slice(half, half * 2)], first: Math.random() < 0.5 ? 0 : 1,
-         round:0, bank:0, log:[], cur:null, end:0};
+         round:0, bank:0, log:[], cur:null, end:0, timed:$("useTimer").checked};
+    $("stopBtn").classList.toggle("hidden", g.timed);
     show("play"); readyRound();
   }
   $("startGame").onclick = newGame;
@@ -188,7 +192,9 @@
   }
   function readyRound(){
     phase = "ready"; setTop();
-    $("clock").textContent = "1:00"; $("clock").classList.remove("low");
+    $("clock").textContent = g.timed ? "1:00" : "no timer"; $("clock").classList.remove("low");
+    $("clock").style.fontSize = g.timed ? "" : "28px";
+    $("goBtn").textContent = g.timed ? "Start the 60 seconds" : "Start the round";
     $("readyTitle").textContent = g.names[ex()] + " explains, " + g.names[gu()] + " types.";
     $("readyText").innerHTML = g.sets[ex()].length ? "<b>" + esc(g.names[gu()]) + "</b>: hands on the keyboard. <b>" + esc(g.names[ex()]) + "</b>: hold the card, explain, never say the word." :
       "No words left in " + esc(g.names[ex()]) + "'s half.";
@@ -204,10 +210,11 @@
     hideCard(); $("guess").value = ""; $("guess").disabled = false;
     $("readyBox").classList.add("hidden"); $("liveBox").classList.remove("hidden");
     $("guess").focus();
-    timer = setInterval(tick, 200); tick();
+    if(g.timed){ timer = setInterval(tick, 200); tick(); }
   };
+  $("stopBtn").onclick = function(){ if(phase === "live") endRound("stop"); };
   function tick(){
-    if(phase !== "live") return;
+    if(phase !== "live" || !g.timed) return;
     var left = Math.max(0, g.end - now()), s = Math.ceil(left / 1000);
     $("clock").textContent = "0:" + (s < 10 ? "0" : "") + s;
     if(s === 60) $("clock").textContent = "1:00";
@@ -269,7 +276,7 @@
   function endRound(why){
     if(phase !== "live" && phase !== "ready") return;
     clearInterval(timer); phase = "between";
-    if(why === "time" && g.cur){ g.log.push({w:g.cur, by:ex(), ok:false, timeout:true}); g.cur = null; }
+    if((why === "time" || why === "stop") && g.cur){ g.log.push({w:g.cur, by:ex(), ok:false, timeout:true}); g.cur = null; }
     hideCard(); $("guess").disabled = true;
     var mine = g.log.filter(function(l){ return l.by === ex() && l.round === undefined; });
     mine.forEach(function(l){ l.round = g.round; });
