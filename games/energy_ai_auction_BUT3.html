@@ -160,10 +160,10 @@ body { margin: 0; background: #f8fafc; }
     <p class="fwa-sub">Energy in the age of AI (Y3 revision) · 30 words</p>
     <div class="fwa-rules">
       <p>Each lot is a French word and an English word, like <span class="fwa-eg">un chat = cat</span>. Some lots are <b>real</b>. The others are <b>fakes</b>, like <span class="fwa-eg">un chat = chart</span>.</p>
-      <p>Bid for the lots you think are real. Take turns: <b>raise</b> by 5 € or 10 €, or <b>drop out</b>. When one player drops out, the other one buys the lot at their last bid. Each lot has a top price, and a real lot always pays 5 € more than that.</p>
+      <p>Bid for the lots you think are real. Take turns: <b>raise</b> by 5 € or 10 €, or <b>drop out</b>. When one player drops out, the other one buys the lot at their last bid. You can bid as much of your money as you like, even more than the lot pays.</p>
       <p>If the lot is real, you win its value. If it is a fake, your money is gone. If nobody bids, nobody wins or loses anything.</p>
       <p>You can bluff: push the price up on a fake, then drop out and let the other player buy it. At the end, the richer player wins.</p>
-      <p id="fwa-tokenrule"><b>×2 token:</b> when you buy a lot, you can play your token before the reveal. Whatever you win or lose on that lot counts double. You can only double what you can afford to lose.</p>
+      <p id="fwa-tokenrule"><b>×2 token:</b> when you buy a lot, you can play your token before the reveal. A real lot pays you double. A fake costs you double what you paid. Your money never goes below 0 €.</p>
     </div>
     <div class="fwa-setup">
       <label class="fwa-field p0">Player 1 (keys A S D)<input id="fwa-n0" maxlength="16" value="Player 1"></label>
@@ -186,7 +186,7 @@ body { margin: 0; background: #f8fafc; }
     <div class="fwa-hud"><span>Lot <b id="fwa-lotno">1</b> of <b id="fwa-lottot">12</b></span><span>Start: <b>100 €</b> each</span></div>
 
     <div class="fwa-lot">
-      <div class="fwa-lot-head">Pays <b id="fwa-pays">35 €</b> if real · bids up to <b id="fwa-value">30 €</b></div>
+      <div class="fwa-lot-head">Pays <b id="fwa-pays">35 €</b> if real</div>
       <div class="fwa-fr" id="fwa-fr"></div>
       <div class="fwa-eq">=</div>
       <div class="fwa-en" id="fwa-en"></div>
@@ -465,8 +465,9 @@ body { margin: 0; background: #f8fafc; }
 ];
 
   var START_MONEY = 100;
-  var VALUES = [20, 30, 40];          // the bid cap, drawn per lot, independently of whether it is real
-  var BONUS = 5;                      // a real lot pays cap + 5, so even a lot won at the cap earns something
+  var VALUES = [25, 35, 45];          // what a real lot pays, drawn per lot, independently of whether it is real
+  // No bid ceiling (A2I Y3, 10 Dec 2026): the old cap turned every obvious real lot into a race to +5
+  // that the opener's parity decided. Now a lot pays its value, and bidding past it is allowed.
   var P_REAL = 0.5;                   // drawn per lot, so counting real lots tells you nothing
 
   var $ = function (id) { return document.getElementById(id); };
@@ -528,8 +529,7 @@ body { margin: 0; background: #f8fafc; }
     G.bid = 0; G.bidder = null; G.passes = 0; G.history = [];
     G.phase = 'bid';
     $('fwa-lotno').textContent = G.i + 1;
-    $('fwa-value').textContent = lot.value + ' €';
-    $('fwa-pays').textContent = (lot.value + BONUS) + ' €';
+    $('fwa-pays').textContent = lot.value + ' €';
     $('fwa-fr').textContent = lot.fr;
     $('fwa-en').textContent = lot.shown;
     $('fwa-reveal').hidden = true;
@@ -541,9 +541,9 @@ body { margin: 0; background: #f8fafc; }
   // ---------- bidding ----------
   function other(p) { return 1 - p; }
   function nextBid(step) { return G.bid + step; }
-  function canRaise(p, step) {           // capped, so a real lot always earns at least BONUS
+  function canRaise(p, step) {           // only your own money limits a bid
     var nb = nextBid(step);
-    return nb <= G.players[p].money && nb <= G.lots[G.i].value;
+    return nb <= G.players[p].money;
   }
 
   function raise(p, step) {
@@ -569,8 +569,8 @@ body { margin: 0; background: #f8fafc; }
     sold(G.bidder);   // the active player is never the bidder, so dropping sells the lot
   }
 
-  // a fake costs a doubler 2x the bid, so the token is offered only if that cannot go below zero
-  function canDouble(p) { return G.players[p].tokens > 0 && G.players[p].money >= 2 * G.bid; }
+  // always offered while a token is left: a doubled fake that would cost more than you have stops at 0 €
+  function canDouble(p) { return G.players[p].tokens > 0; }
 
   function sold(buyer) {
     if (!canDouble(buyer)) { resolve(buyer); return; }
@@ -598,8 +598,9 @@ body { margin: 0; background: #f8fafc; }
     var lot = G.lots[G.i];
     lot.buyer = buyer; lot.price = G.bid;
     if (buyer !== null) {
-      var d = (lot.real ? lot.value + BONUS : 0) - G.bid;
-      if (lot.doubled) d *= 2;
+      var k = lot.doubled ? 2 : 1;
+      var d = lot.real ? k * lot.value - G.bid : -k * G.bid;
+      if (d < -G.players[buyer].money) { d = -G.players[buyer].money; lot.floored = true; }
       G.players[buyer].money += d;
       lot.delta[buyer] = d;
     }
@@ -661,13 +662,12 @@ body { margin: 0; background: #f8fafc; }
     else if (!bidding) line = '';
     else if (G.bid === 0) line = (G.passes ? esc(G.players[other(G.active)].name) + ' passed. ' : '') +
       '<b>' + esc(G.players[G.active].name) + '</b>, open the bidding or pass.';
-    else if (G.bid >= G.lots[G.i].value) line = 'Highest bid: <b>' + G.bid + ' €</b> (' + esc(G.players[G.bidder].name) + '), the most this lot can go for. ' +
-      '<b>' + esc(G.players[G.active].name) + '</b>, drop out.';
     else line = 'Highest bid: <b>' + G.bid + ' €</b> (' + esc(G.players[G.bidder].name) + '). ' +
       '<b>' + esc(G.players[G.active].name) + '</b>, raise or drop out?' +
       // the cost of dropping, made visible: students were handing over sure lots without seeing it
-      '<br><small>If you drop out, ' + esc(G.players[G.bidder].name) + ' wins <b>+' +
-      (G.lots[G.i].value + BONUS - G.bid) + ' €</b> if it is real.</small>';
+      '<br><small>If you drop out, ' + esc(G.players[G.bidder].name) + ' buys it for ' + G.bid + ' €: ' +
+      (G.lots[G.i].value >= G.bid ? '<b>+' + (G.lots[G.i].value - G.bid) + ' €</b> if it is real.'
+                                  : '<b>−' + (G.bid - G.lots[G.i].value) + ' €</b> even if it is real.') + '</small>';
     $('fwa-bidline').innerHTML = line;
   }
 
@@ -717,14 +717,15 @@ body { margin: 0; background: #f8fafc; }
 
     var led;
     if (lot.buyer === null) {
-      led = 'Nobody bought it.' + (lot.real ? ' ' + (lot.value + BONUS) + ' € left on the table.' : ' Good call.');
+      led = 'Nobody bought it.' + (lot.real ? ' ' + lot.value + ' € left on the table.' : ' Good call.');
     } else {
       var nm = esc(G.players[lot.buyer].name), dd = lot.delta[lot.buyer];
       var signed = function (x) { return (x >= 0 ? '+' : '−') + Math.abs(x) + ' €'; };
       led = '<b>' + nm + '</b> bought it for ' + lot.price + ' €' + (lot.doubled ? ' and played the ×2 token' : '') + '. ' +
-            (lot.real ? 'It is real: +' + (lot.value + BONUS) + ' €, so ' : 'It is a fake: ') +
-            (lot.doubled ? signed(dd / 2) + ' × 2 = ' : '') +
-            '<b>' + signed(dd) + '</b>.';
+            (lot.real
+              ? 'It is real: it pays ' + lot.value + ' €' + (lot.doubled ? ' × 2 = ' + (2 * lot.value) + ' €' : '') + ', so <b>' + signed(dd) + '</b>.'
+              : 'It is a fake: ' + (lot.doubled ? signed(-lot.price) + ' × 2 = ' + signed(-2 * lot.price) + (lot.floored ? ', but money stops at 0 €: ' : ', so ') : '') +
+                '<b>' + signed(dd) + '</b>.');
     }
     $('fwa-ledger').innerHTML = led;
     $('fwa-nextbtn').textContent = G.i + 1 >= G.lots.length ? 'See the results' : 'Next lot';
