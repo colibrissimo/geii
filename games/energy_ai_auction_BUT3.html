@@ -92,6 +92,15 @@ body { margin: 0; background: #f8fafc; }
 #fwa-game .p1 .fwa-raise { background: var(--p1-l); color: var(--p1-d); border-color: var(--p1); }
 #fwa-game .fwa-drop { background: #f5f5f4; color: var(--ink); border-color: #a8a29e; }
 #fwa-game .fwa-btn:disabled { opacity: 0.35; cursor: default; }
+#fwa-game .fwa-token {
+  font-size: 0.75rem; font-weight: 900; letter-spacing: 0.04em; padding: 2px 7px; border-radius: 999px;
+  background: #fde68a; color: #92400e; border: 1.5px solid #f59e0b; margin-left: 6px; vertical-align: middle;
+}
+#fwa-game .fwa-token.used { background: #f5f5f4; color: #a8a29e; border-color: #d6d3d1; text-decoration: line-through; }
+#fwa-game .fwa-dbl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 0 auto; width: 100%; }
+#fwa-game .fwa-dblyes { background: #fde68a; color: #92400e; border-color: #f59e0b; font-size: 1.15rem; }
+#fwa-game .fwa-field.fwa-wide { grid-column: span 2; }
+#fwa-game .fwa-ptop > span:first-child { display: flex; align-items: center; min-width: 0; }
 #fwa-game .fwa-btn:not(:disabled):active { transform: scale(0.96); }
 
 /* ---------- reveal ---------- */
@@ -154,6 +163,7 @@ body { margin: 0; background: #f8fafc; }
       <p>Bid for the lots you think are real. Take turns: <b>raise</b> by 5 € or 10 €, or <b>drop out</b>. When one player drops out, the other one buys the lot at their last bid. Each lot has a top price, and a real lot always pays 5 € more than that.</p>
       <p>If the lot is real, you win its value. If it is a fake, your money is gone. If nobody bids, nobody wins or loses anything.</p>
       <p>You can bluff: push the price up on a fake, then drop out and let the other player buy it. At the end, the richer player wins.</p>
+      <p id="fwa-tokenrule"><b>×2 token:</b> when you buy a lot, you can play your token before the reveal. Whatever you win or lose on that lot counts double. You can only double what you can afford to lose.</p>
     </div>
     <div class="fwa-setup">
       <label class="fwa-field p0">Player 1 (keys A S D)<input id="fwa-n0" maxlength="16" value="Player 1"></label>
@@ -163,6 +173,9 @@ body { margin: 0; background: #f8fafc; }
       </label>
       <label class="fwa-field">Auction clock
         <select id="fwa-clocksel"><option value="0">Off</option><option value="10">10 seconds a turn</option><option value="15" selected>15 seconds a turn</option></select>
+      </label>
+      <label class="fwa-field fwa-wide">×2 tokens
+        <select id="fwa-tokensel"><option value="0">Off</option><option value="1" selected>1 each</option><option value="2">2 each</option></select>
       </label>
     </div>
     <button class="fwa-go" id="fwa-startbtn">Open the auction</button>
@@ -178,6 +191,10 @@ body { margin: 0; background: #f8fafc; }
       <div class="fwa-eq">=</div>
       <div class="fwa-en" id="fwa-en"></div>
       <div class="fwa-bidline" id="fwa-bidline"></div>
+      <div class="fwa-dbl" id="fwa-dbl" hidden>
+        <button class="fwa-btn fwa-dblyes" id="fwa-dblyes">×2 Double<small id="fwa-dblyk">A</small></button>
+        <button class="fwa-btn fwa-drop" id="fwa-dblno">Keep<small id="fwa-dblnk">D</small></button>
+      </div>
       <div class="fwa-clock" id="fwa-clockwrap"><div class="fwa-clock-fill" id="fwa-clockfill"></div></div>
       <div class="fwa-going" id="fwa-going"></div>
     </div>
@@ -192,7 +209,7 @@ body { margin: 0; background: #f8fafc; }
 
     <div class="fwa-players">
       <div class="fwa-player p0" id="fwa-pp0">
-        <div class="fwa-ptop"><span class="fwa-pname" id="fwa-pn0"></span><span class="fwa-money" id="fwa-pm0"></span></div>
+        <div class="fwa-ptop"><span><span class="fwa-pname" id="fwa-pn0"></span><span class="fwa-token" id="fwa-pt0"></span></span><span class="fwa-money" id="fwa-pm0"></span></div>
         <div class="fwa-btns">
           <button class="fwa-btn fwa-raise" id="fwa-b0r5">+5 €<small>A</small></button>
           <button class="fwa-btn fwa-raise" id="fwa-b0r10">+10 €<small>S</small></button>
@@ -200,7 +217,7 @@ body { margin: 0; background: #f8fafc; }
         </div>
       </div>
       <div class="fwa-player p1" id="fwa-pp1">
-        <div class="fwa-ptop"><span class="fwa-pname" id="fwa-pn1"></span><span class="fwa-money" id="fwa-pm1"></span></div>
+        <div class="fwa-ptop"><span><span class="fwa-pname" id="fwa-pn1"></span><span class="fwa-token" id="fwa-pt1"></span></span><span class="fwa-money" id="fwa-pm1"></span></div>
         <div class="fwa-btns">
           <button class="fwa-btn fwa-raise" id="fwa-b1r5">+5 €<small>J</small></button>
           <button class="fwa-btn fwa-raise" id="fwa-b1r10">+10 €<small>K</small></button>
@@ -481,13 +498,15 @@ body { margin: 0; background: #f8fafc; }
         shown: real ? w[1] : w[2 + Math.floor(Math.random() * 3)],
         real: real,
         value: VALUES[Math.floor(Math.random() * VALUES.length)],
-        buyer: null, price: 0, delta: [0, 0]
+        buyer: null, price: 0, delta: [0, 0], doubled: false
       };
     });
+    var tokens = parseInt($('fwa-tokensel').value, 10);
     G = {
       players: [0, 1].map(function (p) {
-        return { name: ($('fwa-n' + p).value.trim() || ('Player ' + (p + 1))), money: START_MONEY, opened: 0 };
+        return { name: ($('fwa-n' + p).value.trim() || ('Player ' + (p + 1))), money: START_MONEY, opened: 0, tokens: tokens };
       }),
+      tokensOn: tokens > 0,
       lots: lots, i: 0,
       starter: Math.random() < 0.5 ? 0 : 1,
       clockSecs: parseInt($('fwa-clocksel').value, 10),
@@ -514,6 +533,7 @@ body { margin: 0; background: #f8fafc; }
     $('fwa-fr').textContent = lot.fr;
     $('fwa-en').textContent = lot.shown;
     $('fwa-reveal').hidden = true;
+    $('fwa-dbl').hidden = true;
     render();
     startClock();
   }
@@ -546,7 +566,30 @@ body { margin: 0; background: #f8fafc; }
       render(); startClock();
       return;
     }
-    resolve(G.bidder);   // the active player is never the bidder, so dropping sells the lot
+    sold(G.bidder);   // the active player is never the bidder, so dropping sells the lot
+  }
+
+  // a fake costs a doubler 2x the bid, so the token is offered only if that cannot go below zero
+  function canDouble(p) { return G.players[p].tokens > 0 && G.players[p].money >= 2 * G.bid; }
+
+  function sold(buyer) {
+    if (!canDouble(buyer)) { resolve(buyer); return; }
+    G.phase = 'double';
+    G.active = buyer;
+    var keys = buyer === 0 ? ['A', 'D'] : ['J', 'L'];
+    $('fwa-dblyk').textContent = keys[0];
+    $('fwa-dblnk').textContent = keys[1];
+    $('fwa-dbl').hidden = false;
+    render(); startClock();
+  }
+
+  function decide(dbl) {
+    if (!G || G.phase !== 'double') return;   // first line: one decision per lot, however often it is clicked
+    G.phase = 'deciding';
+    var lot = G.lots[G.i];
+    if (dbl) { G.players[G.active].tokens--; lot.doubled = true; }
+    $('fwa-dbl').hidden = true;
+    resolve(G.active);
   }
 
   function resolve(buyer) {
@@ -556,6 +599,7 @@ body { margin: 0; background: #f8fafc; }
     lot.buyer = buyer; lot.price = G.bid;
     if (buyer !== null) {
       var d = (lot.real ? lot.value + BONUS : 0) - G.bid;
+      if (lot.doubled) d *= 2;
       G.players[buyer].money += d;
       lot.delta[buyer] = d;
     }
@@ -580,7 +624,7 @@ body { margin: 0; background: #f8fafc; }
     clockId = setInterval(function () {
       clockLeft--;
       paintClock();
-      if (clockLeft <= 0) { stopClock(); drop(G.active); }
+      if (clockLeft <= 0) { stopClock(); if (G.phase === 'double') decide(false); else drop(G.active); }
     }, 100);
   }
   function stopClock() { if (clockId) { clearInterval(clockId); clockId = null; } }
@@ -590,30 +634,40 @@ body { margin: 0; background: #f8fafc; }
     var s = clockLeft / 10;
     $('fwa-going').textContent =
       clockLeft <= 0 ? '' :
+      G.phase === 'double' ? (s <= 5 ? 'Keeping it single in ' + Math.ceil(s) + '…' : '') :
       s <= 2 ? (G.bid ? 'Going twice…' : 'Last chance…') :
       s <= 5 ? (G.bid ? 'Going once…' : '') : '';
   }
 
   // ---------- rendering ----------
   function render() {
-    var bidding = G.phase === 'bid';
+    var bidding = G.phase === 'bid', doubling = G.phase === 'double';
     [0, 1].forEach(function (p) {
       var pl = G.players[p], mine = bidding && G.active === p;
       $('fwa-pm' + p).textContent = pl.money + ' €';
-      $('fwa-pp' + p).classList.toggle('fwa-active', mine);
+      $('fwa-pp' + p).classList.toggle('fwa-active', mine || (doubling && G.active === p));
+      var t = $('fwa-pt' + p);
+      t.hidden = !G.tokensOn;
+      t.textContent = pl.tokens > 1 ? '×2 (' + pl.tokens + ')' : '×2';
+      t.classList.toggle('used', pl.tokens === 0);
       $('fwa-b' + p + 'r5').disabled = !mine || !canRaise(p, 5);
       $('fwa-b' + p + 'r10').disabled = !mine || !canRaise(p, 10);
       $('fwa-b' + p + 'd').disabled = !mine;
       $('fwa-b' + p + 'dl').textContent = G.bid === 0 ? 'Pass' : 'Drop out';
     });
     var line;
-    if (!bidding) line = '';
+    if (doubling) line = 'Sold to <b>' + esc(G.players[G.active].name) + '</b> for <b>' + G.bid + ' €</b>. ' +
+      'Play your ×2 token on this lot, or keep it single?';
+    else if (!bidding) line = '';
     else if (G.bid === 0) line = (G.passes ? esc(G.players[other(G.active)].name) + ' passed. ' : '') +
       '<b>' + esc(G.players[G.active].name) + '</b>, open the bidding or pass.';
     else if (G.bid >= G.lots[G.i].value) line = 'Highest bid: <b>' + G.bid + ' €</b> (' + esc(G.players[G.bidder].name) + '), the most this lot can go for. ' +
       '<b>' + esc(G.players[G.active].name) + '</b>, drop out.';
     else line = 'Highest bid: <b>' + G.bid + ' €</b> (' + esc(G.players[G.bidder].name) + '). ' +
-      '<b>' + esc(G.players[G.active].name) + '</b>, raise or drop out?';
+      '<b>' + esc(G.players[G.active].name) + '</b>, raise or drop out?' +
+      // the cost of dropping, made visible: students were handing over sure lots without seeing it
+      '<br><small>If you drop out, ' + esc(G.players[G.bidder].name) + ' wins <b>+' +
+      (G.lots[G.i].value + BONUS - G.bid) + ' €</b> if it is real.</small>';
     $('fwa-bidline').innerHTML = line;
   }
 
@@ -666,9 +720,11 @@ body { margin: 0; background: #f8fafc; }
       led = 'Nobody bought it.' + (lot.real ? ' ' + (lot.value + BONUS) + ' € left on the table.' : ' Good call.');
     } else {
       var nm = esc(G.players[lot.buyer].name), dd = lot.delta[lot.buyer];
-      led = '<b>' + nm + '</b> bought it for ' + lot.price + ' €. ' +
+      var signed = function (x) { return (x >= 0 ? '+' : '−') + Math.abs(x) + ' €'; };
+      led = '<b>' + nm + '</b> bought it for ' + lot.price + ' €' + (lot.doubled ? ' and played the ×2 token' : '') + '. ' +
             (lot.real ? 'It is real: +' + (lot.value + BONUS) + ' €, so ' : 'It is a fake: ') +
-            '<b>' + (dd >= 0 ? '+' : '−') + Math.abs(dd) + ' €</b>.';
+            (lot.doubled ? signed(dd / 2) + ' × 2 = ' : '') +
+            '<b>' + signed(dd) + '</b>.';
     }
     $('fwa-ledger').innerHTML = led;
     $('fwa-nextbtn').textContent = G.i + 1 >= G.lots.length ? 'See the results' : 'Next lot';
@@ -686,7 +742,7 @@ body { margin: 0; background: #f8fafc; }
       (m0 > m1 ? G.players[0].name : G.players[1].name) + ' wins!';
     $('fwa-recap').innerHTML = G.lots.map(function (l) {
       var res = l.buyer === null ? 'not sold' :
-        esc(G.players[l.buyer].name) + ' ' + (l.delta[l.buyer] >= 0 ? '+' : '−') + Math.abs(l.delta[l.buyer]) + ' €';
+        esc(G.players[l.buyer].name) + ' ' + (l.delta[l.buyer] >= 0 ? '+' : '−') + Math.abs(l.delta[l.buyer]) + ' €' + (l.doubled ? ' (×2)' : '');
       return '<tr><td>' + esc(l.fr) + '</td><td class="' + (l.real ? 'good' : 'struck') + '">' + esc(l.shown) +
              '</td><td>' + esc(l.correct) + '</td><td>' + res + '</td></tr>';
     }).join('');
@@ -699,6 +755,8 @@ body { margin: 0; background: #f8fafc; }
     $('fwa-b' + p + 'r10').addEventListener('click', function () { raise(p, 10); });
     $('fwa-b' + p + 'd').addEventListener('click', function () { drop(p); });
   });
+  $('fwa-dblyes').addEventListener('click', function () { decide(true); });
+  $('fwa-dblno').addEventListener('click', function () { decide(false); });
   $('fwa-nextbtn').addEventListener('click', nextLot);
   $('fwa-startbtn').addEventListener('click', newGame);
   $('fwa-againbtn').addEventListener('click', newGame);
@@ -712,12 +770,17 @@ body { margin: 0; background: #f8fafc; }
       e.preventDefault(); nextLot(); return;
     }
     var k = KEYS[e.key.toLowerCase()];
+    if (k && G.phase === 'double') {      // only the buyer's own keys: raise-5 key doubles, drop key keeps
+      if (k[0] === G.active && k[1] === 5) decide(true);
+      else if (k[0] === G.active && k[1] === 0) decide(false);
+      return;
+    }
     if (!k || G.phase !== 'bid') return;
     if (k[1]) raise(k[0], k[1]); else drop(k[0]);
   });
 
   // exposed for testing from the console
-  window.FWA = { newGame: newGame, raise: raise, drop: drop, nextLot: nextLot, state: function () { return G; } };
+  window.FWA = { newGame: newGame, raise: raise, drop: drop, decide: decide, nextLot: nextLot, state: function () { return G; } };
 })();
 </script>
 </body>
