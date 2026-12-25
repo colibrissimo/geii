@@ -1,0 +1,1205 @@
+<title>GEII English S2 Timeline</title>
+<style>
+:root{
+ --gt-cream:#faf6ef;--gt-ink:#2b2b2b;--gt-muted:#6d7078;--gt-teal:#0e7c7b;--gt-teal-d:#0a5a59;
+ --gt-orange:#e08a3c;--gt-line:#e3dccd;--gt-line-s:#cdc4ad;--gt-card:#ffffff;
+ --gt-me:#b8860b;--gt-mt:#3b6ea5;--gt-tp:#2e8b57;--gt-ds:#c0392b;--gt-sae:#7a5ea8;--gt-info:#8a8578;
+ --gt-me-bg:#fdf6e3;--gt-mt-bg:#eef3f9;--gt-tp-bg:#ecf6f0;--gt-ds-bg:#fceceb;--gt-sae-bg:#f3eefa;
+ --gt-info-bg:#f2f0e9;
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){
+  --gt-cream:#1c1b17;--gt-ink:#ece7db;--gt-muted:#a49d8a;--gt-teal:#3fb3ac;--gt-teal-d:#6fd0c9;
+  --gt-orange:#e8a361;--gt-line:#3a362a;--gt-line-s:#4c4735;--gt-card:#242219;
+  --gt-me:#dcb24f;--gt-mt:#7ba7d8;--gt-tp:#5fbe88;--gt-ds:#e8746a;--gt-sae:#b39ddb;--gt-info:#9a948a;
+  --gt-me-bg:#2e2a1c;--gt-mt-bg:#1e2733;--gt-tp-bg:#1c2a22;--gt-ds-bg:#301f1d;--gt-sae-bg:#272233;
+  --gt-info-bg:#26241d;
+ }
+}
+:root[data-theme="dark"]{
+ --gt-cream:#1c1b17;--gt-ink:#ece7db;--gt-muted:#a49d8a;--gt-teal:#3fb3ac;--gt-teal-d:#6fd0c9;
+ --gt-orange:#e8a361;--gt-line:#3a362a;--gt-line-s:#4c4735;--gt-card:#242219;
+ --gt-me:#dcb24f;--gt-mt:#7ba7d8;--gt-tp:#5fbe88;--gt-ds:#e8746a;--gt-sae:#b39ddb;--gt-info:#9a948a;
+ --gt-me-bg:#2e2a1c;--gt-mt-bg:#1e2733;--gt-tp-bg:#1c2a22;--gt-ds-bg:#301f1d;--gt-sae-bg:#272233;
+ --gt-info-bg:#26241d;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gt-cream);color:var(--gt-ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+ line-height:1.55;letter-spacing:.15px;font-size:16px;padding:26px 22px 70px}
+.gt-wrap,.gt-wrap *{box-sizing:border-box}
+.gt-wrap{max-width:1000px;margin:0 auto;color:var(--gt-ink)}
+.gt-wrap h1{font-size:24px;margin:0 0 4px;color:var(--gt-teal-d);letter-spacing:.2px;
+ font-weight:700;line-height:1.25}
+.gt-sub{color:var(--gt-muted);font-size:14.5px;margin:0 0 2px;max-width:70ch}
+.gt-frame{background:var(--gt-card);border:1px solid var(--gt-line-s);
+ border-left:5px solid var(--gt-orange);border-radius:8px;padding:11px 15px;margin:16px 0 0;
+ font-size:14px;color:var(--gt-ink)}
+.gt-frame b{color:var(--gt-teal-d)}
+
+.gt-picker{margin:22px 0 6px}
+.gt-picker h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--gt-muted);
+ margin:0 0 9px;font-weight:700}
+.gt-groups{display:flex;flex-wrap:wrap;gap:8px}
+.gt-btn{font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:8px 16px;border-radius:999px;
+ border:1.5px solid var(--gt-line-s);background:var(--gt-card);color:var(--gt-ink);
+ transition:.15s;line-height:1.3}
+.gt-btn:hover{border-color:var(--gt-teal)}
+.gt-btn[aria-pressed="true"]{background:var(--gt-teal);border-color:var(--gt-teal);color:#fff}
+
+.gt-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:18px 0 4px;font-size:12.5px;
+ color:var(--gt-muted);align-items:center}
+.gt-chip{display:inline-block;font-size:12px;font-weight:700;line-height:1.4;padding:2px 9px;
+ border-radius:999px;border:1.5px solid;white-space:nowrap}
+.gt-chip.pp{color:var(--gt-ds);border-color:var(--gt-ds);background:var(--gt-ds-bg)}
+.gt-strike{text-decoration:line-through;opacity:.65}
+.gt-chip.me{color:var(--gt-me);border-color:var(--gt-me);background:var(--gt-me-bg)}
+.gt-chip.mt{color:var(--gt-mt);border-color:var(--gt-mt);background:var(--gt-mt-bg)}
+.gt-chip.tp{color:var(--gt-tp);border-color:var(--gt-tp);background:var(--gt-tp-bg)}
+.gt-chip.ds{color:var(--gt-ds);border-color:var(--gt-ds);background:var(--gt-ds-bg)}
+.gt-chip.sae{color:var(--gt-sae);border-color:var(--gt-sae);background:var(--gt-sae-bg)}
+.gt-chip.info{color:var(--gt-info);border-color:var(--gt-info);background:var(--gt-info-bg)}
+
+.gt-tl{list-style:none;margin:34px 0 30px 220px;padding:0 0 0 32px;
+ border-left:7px solid var(--gt-line-s)}
+.gt-tl[hidden]{display:none}
+.gt-tl>li{margin:34px 0;position:relative;list-style:none}
+.gt-tl .gt-radio{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.gt-rel{position:relative}
+.gt-head{font-size:17px;font-weight:600;position:absolute;z-index:5;cursor:pointer;top:18px;
+ transition:transform .2s linear;display:block;padding-right:12px;color:var(--gt-ink);margin:0}
+.gt-head:hover{color:var(--gt-teal-d)}
+.gt-sid{display:inline-block;font-weight:700;color:var(--gt-teal-d);font-size:12.5px;
+ background:var(--gt-card);border:1px solid var(--gt-line-s);border-radius:5px;padding:0 6px;
+ margin-right:7px;vertical-align:2px;letter-spacing:.3px}
+.gt-date{position:absolute;top:50%;transform:translateY(-50%);left:-255px;width:190px;
+ text-align:right;font-size:13.5px;line-height:1.4;color:var(--gt-muted)}
+.gt-date b{display:block;color:var(--gt-ink);font-size:14px;font-weight:700}
+.gt-date .gt-hm{font-variant-numeric:tabular-nums}
+.gt-dot{position:absolute;margin-top:-11px;top:50%;left:-46px;width:11px;height:11px;
+ background:var(--gt-cream);border:5px solid var(--gt-line-s);border-radius:50%;display:block;
+ transition:.2s}
+li.me .gt-dot{border-color:var(--gt-me)} li.mt .gt-dot{border-color:var(--gt-mt)}
+li.tp .gt-dot{border-color:var(--gt-tp)} li.ds .gt-dot{border-color:var(--gt-ds)}
+li.sae .gt-dot{border-color:var(--gt-sae)} li.info .gt-dot{border-color:var(--gt-info)}
+
+.gt-body{max-height:22px;padding:52px 20px 0;border:2px solid transparent;border-radius:.6em;
+ position:relative;background:transparent}
+.gt-body:before,.gt-body:after{content:"";width:0;height:0;border:18px solid transparent;
+ position:absolute;pointer-events:none;right:100%}
+.gt-body:before{border-right-color:inherit;top:50%;margin-top:-18px}
+.gt-body:after{border-width:15px;border-right-color:var(--gt-cream);top:50%;margin-top:-15px}
+.gt-inner{max-height:0;opacity:0;overflow:hidden;transition:opacity .25s linear}
+.gt-inner dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14.5px}
+.gt-inner dt{font-weight:700;color:var(--gt-teal-d);white-space:nowrap;margin:0}
+.gt-inner dd{margin:0}
+.gt-note{margin:12px 0 0;padding:9px 12px;border-radius:7px;font-size:13.5px;border:1.5px solid}
+.gt-note.me{border-color:var(--gt-me);background:var(--gt-me-bg)}
+.gt-note.mt{border-color:var(--gt-mt);background:var(--gt-mt-bg)}
+.gt-note.tp{border-color:var(--gt-tp);background:var(--gt-tp-bg)}
+.gt-note.ds{border-color:var(--gt-ds);background:var(--gt-ds-bg)}
+.gt-note.info{border-color:var(--gt-info);background:var(--gt-info-bg)}
+.gt-note b{display:block;margin-bottom:2px}
+.gt-tba{color:var(--gt-orange);font-style:italic;font-weight:700}
+
+.gt-radio:checked+.gt-rel .gt-head{cursor:auto;transform:translateX(44px)}
+.gt-radio:checked+.gt-rel .gt-dot{background:var(--gt-teal);border-color:var(--gt-teal)}
+li.me .gt-radio:checked+.gt-rel .gt-dot{background:var(--gt-me)}
+li.mt .gt-radio:checked+.gt-rel .gt-dot{background:var(--gt-mt)}
+li.tp .gt-radio:checked+.gt-rel .gt-dot{background:var(--gt-tp)}
+li.ds .gt-radio:checked+.gt-rel .gt-dot{background:var(--gt-ds)}
+li.sae .gt-radio:checked+.gt-rel .gt-dot{background:var(--gt-sae)}
+li.info .gt-radio:checked+.gt-rel .gt-dot{background:var(--gt-info)}
+.gt-radio:checked~.gt-body{max-height:1400px;border-color:var(--gt-line-s);background:var(--gt-card);
+ margin-right:20px;transform:translateX(20px);
+ transition:max-height .4s linear,border-color .4s linear,transform .2s linear}
+.gt-radio:checked~.gt-body .gt-inner{max-height:1300px;opacity:1;padding-bottom:18px;
+ transition:opacity .3s linear .15s}
+li.me .gt-radio:checked~.gt-body{border-color:var(--gt-me)}
+li.mt .gt-radio:checked~.gt-body{border-color:var(--gt-mt)}
+li.tp .gt-radio:checked~.gt-body{border-color:var(--gt-tp)}
+li.ds .gt-radio:checked~.gt-body{border-color:var(--gt-ds)}
+li.sae .gt-radio:checked~.gt-body{border-color:var(--gt-sae)}
+li.info .gt-radio:checked~.gt-body{border-color:var(--gt-info)}
+
+.gt-foot{max-width:1000px;margin:30px auto 0;color:var(--gt-muted);font-size:12px}
+.gt-foot code{background:var(--gt-line);padding:1px 6px;border-radius:4px}
+
+@media screen and (max-width:900px){
+ body{padding:20px 16px 60px;font-size:15.5px}
+ .gt-tl{margin-left:0;padding-left:0;border-left:none}
+ .gt-tl>li{margin:26px 0}
+ .gt-head{position:static;display:block;transform:none!important;font-size:16px;padding:0 0 4px}
+ .gt-dot{display:none}
+ .gt-date{position:static;width:auto;text-align:left;margin:0 0 4px;left:auto;font-size:13px;
+  transform:none}
+ .gt-date b{display:inline;margin-right:8px}
+ .gt-body{max-height:0;padding:0 14px;margin:8px 0 0!important;transform:none!important;
+  border-color:var(--gt-line-s);background:var(--gt-card)}
+ .gt-body:before,.gt-body:after{display:none}
+ .gt-radio:checked~.gt-body{padding-top:14px;transform:none!important;margin-right:0!important}
+ .gt-inner dl{grid-template-columns:1fr;gap:1px 0}
+ .gt-inner dd{margin:0 0 8px}
+}
+@media print{
+ body{padding:0;font-size:11.5px;background:#fff}
+ .gt-groups{display:none}
+ .gt-tl{margin-left:220px}
+ .gt-body{max-height:none!important;border-color:var(--gt-line-s)!important;background:#fff!important;
+  transform:none!important}
+ .gt-inner{max-height:none!important;opacity:1!important}
+ .gt-head{transform:none!important}
+}
+</style>
+<div class="gt-wrap">
+<h1>GEII English, Year 1, Semester 2</h1>
+<div class="gt-picker"><h2>Choose your group</h2><div class="gt-groups">
+<button class="gt-btn" type="button" data-group="E21A" aria-pressed="false">E21A</button>
+<button class="gt-btn" type="button" data-group="E21B" aria-pressed="false">E21B</button>
+<button class="gt-btn" type="button" data-group="E22A" aria-pressed="false">E22A</button>
+<button class="gt-btn" type="button" data-group="E22B" aria-pressed="false">E22B</button>
+<button class="gt-btn" type="button" data-group="E23A" aria-pressed="false">E23A</button>
+<button class="gt-btn" type="button" data-group="E23B" aria-pressed="false">E23B</button>
+<button class="gt-btn" type="button" data-group="E24A" aria-pressed="false">E24A</button>
+<button class="gt-btn" type="button" data-group="E24B" aria-pressed="false">E24B</button>
+</div></div>
+<div class="gt-legend"><span>Assessment:</span><span class="gt-chip me">Mini-eval</span><span class="gt-chip tp">Oral TP</span><span class="gt-chip ds">DS Écrit</span><span>Click a session to open it.</span></div>
+<ul class="gt-tl" data-group="E21A" hidden>
+  <li class="">
+    <input class="gt-radio" id="E21A_0" name="tl_E21A" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Friday 22 January</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21A_1" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Monday 25 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21A_2" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 4 February</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21A_3" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Wednesday 10 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21A_4" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 17 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21A_5" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Wednesday 24 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21A_6" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Friday 12 March</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21A_7" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Tuesday 16 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21A_8" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Wednesday 24 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21A_9" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_9"><span class="gt-sid">s20</span>How a diode works <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 31 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21A_10" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_10"><span class="gt-sid">s21</span>Live dubbing: project launch</label>
+      <span class="gt-date"><b>Wednesday 7 April</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21A_11" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group A)</label>
+      <span class="gt-date"><b>Wednesday 5 May</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E21A_12" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group A) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E21A_13" name="tl_E21A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21A_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+<ul class="gt-tl" data-group="E21B" hidden>
+  <li class="">
+    <input class="gt-radio" id="E21B_0" name="tl_E21B" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Friday 22 January</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21B_1" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Monday 25 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21B_2" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 4 February</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21B_3" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Wednesday 10 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21B_4" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 17 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21B_5" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Wednesday 24 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21B_6" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Friday 12 March</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21B_7" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Tuesday 16 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21B_8" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Wednesday 24 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E21B_9" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_9"><span class="gt-sid">s20</span>How a diode works <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 31 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21B_10" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_10"><span class="gt-sid">s21</span>Live dubbing: project launch</label>
+      <span class="gt-date"><b>Wednesday 7 April</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E21B_11" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group B)</label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E21B_12" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group B) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E21B_13" name="tl_E21B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E21B_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+<ul class="gt-tl" data-group="E22A" hidden>
+  <li class="">
+    <input class="gt-radio" id="E22A_0" name="tl_E22A" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Friday 22 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22A_1" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Tuesday 26 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22A_2" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 3 February</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22A_3" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Thursday 11 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22A_4" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 18 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22A_5" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Thursday 25 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22A_6" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Monday 8 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22A_7" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Monday 15 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22A_8" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Wednesday 24 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22A_9" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_9"><span class="gt-sid">s20</span>How a diode works <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Monday 29 March</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22A_10" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_10"><span class="gt-sid">s21</span>Live dubbing: project launch</label>
+      <span class="gt-date"><b>Wednesday 7 April</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22A_11" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group A)</label>
+      <span class="gt-date"><b>Monday 3 May</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E22A_12" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group A) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E22A_13" name="tl_E22A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22A_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+<ul class="gt-tl" data-group="E22B" hidden>
+  <li class="">
+    <input class="gt-radio" id="E22B_0" name="tl_E22B" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Friday 22 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22B_1" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Tuesday 26 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22B_2" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 3 February</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22B_3" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Thursday 11 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22B_4" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 18 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22B_5" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Thursday 25 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22B_6" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Monday 8 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22B_7" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Monday 15 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22B_8" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Wednesday 24 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E22B_9" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_9"><span class="gt-sid">s20</span>How a diode works <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Monday 29 March</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22B_10" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_10"><span class="gt-sid">s21</span>Live dubbing: project launch</label>
+      <span class="gt-date"><b>Wednesday 7 April</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E22B_11" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group B)</label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E22B_12" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group B) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E22B_13" name="tl_E22B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E22B_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+<ul class="gt-tl" data-group="E23A" hidden>
+  <li class="">
+    <input class="gt-radio" id="E23A_0" name="tl_E23A" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Wednesday 20 January</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23A_1" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Tuesday 26 January</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23A_2" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 3 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23A_3" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Wednesday 10 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23A_4" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 18 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23A_5" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Tuesday 23 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23A_6" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Wednesday 10 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23A_7" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Friday 19 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23A_8" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Tuesday 23 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23A_9" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_9"><span class="gt-sid">s20</span>How a diode works</label>
+      <span class="gt-date"><b>Wednesday 24 March</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23A_10" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_10"><span class="gt-sid">s21</span>Live dubbing: project launch <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 8 April</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23A_11" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group A)</label>
+      <span class="gt-date"><b>Monday 3 May</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E23A_12" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group A) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E23A_13" name="tl_E23A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23A_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+<ul class="gt-tl" data-group="E23B" hidden>
+  <li class="">
+    <input class="gt-radio" id="E23B_0" name="tl_E23B" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Wednesday 20 January</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23B_1" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Tuesday 26 January</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23B_2" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Wednesday 3 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23B_3" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Wednesday 10 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23B_4" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 18 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23B_5" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Tuesday 23 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23B_6" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Wednesday 10 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23B_7" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Friday 19 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23B_8" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Tuesday 23 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23B_9" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_9"><span class="gt-sid">s20</span>How a diode works</label>
+      <span class="gt-date"><b>Wednesday 24 March</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E23B_10" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_10"><span class="gt-sid">s21</span>Live dubbing: project launch <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Thursday 8 April</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E23B_11" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group B)</label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E23B_12" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group B) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E23B_13" name="tl_E23B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E23B_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+<ul class="gt-tl" data-group="E24A" hidden>
+  <li class="">
+    <input class="gt-radio" id="E24A_0" name="tl_E24A" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Wednesday 20 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24A_1" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Wednesday 27 January</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24A_2" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Monday 1 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24A_3" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Monday 8 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24A_4" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Tuesday 16 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24A_5" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Tuesday 23 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24A_6" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Monday 8 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24A_7" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Tuesday 16 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24A_8" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Tuesday 23 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24A_9" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_9"><span class="gt-sid">s20</span>How a diode works <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Friday 26 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24A_10" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_10"><span class="gt-sid">s21</span>Live dubbing: project launch</label>
+      <span class="gt-date"><b>Wednesday 31 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24A_11" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group A)</label>
+      <span class="gt-date"><b>Wednesday 5 May</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E24A_12" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group A) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E24A_13" name="tl_E24A" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24A_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+<ul class="gt-tl" data-group="E24B" hidden>
+  <li class="">
+    <input class="gt-radio" id="E24B_0" name="tl_E24B" type="radio" checked>
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_0"><span class="gt-sid">s11</span>The Internet of Things</label>
+      <span class="gt-date"><b>Wednesday 20 January</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The Internet of Things, introduction.</dd><dt>Pronunciation</dt><dd>The R sounds: router, remote, server.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24B_1" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_1"><span class="gt-sid">s12</span>Prepositions of place</label>
+      <span class="gt-date"><b>Wednesday 27 January</b><span class="gt-hm">13:30 to 15:30</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Saying where components are.</dd><dt>Grammar</dt><dd>Prepositions of place.</dd><dt>Pronunciation</dt><dd>The TH sounds: through, beneath, the.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24B_2" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_2"><span class="gt-sid">s13</span>The smart grid <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Monday 1 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>The smart grid, introduction.</dd><dt>Pronunciation</dt><dd>The W sound: watt, wire, power.</dd></dl><div class="gt-note me"><b>Mini-eval 1</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s11 and s12.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24B_3" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_3"><span class="gt-sid">s14</span>Countable and uncountable nouns</label>
+      <span class="gt-date"><b>Monday 8 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Talking about quantities.</dd><dt>Grammar</dt><dd>Countable and uncountable nouns, quantifiers.</dd><dt>Pronunciation</dt><dd>The L sound: little, plural, level.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24B_4" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_4"><span class="gt-sid">s15</span>PLC vs PC <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Tuesday 16 February</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>PLCs and PCs compared.</dd><dt>Pronunciation</dt><dd>Vowel reduction: resistor, capacitor, connector.</dd></dl><div class="gt-note me"><b>Mini-eval 2</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s13 and s14.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24B_5" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_5"><span class="gt-sid">s16</span>Present perfect</label>
+      <span class="gt-date"><b>Tuesday 23 February</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Reporting results.</dd><dt>Grammar</dt><dd>Present perfect.</dd><dt>Pronunciation</dt><dd>Transparent words: where the stress jumps.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24B_6" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_6"><span class="gt-sid">s17</span>Circuit elements</label>
+      <span class="gt-date"><b>Monday 8 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Circuit elements, series and parallel circuits.</dd><dt>Pronunciation</dt><dd>CH and SH: switch, charge, chip.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24B_7" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_7"><span class="gt-sid">s18</span>-ed ending sounds <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Tuesday 16 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Verbs in the past.</dd><dt>Pronunciation</dt><dd>The three -ed endings: worked, turned, started.</dd></dl><div class="gt-note me"><b>Mini-eval 3</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s15, s16 and s17.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24B_8" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_8"><span class="gt-sid">s19</span>What is a PCB?</label>
+      <span class="gt-date"><b>Tuesday 23 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Printed circuit boards.</dd><dt>Pronunciation</dt><dd>The magic -e: node, code, site, diode.</dd></dl></div></div>
+  </li>
+  <li class="me">
+    <input class="gt-radio" id="E24B_9" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_9"><span class="gt-sid">s20</span>How a diode works <span class="gt-chip me">Mini-eval</span></label>
+      <span class="gt-date"><b>Friday 26 March</b><span class="gt-hm">10:00 to 12:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Topic</dt><dd>Diodes.</dd><dt>Pronunciation</dt><dd>Diphthongs: diode, anode, bias.</dd></dl><div class="gt-note me"><b>Mini-eval 4</b>First 10 minutes of the session, on PC under Safe Exam Browser. Covers s18 and s19.</div></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24B_10" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_10"><span class="gt-sid">s21</span>Live dubbing: project launch</label>
+      <span class="gt-date"><b>Wednesday 31 March</b><span class="gt-hm">08:00 to 10:00</span><br>Room 3A15</span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Whole class.</dd><dt>Launch</dt><dd>The dubbing project starts here: how it works, the groups and the marking grid.</dd><dt>Next</dt><dd>Half-group sessions follow: work on your dubbing, then the graded one.</dd></dl></div></div>
+  </li>
+  <li class="">
+    <input class="gt-radio" id="E24B_11" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_11"><span class="gt-sid">TP 1</span>Live dubbing, working session (half-group B)</label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Work</dt><dd>Preparing and rehearsing your dubbing.</dd></dl></div></div>
+  </li>
+  <li class="tp">
+    <input class="gt-radio" id="E24B_12" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_12"><span class="gt-sid">TP 2</span>Live dubbing, graded (half-group B) <span class="gt-chip tp">Oral TP</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>Half-group.</dd><dt>Grid</dt><dd>Being understood, the sounds of this semester, and pace.</dd></dl></div></div>
+  </li>
+  <li class="ds">
+    <input class="gt-radio" id="E24B_13" name="tl_E24B" type="radio">
+    <div class="gt-rel">
+      <label class="gt-head" for="E24B_13"><span class="gt-sid">DS</span>DS Anglais Écrit, final S2 <span class="gt-chip ds">DS Écrit</span></label>
+      <span class="gt-date"><span class="gt-tba">Date to come</span></span>
+      <span class="gt-dot"></span>
+    </div>
+    <div class="gt-body"><div class="gt-inner"><dl><dt>Format</dt><dd>On paper, on site, in a monitored room, all of BUT1 together.</dd><dt>Content</dt><dd>Reading comprehension of a technical text, and a short essay.</dd></dl></div></div>
+  </li>
+</ul>
+</div>
+<script>var KEY="geii_tl_GEII_Timeline_S2.html";
+(function(){
+ var btns=[].slice.call(document.querySelectorAll('.gt-btn'));
+ if(!btns.length) return;
+ function show(g){
+  btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.group===g?'true':'false');});
+  [].forEach.call(document.querySelectorAll('.gt-tl'),function(t){t.hidden=(t.dataset.group!==g);});
+  try{localStorage.setItem(KEY,g);}catch(e){}
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.group);});});
+ var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
+ show(saved && document.querySelector('.gt-tl[data-group="'+saved+'"]') ? saved : btns[0].dataset.group);
+})();
+</script>
